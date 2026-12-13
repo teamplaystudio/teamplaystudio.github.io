@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeamPlay Studio — Independent Mobile Game Studio</title>
+  <meta name="description" content="TeamPlay Studio — cozy mobile games crafted in Warsaw, Poland. Home of Tamagoroom and official privacy &amp; support information.">
+  <style>
+    :root {
+      --bg: #FBF1E2;
+      --surface: #FFF9EF;
+      --surface-alt: #F1DFC4;
+      --border: #E2C9A8;
+      --ink: #5A3A22;
+      --ink-soft: #8A6342;
+      --teal: #2F7D83;
+      --teal-dark: #236166;
+      --leaf: #8CBE84;
+      --leaf-deep: #4F8A52;
+      --peach: #F6C49A;
+      --shadow: rgba(95, 63, 33, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 36px 20px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--leaf), var(--teal));
+      color: #FFF9EF;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 2px solid var(--surface-alt);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 10px 28px var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, var(--surface) 0%, #FDF5E8 100%);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .pill.accent {
+      background-color: #DCEFE5;
+      color: var(--leaf-deep);
+    }
+
+    .pill.warm {
+      background-color: #FCE2CC;
+      color: #8A4A1E;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    .bilingual-note {
+      font-size: 0.96rem;
+      color: var(--ink-soft);
+      border-left: 4px solid var(--peach);
+      padding-left: 14px;
+      margin: 14px 0 20px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--teal);
+      color: #FFF9EF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--teal-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--leaf-deep);
+      color: #FFF9EF;
+    }
+
+    .btn-secondary:hover {
+      background-color: #3F7342;
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .subcard {
+      background-color: #FDF6EA;
+      border: 1px solid var(--surface-alt);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .feature-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--ink);
+    }
+
+    .feature-list li {
+      margin-bottom: 6px;
+    }
+
+    .contact-item {
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--surface-alt);
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-badge" aria-hidden="true">TP</span>
+        <span>TeamPlay Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#tamagoroom">Tamagoroom</a>
+        <a href="./privacy.html">Privacy Policy / Polityka Prywatności</a>
+        <a href="#contact">Contact / Kontakt</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card hero">
+        <div class="pill-row">
+          <span class="pill accent">Independent Mobile Game Studio</span>
+          <span class="pill">Warsaw, Poland</span>
+        </div>
+        <h1>TeamPlay Studio</h1>
+        <p class="subtitle">
+          Independent Mobile Game Studio crafting warm, cozy puzzle and virtual companion experiences from Warsaw, Poland.
+        </p>
+        <p class="bilingual-note" lang="pl">
+          <strong>Polski:</strong> Niezależne studio gier mobilnych z Warszawy. Tworzymy przytulne, relaksujące gry logiczne i wirtualnych towarzyszy. Oficjalna strona dewelopera dla Google Play oraz informacji o prywatności.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./privacy.html">Privacy Policy / Polityka Prywatności</a>
+          <a class="btn btn-outline" href="#contact">Contact &amp; Support</a>
+        </div>
+      </section>
+
+      <section id="tamagoroom" class="card">
+        <div class="pill-row">
+          <span class="pill warm">Featured Game</span>
+          <span class="pill accent">Android — Coming Soon to Google Play</span>
+          <span class="pill">16 Languages</span>
+        </div>
+        <h2>Tamagoroom</h2>
+        <p>
+          <strong>Cozy Room-Sorting Puzzle &amp; Virtual Pet Game.</strong> Tidy up warm hand-crafted rooms by matching items into order boxes, earn coins, hatch your virtual companion, and care for it between levels.
+        </p>
+        <p lang="pl" style="color: var(--ink-soft);">
+          <strong>Tamagoroom (PL):</strong> Przytulna gra łącząca sprzątanie ręcznie zaprojektowanych pokoi z opieką nad wirtualnym stworkiem. Sortuj przedmioty do pudełek, zdobywaj monety, wykluj własnego towarzysza i dbaj o jego potrzeby.
+        </p>
+        <ul class="feature-list">
+          <li><strong>Free to play</strong> with optional rewarded video ads (no forced interstitials or banners).</li>
+          <li><strong>No account required</strong> — game progress is saved locally on your device.</li>
+          <li><strong>16 languages supported</strong>, including English and Polish.</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-secondary" href="./privacy.html">Read Tamagoroom Privacy Policy</a>
+          <a class="btn btn-outline" href="./privacy.html#pl">Czytaj Politykę Prywatności (PL)</a>
+        </div>
+      </section>
+
+      <section id="contact" class="card">
+        <h2>Contact &amp; Developer Info / Kontakt i dane dewelopera</h2>
+        <div class="grid">
+          <div class="subcard">
+            <h3>General &amp; Privacy / Ogólny i prywatność</h3>
+            <div class="contact-item">
+              <span class="contact-label">Privacy &amp; Business Inquiries</span>
+              <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a>
+            </div>
+            <div class="contact-item" style="margin-bottom: 0;">
+              <span class="contact-label">Player Support / Pomoc dla graczy</span>
+              <a href="mailto:support@teamplaystudio.com">support@teamplaystudio.com</a>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h3>Legal Publisher / Wydawca</h3>
+            <p style="margin-bottom: 6px;"><strong>TEAMPLAY TOBIASZ SIEMIŃSKI</strong></p>
+            <p style="margin-bottom: 6px; color: var(--ink-soft);">Studio brand: TeamPlay Studio</p>
+            <p style="margin-bottom: 0; color: var(--ink-soft);">Warsaw, Poland (EU)</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 TEAMPLAY TOBIASZ SIEMIŃSKI (TeamPlay Studio) · Warsaw, Poland</span>
+      <span><a href="./privacy.html">Privacy Policy / Polityka Prywatności</a></span>
+    </footer>
+  </div>
+</body>
+</html>
