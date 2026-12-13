@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TeamPlay Studio — Tamagoroom</title>
-  <meta name="description" content="TeamPlay Studio — cozy room-sorting puzzle and virtual companion mobile game Tamagoroom.">
+  <title>TeamPlay Studio — Mobile Games</title>
+  <meta name="description" content="TeamPlay Studio — independent mobile game studio crafting cozy, privacy-friendly games including Tamagoroom.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TeamPlay Studio — Tamagoroom">
-  <meta property="og:description" content="Tidy the room. Hug your pet. Cozy room-sorting puzzle and virtual companion mobile game.">
+  <meta property="og:title" content="TeamPlay Studio — Mobile Games">
+  <meta property="og:description" content="Cozy, tactile, privacy-friendly mobile games by TeamPlay Studio. Discover Tamagoroom: tidy the room, hug your pet.">
   <meta property="og:url" content="https://teamplaystudio.com/">
   <meta property="og:image" content="https://teamplaystudio.com/img/tamagoroom-icon.png">
   <link rel="icon" type="image/png" href="./img/favicon.png">
@@ -39,7 +39,7 @@
       --bg-deep: #F1DFC4;
       --surface: #FFF9EF;
       --surface-warm: #FDF4E6;
-      --surface-glass: rgba(255, 249, 239, 0.90);
+      --surface-glass: rgba(255, 249, 239, 0.92);
       --border: #EED8BA;
       --ink: #5A3A22;
       --ink-soft: #8A6342;
@@ -79,7 +79,7 @@
       --bg-deep: #2C231D;
       --surface: #251E19;
       --surface-warm: #2F2620;
-      --surface-glass: rgba(37, 30, 25, 0.90);
+      --surface-glass: rgba(37, 30, 25, 0.92);
       --border: #42352C;
       --ink: #F7EBDC;
       --ink-soft: #CEB89F;
@@ -148,6 +148,8 @@
 
     /* Topbar */
     .topbar {
+      position: relative;
+      z-index: 60;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -190,6 +192,95 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+    }
+
+    .nav-dropdown {
+      position: relative;
+    }
+
+    .nav-drop-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .nav-drop-btn:hover,
+    .nav-drop-btn[aria-expanded="true"] {
+      background-color: var(--bg-deep);
+    }
+
+    .nav-drop-btn .chev {
+      transition: transform 0.18s ease;
+    }
+    .nav-drop-btn[aria-expanded="true"] .chev {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      min-width: 270px;
+      padding: 8px;
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px var(--shadow-strong);
+      z-index: 80;
+    }
+    .dropdown-menu[hidden] { display: none; }
+
+    .drop-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      color: var(--ink);
+      transition: background-color 0.14s ease;
+    }
+    .drop-item:hover {
+      background-color: var(--bg-deep);
+      text-decoration: none;
+    }
+
+    .drop-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 22%;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .drop-item strong {
+      display: block;
+      font-size: 0.94rem;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .drop-item small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .drop-soon {
+      margin-top: 4px;
+      padding: 8px 12px 6px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-faint);
     }
 
     .nav-links {
@@ -273,47 +364,23 @@
     html[data-theme="light"] .icon-sun { display: none; }
     html[data-theme="dark"] .icon-moon { display: none; }
 
-    /* Hero */
-    .hero-card {
+    /* Studio Intro Card */
+    .studio-card {
       background: linear-gradient(155deg, var(--surface) 0%, var(--surface-warm) 100%);
       border: 2px solid var(--border);
       border-radius: 30px;
-      padding: 38px;
+      padding: 34px 38px;
       box-shadow: 0 18px 44px var(--shadow);
-      margin-bottom: 28px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.8fr);
-      gap: 36px;
-      align-items: center;
-    }
-
-    .brand-lockup {
+      margin-bottom: 30px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 18px;
-      margin-bottom: 18px;
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    .app-icon {
-      width: 96px;
-      height: 96px;
-      border-radius: 22%;
-      border: 3px solid var(--surface);
-      box-shadow: 0 12px 26px var(--shadow-strong);
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .game-logo {
-      width: 210px;
-      max-width: 100%;
-      height: auto;
-      display: block;
-      filter: drop-shadow(0 6px 14px var(--shadow));
+    .studio-copy {
+      max-width: 660px;
     }
 
     .eyebrow {
@@ -331,42 +398,18 @@
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(1.9rem, 3.6vw, 2.65rem);
-      line-height: 1.15;
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      line-height: 1.14;
       color: var(--ink);
       letter-spacing: -0.02em;
     }
 
     .lead {
-      margin: 0 0 18px;
+      margin: 0;
       font-size: 1.07rem;
       color: var(--ink-soft);
-      max-width: 56ch;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      background-color: var(--bg-deep);
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-
-    .chip.green {
-      background-color: var(--chip-green-bg);
-      color: var(--chip-green-fg);
+      max-width: 58ch;
     }
 
     .cta-row {
@@ -404,6 +447,203 @@
       border: 2px solid var(--border);
     }
     .btn-secondary:hover { background-color: var(--bg-deep); }
+
+    /* Games Catalog & Accordion */
+    .games-section {
+      margin-bottom: 30px;
+    }
+
+    .games-catalog-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 0 4px;
+    }
+
+    .games-catalog-head h2 {
+      margin: 0 0 4px;
+      font-size: clamp(1.55rem, 2.7vw, 2rem);
+      color: var(--ink);
+    }
+
+    .games-catalog-head p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .game-accordion {
+      background: linear-gradient(160deg, var(--surface) 0%, var(--surface-warm) 100%);
+      border: 2px solid var(--border);
+      border-radius: 30px;
+      box-shadow: 0 18px 44px var(--shadow);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .game-summary {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 30px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+    .game-summary::-webkit-details-marker { display: none; }
+    .game-summary::marker { content: ""; }
+    .game-summary:hover {
+      background-color: rgba(241, 223, 196, 0.25);
+    }
+    html[data-theme="dark"] .game-summary:hover {
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .game-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .summary-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 22%;
+      border: 2px solid var(--surface);
+      box-shadow: 0 8px 18px var(--shadow-strong);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .summary-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .summary-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .summary-sub {
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+    }
+
+    .game-summary-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .game-accordion .label-hide { display: none; }
+    .game-accordion[open] .label-show { display: none; }
+    .game-accordion[open] .label-hide { display: inline; }
+
+    .summary-chev {
+      transition: transform 0.2s ease;
+    }
+    .game-accordion[open] .summary-chev {
+      transform: rotate(180deg);
+    }
+
+    .game-body {
+      padding: 6px 34px 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Tamagoroom Hero inside Accordion */
+    .game-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.8fr);
+      gap: 36px;
+      align-items: center;
+      padding: 26px 0 32px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .game-logo {
+      width: 220px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 14px var(--shadow));
+    }
+
+    .game-hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      line-height: 1.16;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .game-hero-grid .lead {
+      margin-bottom: 18px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background-color: var(--bg-deep);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .chip.green {
+      background-color: var(--chip-green-bg);
+      color: var(--chip-green-fg);
+    }
 
     .hero-phone-wrap {
       display: flex;
@@ -452,14 +692,13 @@
       max-width: 296px;
     }
 
-    /* Section Headings */
-    .section-card {
+    /* Subpanels inside Game Body */
+    .game-subpanel {
       background-color: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 28px;
-      padding: 32px;
-      box-shadow: 0 14px 34px var(--shadow);
-      margin-bottom: 28px;
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 26px;
     }
 
     .section-head {
@@ -471,19 +710,18 @@
       margin-bottom: 24px;
     }
 
-    .section-head h2 {
+    .section-head h3 {
       margin: 0 0 4px;
-      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      font-size: clamp(1.32rem, 2.2vw, 1.65rem);
       color: var(--ink);
     }
 
     .section-head p {
       margin: 0;
       color: var(--ink-soft);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
-    /* Gallery */
     .shot-lang-bar {
       display: flex;
       flex-wrap: wrap;
@@ -551,26 +789,26 @@
       text-align: center;
     }
 
-    /* Features 3x2 */
+    /* Features 3x2 inside Game Body */
     .features-section {
-      margin-bottom: 28px;
+      padding-top: 4px;
     }
 
     .features-head {
       margin-bottom: 18px;
-      padding: 0 4px;
+      padding: 0 2px;
     }
 
-    .features-head h2 {
+    .features-head h3 {
       margin: 0 0 4px;
-      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      font-size: clamp(1.32rem, 2.2vw, 1.65rem);
       color: var(--ink);
     }
 
     .features-head p {
       margin: 0;
       color: var(--ink-soft);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .features-grid {
@@ -581,10 +819,10 @@
 
     .feature-card {
       background-color: var(--surface);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 10px 24px var(--shadow);
+      padding: 22px;
+      box-shadow: 0 8px 20px var(--shadow);
       transition: transform 0.15s ease;
     }
 
@@ -593,8 +831,8 @@
     }
 
     .feature-icon {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
       display: inline-flex;
       align-items: center;
@@ -609,15 +847,61 @@
     .fi-5 { background-color: var(--icon-5-bg); color: var(--icon-5-fg); }
     .fi-6 { background-color: var(--icon-6-bg); color: var(--icon-6-fg); }
 
-    .feature-card h3 {
+    .feature-card h4 {
       margin: 0 0 8px;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       color: var(--ink);
     }
 
     .feature-card p {
       margin: 0;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    /* Upcoming placeholder */
+    .game-upcoming {
+      border: 2px dashed var(--border);
+      border-radius: 24px;
+      padding: 20px 26px;
+      background-color: rgba(255, 249, 239, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    html[data-theme="dark"] .game-upcoming {
+      background-color: rgba(37, 30, 25, 0.45);
+    }
+
+    .upcoming-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .upcoming-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background-color: var(--bg-deep);
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .game-upcoming strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .game-upcoming p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
       color: var(--ink-soft);
     }
 
@@ -757,7 +1041,7 @@
     }
 
     @media (max-width: 980px) {
-      .hero-grid { grid-template-columns: 1fr; }
+      .game-hero-grid { grid-template-columns: 1fr; }
       .hero-phone { max-width: 280px; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -766,9 +1050,11 @@
     @media (max-width: 640px) {
       .topbar { border-radius: 22px; padding: 12px 14px; }
       .nav-links { display: none; }
-      .hero-card, .section-card { padding: 22px; border-radius: 22px; }
-      .app-icon { width: 80px; height: 80px; }
-      .game-logo { width: 168px; }
+      .dropdown-menu { right: auto; left: 0; }
+      .studio-card, .game-body, .game-subpanel { padding: 20px; border-radius: 22px; }
+      .game-summary { padding: 18px 20px; }
+      .summary-icon { width: 54px; height: 54px; }
+      .game-logo { width: 176px; }
       .gallery-grid { grid-template-columns: 1fr; gap: 24px; }
       .shot-item .phone-frame { max-width: 310px; }
       .features-grid { grid-template-columns: 1fr; }
@@ -790,10 +1076,30 @@
       </a>
 
       <div class="nav-group">
+        <div class="nav-dropdown">
+          <button type="button" id="games-menu-btn" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
+            <span class="l-en">Games</span><span class="l-pl">Gry</span>
+            <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <div id="games-dropdown" class="dropdown-menu" hidden>
+            <a class="drop-item" href="#tamagoroom" data-open-game="tamagoroom">
+              <img class="drop-icon" src="./img/tamagoroom-icon.png" width="32" height="32" alt="Tamagoroom icon">
+              <span>
+                <strong>Tamagoroom</strong>
+                <small class="l-en">Pet Puzzle &middot; Coming Soon</small>
+                <small class="l-pl">Łamigłówka i stworek &middot; Wkrótce</small>
+              </span>
+            </a>
+            <div class="drop-soon">
+              <span class="l-en">More games coming soon&hellip;</span>
+              <span class="l-pl">Kolejne gry wkrótce&hellip;</span>
+            </div>
+          </div>
+        </div>
+
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#tamagoroom">Tamagoroom</a>
-          <a href="#screenshots"><span class="l-en">Screenshots</span><span class="l-pl">Screeny</span></a>
-          <a href="#features"><span class="l-en">Features</span><span class="l-pl">Funkcje</span></a>
           <a href="#contact"><span class="l-en">Contact</span><span class="l-pl">Kontakt</span></a>
           <a id="nav-privacy" class="nav-cta" href="./privacy.html"><span class="l-en">Privacy</span><span class="l-pl">Prywatność</span></a>
         </nav>
@@ -817,275 +1123,364 @@
     </header>
 
     <main>
-      <section id="tamagoroom" class="hero-card">
-        <div class="hero-grid">
-          <div>
-            <div class="brand-lockup">
-              <img class="app-icon" src="./img/tamagoroom-icon.png" width="512" height="512" alt="Tamagoroom icon">
-              <img class="game-logo" src="./img/tamagoroom-logo.png" width="520" height="484" alt="Tamagoroom Pet Puzzle logo">
-            </div>
-
-            <span class="eyebrow">
-              <span class="l-en">Mobile Game &middot; TeamPlay Studio</span>
-              <span class="l-pl">Gra mobilna &middot; TeamPlay Studio</span>
-            </span>
-
-            <h1>
-              <span class="l-en">Tidy the room.<br>Hug your pet.</span>
-              <span class="l-pl">Ogarnij pokój.<br>Przytul stworka.</span>
-            </h1>
-
-            <p class="lead">
-              <span class="l-en">A warm, tactile room-sorting puzzle paired with a fluffy virtual companion. Clean up cluttered cozy rooms, pack items into order boxes, hatch your buddy, and care for it between levels.</span>
-              <span class="l-pl">Przytulna gra łącząca porządkowanie zagraconych pokoi z opieką nad wirtualnym zwierzaczkiem. Układaj przedmioty do pudełek, wykluj własnego stworka i dbaj o niego między poziomami.</span>
-            </p>
-
-            <div class="chips">
-              <span class="chip green">
-                <span class="l-en">Android &middot; Coming Soon</span>
-                <span class="l-pl">Android &middot; Wkrótce</span>
-              </span>
-              <span class="chip">
-                <span class="l-en">6 Hand-Crafted Rooms</span>
-                <span class="l-pl">6 ręcznych pokoi</span>
-              </span>
-              <span class="chip">
-                <span class="l-en">12 Pet Species</span>
-                <span class="l-pl">12 gatunków stworków</span>
-              </span>
-              <span class="chip">
-                <span class="l-en">12 Outfits &amp; 4 Themes</span>
-                <span class="l-pl">12 dodatków i 4 wystroje</span>
-              </span>
-              <span class="chip">
-                <span class="l-en">Daily Quests</span>
-                <span class="l-pl">Codzienne zadania</span>
-              </span>
-              <span class="chip">
-                <span class="l-en">No Forced Ads</span>
-                <span class="l-pl">Bez wymuszonych reklam</span>
-              </span>
-              <span class="chip">
-                <span class="l-en">16 Languages</span>
-                <span class="l-pl">16 języków</span>
-              </span>
-              <span class="chip">
-                <span class="l-en">Free to Play</span>
-                <span class="l-pl">Darmowa</span>
-              </span>
-              <span class="chip">
-                <span class="l-en">Offline Save</span>
-                <span class="l-pl">Zapis offline</span>
-              </span>
-            </div>
-
-            <div class="cta-row">
-              <a id="hero-privacy" class="btn btn-primary" href="./privacy.html">
-                <span class="l-en">Privacy Policy</span>
-                <span class="l-pl">Polityka Prywatności</span>
-              </a>
-              <a class="btn btn-secondary" href="mailto:support@teamplaystudio.com">
-                <span class="l-en">Player Support</span>
-                <span class="l-pl">Pomoc dla graczy</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="hero-phone-wrap">
-            <div class="phone-frame hero-phone" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom pet room screenshot">
-              <img data-shot="pet" src="./img/shot-pet-pl.jpg" width="720" height="1280" alt="Tamagoroom virtual pet room">
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="screenshots" class="section-card">
-        <div class="section-head">
-          <div>
-            <h2>
-              <span class="l-en">Inside Tamagoroom</span>
-              <span class="l-pl">Zajrzyj do gry</span>
-            </h2>
-            <p>
-              <span class="l-en">Click any screenshot to enlarge, or preview the game in different languages.</span>
-              <span class="l-pl">Kliknij dowolny ekran, aby powiększyć, albo podejrzyj grę w innych językach.</span>
-            </p>
-          </div>
-
-          <div class="shot-lang-bar" role="group" aria-label="Screenshot language">
-            <button type="button" class="shot-lang-btn" data-shot-lang="en" aria-pressed="false">English</button>
-            <button type="button" class="shot-lang-btn" data-shot-lang="pl" aria-pressed="true">Polski</button>
-            <button type="button" class="shot-lang-btn" data-shot-lang="de" aria-pressed="false">Deutsch</button>
-            <button type="button" class="shot-lang-btn" data-shot-lang="es" aria-pressed="false">Español</button>
-          </div>
-        </div>
-
-        <div class="gallery-grid">
-          <figure class="shot-item" style="margin:0;">
-            <div class="phone-frame" data-zoom-key="room" role="button" tabindex="0" aria-label="Zoom room puzzle screenshot">
-              <img data-shot="room" src="./img/shot-room-pl.jpg" width="720" height="1280" alt="Tamagoroom room-sorting puzzle">
-            </div>
-            <figcaption class="shot-cap">
-              <span class="l-en">Room-Sorting Puzzle</span>
-              <span class="l-pl">Sprzątanie pokoju</span>
-            </figcaption>
-            <div class="shot-sub">
-              <span class="l-en">Pack categories into crates using your waiting shelf</span>
-              <span class="l-pl">Pakuj kategorie do pudełek przez półkę pomocniczą</span>
-            </div>
-          </figure>
-
-          <figure class="shot-item" style="margin:0;">
-            <div class="phone-frame" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom pet room screenshot">
-              <img data-shot="pet" src="./img/shot-pet-pl.jpg" width="720" height="1280" alt="Tamagoroom virtual pet room">
-            </div>
-            <figcaption class="shot-cap">
-              <span class="l-en">Cozy Pet Care</span>
-              <span class="l-pl">Opieka nad stworkiem</span>
-            </figcaption>
-            <div class="shot-sub">
-              <span class="l-en">Feed, wash, play, heal &amp; dress up your buddy</span>
-              <span class="l-pl">Karm, kąp, lecz, baw się i przebieraj stworka</span>
-            </div>
-          </figure>
-
-          <figure class="shot-item" style="margin:0;">
-            <div class="phone-frame" data-zoom-key="rooms" role="button" tabindex="0" aria-label="Zoom room levels screenshot">
-              <img data-shot="rooms" src="./img/shot-rooms-pl.jpg" width="720" height="1280" alt="Tamagoroom room levels">
-            </div>
-            <figcaption class="shot-cap">
-              <span class="l-en">6 Hand-Crafted Rooms</span>
-              <span class="l-pl">6 ręcznych pokoi</span>
-            </figcaption>
-            <div class="shot-sub">
-              <span class="l-en">Fresh item layouts every time you replay a room</span>
-              <span class="l-pl">Świeże rozłożenie przedmiotów przy każdej rundzie</span>
-            </div>
-          </figure>
-        </div>
-
-        <p id="shot-fallback-note" class="shot-note" hidden>
-          <span class="l-en">Showing Polish preview screens while localized captures for this language are queued for export.</span>
-          <span class="l-pl">Wyświetlono podgląd polski — zrzuty dla tego języka czekają na eksport z Unity.</span>
-        </p>
-      </section>
-
-      <section id="features" class="features-section">
-        <div class="features-head">
-          <h2>
-            <span class="l-en">What Makes Tamagoroom Special</span>
-            <span class="l-pl">Co wyróżnia Tamagoroom</span>
-          </h2>
-          <p>
-            <span class="l-en">Designed as a calm, rewarding loop with real depth and zero pushy monetization.</span>
-            <span class="l-pl">Spokojna, satysfakcjonująca pętla gry z głębią i bez nachalnej monetyzacji.</span>
+      <section id="studio" class="studio-card">
+        <div class="studio-copy">
+          <span class="eyebrow">
+            <span class="l-en">Independent Mobile Game Studio</span>
+            <span class="l-pl">Niezależne studio gier mobilnych</span>
+          </span>
+          <h1>TeamPlay Studio</h1>
+          <p class="lead">
+            <span class="l-en">We craft warm, tactile, privacy-friendly mobile games designed to relax and delight.</span>
+            <span class="l-pl">Tworzymy przytulne, dopracowane gry mobilne — spokojne, bez nachalnych reklam i przyjazne prywatności.</span>
           </p>
         </div>
 
-        <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-icon fi-1" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
-                <path d="m3.3 7 8.7 5 8.7-5"/>
-                <path d="M12 22V12"/>
-              </svg>
-            </div>
-            <h3>
-              <span class="l-en">6 Hand-Crafted Rooms</span>
-              <span class="l-pl">6 ręcznie zaprojektowanych pokoi</span>
-            </h3>
-            <p>
-              <span class="l-en">Bedroom, Kitchen, Pet Corner, Café, Living Room &amp; Playroom. Order crates ask for item categories (not just identical twins) with a tactical waiting shelf and fresh shuffles every run.</span>
-              <span class="l-pl">Sypialnia, Kuchnia, Kącik zwierzaka, Kawiarnia, Salon i Pokój zabaw. Pudełka zbierają całe kategorie przedmiotów z półką pomocniczą i nowym układem w każdej rundzie.</span>
-            </p>
-          </article>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#games" data-open-game="tamagoroom">
+            <span class="l-en">Explore Games</span>
+            <span class="l-pl">Zobacz gry</span>
+          </a>
+          <a class="btn btn-secondary" href="#contact">
+            <span class="l-en">Contact &amp; Support</span>
+            <span class="l-pl">Kontakt i wsparcie</span>
+          </a>
+        </div>
+      </section>
 
-          <article class="feature-card">
-            <div class="feature-icon fi-2" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="4" r="2"/>
-                <circle cx="18" cy="8" r="2"/>
-                <circle cx="20" cy="16" r="2"/>
-                <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
-              </svg>
-            </div>
-            <h3>
-              <span class="l-en">12 Collectible Companions &amp; Album</span>
-              <span class="l-pl">12 gatunków stworków i album</span>
-            </h3>
+      <section id="games" class="games-section">
+        <div class="games-catalog-head">
+          <div>
+            <h2>
+              <span class="l-en">Games</span>
+              <span class="l-pl">Gry</span>
+            </h2>
             <p>
-              <span class="l-en">Hatch an egg, evolve your companion through growth stages, discover 12 painted animal species (fox, bunny, panda, duckling, frog, lamb, deer &amp; more), and build your album across generations.</span>
-              <span class="l-pl">Wykluj jajko, rozwijaj stworka przez kolejne etapy, odkrywaj 12 malowanych gatunków (m.in. lisek, króliczek, panda, kaczuszka, żabka, owieczka, jelonek) i zbieraj wpisy w albumie pokoleń.</span>
+              <span class="l-en">Click a title to expand or collapse game details, screenshots, and features.</span>
+              <span class="l-pl">Kliknij tytuł, aby rozwinąć lub zwinąć szczegóły gry, screeny i funkcje.</span>
             </p>
-          </article>
+          </div>
+          <span class="count-pill">
+            <span class="l-en">1 title</span>
+            <span class="l-pl">1 tytuł</span>
+          </span>
+        </div>
 
-          <article class="feature-card">
-            <div class="feature-icon fi-3" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Duplicate a <details class="game-accordion"> block below to add a new game -->
+        <details class="game-accordion" id="tamagoroom" open>
+          <summary class="game-summary">
+            <div class="game-summary-left">
+              <img class="summary-icon" src="./img/tamagoroom-icon.png" width="512" height="512" alt="Tamagoroom icon">
+              <div>
+                <div class="summary-title-row">
+                  <span class="summary-title">Tamagoroom</span>
+                  <span class="chip green">
+                    <span class="l-en">Android &middot; Coming Soon</span>
+                    <span class="l-pl">Android &middot; Wkrótce</span>
+                  </span>
+                </div>
+                <div class="summary-sub">
+                  <span class="l-en">Tidy the room. Hug your pet.</span>
+                  <span class="l-pl">Ogarnij pokój. Przytul stworka.</span>
+                </div>
+              </div>
+            </div>
+
+            <span class="game-summary-right">
+              <span class="label-show"><span class="l-en">Show details</span><span class="l-pl">Rozwiń</span></span>
+              <span class="label-hide"><span class="l-en">Hide details</span><span class="l-pl">Zwiń</span></span>
+              <svg class="summary-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </span>
+          </summary>
+
+          <div class="game-body">
+            <div class="game-hero-grid">
+              <div>
+                <div class="brand-lockup">
+                  <img class="game-logo" src="./img/tamagoroom-logo.png" width="520" height="484" alt="Tamagoroom Pet Puzzle logo">
+                </div>
+
+                <h3 class="game-hero-title">
+                  <span class="l-en">Tidy the room.<br>Hug your pet.</span>
+                  <span class="l-pl">Ogarnij pokój.<br>Przytul stworka.</span>
+                </h3>
+
+                <p class="lead">
+                  <span class="l-en">A warm, tactile room-sorting puzzle paired with a fluffy virtual companion. Clean up cluttered cozy rooms, pack items into order boxes, hatch your buddy, and care for it between levels.</span>
+                  <span class="l-pl">Przytulna gra łącząca porządkowanie zagraconych pokoi z opieką nad wirtualnym zwierzaczkiem. Układaj przedmioty do pudełek, wykluj własnego stworka i dbaj o niego między poziomami.</span>
+                </p>
+
+                <div class="chips">
+                  <span class="chip green">
+                    <span class="l-en">Android &middot; Coming Soon</span>
+                    <span class="l-pl">Android &middot; Wkrótce</span>
+                  </span>
+                  <span class="chip">
+                    <span class="l-en">6 Hand-Crafted Rooms</span>
+                    <span class="l-pl">6 ręcznych pokoi</span>
+                  </span>
+                  <span class="chip">
+                    <span class="l-en">12 Pet Species</span>
+                    <span class="l-pl">12 gatunków stworków</span>
+                  </span>
+                  <span class="chip">
+                    <span class="l-en">12 Outfits &amp; 4 Themes</span>
+                    <span class="l-pl">12 dodatków i 4 wystroje</span>
+                  </span>
+                  <span class="chip">
+                    <span class="l-en">Daily Quests</span>
+                    <span class="l-pl">Codzienne zadania</span>
+                  </span>
+                  <span class="chip">
+                    <span class="l-en">No Forced Ads</span>
+                    <span class="l-pl">Bez wymuszonych reklam</span>
+                  </span>
+                  <span class="chip">
+                    <span class="l-en">16 Languages</span>
+                    <span class="l-pl">16 języków</span>
+                  </span>
+                  <span class="chip">
+                    <span class="l-en">Free to Play</span>
+                    <span class="l-pl">Darmowa</span>
+                  </span>
+                  <span class="chip">
+                    <span class="l-en">Offline Save</span>
+                    <span class="l-pl">Zapis offline</span>
+                  </span>
+                </div>
+
+                <div class="cta-row">
+                  <a id="hero-privacy" class="btn btn-primary" href="./privacy.html">
+                    <span class="l-en">Privacy Policy</span>
+                    <span class="l-pl">Polityka Prywatności</span>
+                  </a>
+                  <a class="btn btn-secondary" href="mailto:support@teamplaystudio.com">
+                    <span class="l-en">Player Support</span>
+                    <span class="l-pl">Pomoc dla graczy</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="hero-phone-wrap">
+                <div class="phone-frame hero-phone" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom pet room screenshot">
+                  <img data-shot="pet" src="./img/shot-pet-pl.jpg" width="720" height="1280" alt="Tamagoroom virtual pet room">
+                </div>
+              </div>
+            </div>
+
+            <div id="screenshots" class="game-subpanel">
+              <div class="section-head">
+                <div>
+                  <h3>
+                    <span class="l-en">Inside Tamagoroom</span>
+                    <span class="l-pl">Zajrzyj do gry</span>
+                  </h3>
+                  <p>
+                    <span class="l-en">Click any screenshot to enlarge, or preview the game in different languages.</span>
+                    <span class="l-pl">Kliknij dowolny ekran, aby powiększyć, albo podejrzyj grę w innych językach.</span>
+                  </p>
+                </div>
+
+                <div class="shot-lang-bar" role="group" aria-label="Screenshot language">
+                  <button type="button" class="shot-lang-btn" data-shot-lang="en" aria-pressed="false">English</button>
+                  <button type="button" class="shot-lang-btn" data-shot-lang="pl" aria-pressed="true">Polski</button>
+                  <button type="button" class="shot-lang-btn" data-shot-lang="de" aria-pressed="false">Deutsch</button>
+                  <button type="button" class="shot-lang-btn" data-shot-lang="es" aria-pressed="false">Español</button>
+                </div>
+              </div>
+
+              <div class="gallery-grid">
+                <figure class="shot-item" style="margin:0;">
+                  <div class="phone-frame" data-zoom-key="room" role="button" tabindex="0" aria-label="Zoom room puzzle screenshot">
+                    <img data-shot="room" src="./img/shot-room-pl.jpg" width="720" height="1280" alt="Tamagoroom room-sorting puzzle">
+                  </div>
+                  <figcaption class="shot-cap">
+                    <span class="l-en">Room-Sorting Puzzle</span>
+                    <span class="l-pl">Sprzątanie pokoju</span>
+                  </figcaption>
+                  <div class="shot-sub">
+                    <span class="l-en">Pack categories into crates using your waiting shelf</span>
+                    <span class="l-pl">Pakuj kategorie do pudełek przez półkę pomocniczą</span>
+                  </div>
+                </figure>
+
+                <figure class="shot-item" style="margin:0;">
+                  <div class="phone-frame" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom pet room screenshot">
+                    <img data-shot="pet" src="./img/shot-pet-pl.jpg" width="720" height="1280" alt="Tamagoroom virtual pet room">
+                  </div>
+                  <figcaption class="shot-cap">
+                    <span class="l-en">Cozy Pet Care</span>
+                    <span class="l-pl">Opieka nad stworkiem</span>
+                  </figcaption>
+                  <div class="shot-sub">
+                    <span class="l-en">Feed, wash, play, heal &amp; dress up your buddy</span>
+                    <span class="l-pl">Karm, kąp, lecz, baw się i przebieraj stworka</span>
+                  </div>
+                </figure>
+
+                <figure class="shot-item" style="margin:0;">
+                  <div class="phone-frame" data-zoom-key="rooms" role="button" tabindex="0" aria-label="Zoom room levels screenshot">
+                    <img data-shot="rooms" src="./img/shot-rooms-pl.jpg" width="720" height="1280" alt="Tamagoroom room levels">
+                  </div>
+                  <figcaption class="shot-cap">
+                    <span class="l-en">6 Hand-Crafted Rooms</span>
+                    <span class="l-pl">6 ręcznych pokoi</span>
+                  </figcaption>
+                  <div class="shot-sub">
+                    <span class="l-en">Fresh item layouts every time you replay a room</span>
+                    <span class="l-pl">Świeże rozłożenie przedmiotów przy każdej rundzie</span>
+                  </div>
+                </figure>
+              </div>
+
+              <p id="shot-fallback-note" class="shot-note" hidden>
+                <span class="l-en">Showing Polish preview screens while localized captures for this language are queued for export.</span>
+                <span class="l-pl">Wyświetlono podgląd polski — zrzuty dla tego języka czekają na eksport z Unity.</span>
+              </p>
+            </div>
+
+            <div id="features" class="features-section">
+              <div class="features-head">
+                <h3>
+                  <span class="l-en">What Makes Tamagoroom Special</span>
+                  <span class="l-pl">Co wyróżnia Tamagoroom</span>
+                </h3>
+                <p>
+                  <span class="l-en">Designed as a calm, rewarding loop with real depth and zero pushy monetization.</span>
+                  <span class="l-pl">Spokojna, satysfakcjonująca pętla gry z głębią i bez nachalnej monetyzacji.</span>
+                </p>
+              </div>
+
+              <div class="features-grid">
+                <article class="feature-card">
+                  <div class="feature-icon fi-1" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                      <path d="m3.3 7 8.7 5 8.7-5"/>
+                      <path d="M12 22V12"/>
+                    </svg>
+                  </div>
+                  <h4>
+                    <span class="l-en">6 Hand-Crafted Rooms</span>
+                    <span class="l-pl">6 ręcznie zaprojektowanych pokoi</span>
+                  </h4>
+                  <p>
+                    <span class="l-en">Bedroom, Kitchen, Pet Corner, Café, Living Room &amp; Playroom. Order crates ask for item categories (not just identical twins) with a tactical waiting shelf and fresh shuffles every run.</span>
+                    <span class="l-pl">Sypialnia, Kuchnia, Kącik zwierzaka, Kawiarnia, Salon i Pokój zabaw. Pudełka zbierają całe kategorie przedmiotów z półką pomocniczą i nowym układem w każdej rundzie.</span>
+                  </p>
+                </article>
+
+                <article class="feature-card">
+                  <div class="feature-icon fi-2" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="11" cy="4" r="2"/>
+                      <circle cx="18" cy="8" r="2"/>
+                      <circle cx="20" cy="16" r="2"/>
+                      <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
+                    </svg>
+                  </div>
+                  <h4>
+                    <span class="l-en">12 Collectible Companions &amp; Album</span>
+                    <span class="l-pl">12 gatunków stworków i album</span>
+                  </h4>
+                  <p>
+                    <span class="l-en">Hatch an egg, evolve your companion through growth stages, discover 12 painted animal species (fox, bunny, panda, duckling, frog, lamb, deer &amp; more), and build your album across generations.</span>
+                    <span class="l-pl">Wykluj jajko, rozwijaj stworka przez kolejne etapy, odkrywaj 12 malowanych gatunków (m.in. lisek, króliczek, panda, kaczuszka, żabka, owieczka, jelonek) i zbieraj wpisy w albumie pokoleń.</span>
+                  </p>
+                </article>
+
+                <article class="feature-card">
+                  <div class="feature-icon fi-3" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                    </svg>
+                  </div>
+                  <h4>
+                    <span class="l-en">Dress-Up Outfits &amp; 4 Room Themes</span>
+                    <span class="l-pl">Przebieranki i 4 wystroje pokoju</span>
+                  </h4>
+                  <p>
+                    <span class="l-en">Style your companion with 12 wearable accessories across hat, face &amp; neck slots (crowns, glasses, scarves, capes) and switch between 4 room themes: Cozy, Mint, Sakura &amp; Night.</span>
+                    <span class="l-pl">Ubieraj stworka w 12 dodatków w slotach na głowę, pyszczek i szyję (korony, okulary, szaliki, peleryny) oraz zmieniaj wystrój pokoju: Przytulny, Miętowy, Sakura i Nocny.</span>
+                  </p>
+                </article>
+
+                <article class="feature-card">
+                  <div class="feature-icon fi-4" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                    </svg>
+                  </div>
+                  <h4>
+                    <span class="l-en">Living Companion &amp; +25% Care Bonus</span>
+                    <span class="l-pl">Żywy stworek i bonus +25% za opiekę</span>
+                  </h4>
+                  <p>
+                    <span class="l-en">Real-time needs, wishes, nap cycles, and playful pet chats — keep your companion thriving to earn +25% bonus coins &amp; XP in every puzzle room.</span>
+                    <span class="l-pl">Potrzeby działające w czasie rzeczywistym, życzenia, drzemki i rozmowy ze stworkiem — zadbany pupil daje +25% więcej monet i XP za każdy posprzątany pokój.</span>
+                  </p>
+                </article>
+
+                <article class="feature-card">
+                  <div class="feature-icon fi-5" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="3"/>
+                      <path d="M16 2v4M8 2v4M3 10h18"/>
+                      <path d="m9 16 2 2 4-4"/>
+                    </svg>
+                  </div>
+                  <h4>
+                    <span class="l-en">Daily Quests &amp; 7-Day Rewards</span>
+                    <span class="l-pl">Codzienne zadania i 7-dniowe nagrody</span>
+                  </h4>
+                  <p>
+                    <span class="l-en">Three fresh daily quests rolled every calendar day across care, tidying, and bonding, plus an escalating 7-day login streak with coins, items &amp; XP.</span>
+                    <span class="l-pl">Trzy świeże zadania każdego dnia (opieka, sprzątanie i więź ze stworkiem) oraz rosnące 7-dniowe nagrody za regularne powroty z monetami, przedmiotami i XP.</span>
+                  </p>
+                </article>
+
+                <article class="feature-card">
+                  <div class="feature-icon fi-6" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                      <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                  </div>
+                  <h4>
+                    <span class="l-en">16 Languages, Privacy-First &amp; Offline</span>
+                    <span class="l-pl">16 języków, prywatność i gra offline</span>
+                  </h4>
+                  <p>
+                    <span class="l-en">Play in 16 languages with no account or login. Saves stay locally on your device, rewarded ads are strictly optional (no banners or forced pop-ups), and a neutral age gate protects younger players.</span>
+                    <span class="l-pl">Gra dostępna w 16 językach bez logowania i konta. Zapis zostaje na urządzeniu, reklamy są wyłącznie opcjonalne (zero bannerów i wymuszonych wyskoków), a neutralna bramka wieku chroni młodszych graczy.</span>
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="game-upcoming">
+          <div class="upcoming-left">
+            <span class="upcoming-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
               </svg>
+            </span>
+            <div>
+              <strong>
+                <span class="l-en">Next Project &middot; Coming Soon</span>
+                <span class="l-pl">Kolejny projekt &middot; Wkrótce</span>
+              </strong>
+              <p>
+                <span class="l-en">More cozy mobile games from TeamPlay Studio are on the way.</span>
+                <span class="l-pl">Kolejne przytulne gry mobilne od TeamPlay Studio są już w drodze.</span>
+              </p>
             </div>
-            <h3>
-              <span class="l-en">Dress-Up Outfits &amp; 4 Room Themes</span>
-              <span class="l-pl">Przebieranki i 4 wystroje pokoju</span>
-            </h3>
-            <p>
-              <span class="l-en">Style your companion with 12 wearable accessories across hat, face &amp; neck slots (crowns, glasses, scarves, capes) and switch between 4 room themes: Cozy, Mint, Sakura &amp; Night.</span>
-              <span class="l-pl">Ubieraj stworka w 12 dodatków w slotach na głowę, pyszczek i szyję (korony, okulary, szaliki, peleryny) oraz zmieniaj wystrój pokoju: Przytulny, Miętowy, Sakura i Nocny.</span>
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon fi-4" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-              </svg>
-            </div>
-            <h3>
-              <span class="l-en">Living Companion &amp; +25% Care Bonus</span>
-              <span class="l-pl">Żywy stworek i bonus +25% za opiekę</span>
-            </h3>
-            <p>
-              <span class="l-en">Real-time needs, wishes, nap cycles, and playful pet chats — keep your companion thriving to earn +25% bonus coins &amp; XP in every puzzle room.</span>
-              <span class="l-pl">Potrzeby działające w czasie rzeczywistym, życzenia, drzemki i rozmowy ze stworkiem — zadbany pupil daje +25% więcej monet i XP za każdy posprzątany pokój.</span>
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon fi-5" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="3"/>
-                <path d="M16 2v4M8 2v4M3 10h18"/>
-                <path d="m9 16 2 2 4-4"/>
-              </svg>
-            </div>
-            <h3>
-              <span class="l-en">Daily Quests &amp; 7-Day Rewards</span>
-              <span class="l-pl">Codzienne zadania i 7-dniowe nagrody</span>
-            </h3>
-            <p>
-              <span class="l-en">Three fresh daily quests rolled every calendar day across care, tidying, and bonding, plus an escalating 7-day login streak with coins, items &amp; XP.</span>
-              <span class="l-pl">Trzy świeże zadania każdego dnia (opieka, sprzątanie i więź ze stworkiem) oraz rosnące 7-dniowe nagrody za regularne powroty z monetami, przedmiotami i XP.</span>
-            </p>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-icon fi-6" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-            </div>
-            <h3>
-              <span class="l-en">16 Languages, Privacy-First &amp; Offline</span>
-              <span class="l-pl">16 języków, prywatność i gra offline</span>
-            </h3>
-            <p>
-              <span class="l-en">Play in 16 languages with no account or login. Saves stay locally on your device, rewarded ads are strictly optional (no banners or forced pop-ups), and a neutral age gate protects younger players.</span>
-              <span class="l-pl">Gra dostępna w 16 językach bez logowania i konta. Zapis zostaje na urządzeniu, reklamy są wyłącznie opcjonalne (zero bannerów i wymuszonych wyskoków), a neutralna bramka wieku chroni młodszych graczy.</span>
-            </p>
-          </article>
+          </div>
+          <span class="chip">TeamPlay Studio</span>
         </div>
       </section>
 
@@ -1096,8 +1491,8 @@
             <span class="l-pl">Kontakt i wsparcie</span>
           </h2>
           <p>
-            <span class="l-en">Questions about Tamagoroom, bug reports, or privacy requests? Write to us directly.</span>
-            <span class="l-pl">Pytania o Tamagoroom, zgłoszenia błędów lub sprawy prywatności? Napisz do nas bezpośrednio.</span>
+            <span class="l-en">Questions about our games, bug reports, or privacy requests? Write to us directly.</span>
+            <span class="l-pl">Pytania o nasze gry, zgłoszenia błędów lub sprawy prywatności? Napisz do nas bezpośrednio.</span>
           </p>
         </div>
         <div class="contact-pills">
@@ -1194,8 +1589,8 @@
         root.dataset.lang = lang;
         root.lang = lang;
         document.title = lang === 'pl'
-          ? 'TeamPlay Studio — Tamagoroom (PL)'
-          : 'TeamPlay Studio — Tamagoroom';
+          ? 'TeamPlay Studio — Gry mobilne'
+          : 'TeamPlay Studio — Mobile Games';
         document.querySelectorAll('[data-ui-lang]').forEach(function (btn) {
           btn.setAttribute('aria-pressed', btn.dataset.uiLang === lang ? 'true' : 'false');
         });
@@ -1219,6 +1614,52 @@
           setShotLang(btn.dataset.shotLang);
         });
       });
+
+      // Topbar Games dropdown + Accordion deep-linking
+      var gamesBtn = document.getElementById('games-menu-btn');
+      var gamesMenu = document.getElementById('games-dropdown');
+
+      function setDropdownOpen(open) {
+        if (!gamesBtn || !gamesMenu) return;
+        gamesMenu.hidden = !open;
+        gamesBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      if (gamesBtn && gamesMenu) {
+        gamesBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          setDropdownOpen(gamesMenu.hidden);
+        });
+
+        document.addEventListener('click', function (ev) {
+          if (!gamesMenu.hidden && !ev.target.closest('.nav-dropdown')) {
+            setDropdownOpen(false);
+          }
+        });
+      }
+
+      function openAncestorAccordion(targetEl) {
+        if (!targetEl) return;
+        var details = targetEl.matches('details') ? targetEl : targetEl.closest('details');
+        if (details) details.open = true;
+      }
+
+      document.querySelectorAll('[data-open-game]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setDropdownOpen(false);
+          var id = link.dataset.openGame;
+          var target = document.getElementById(id);
+          openAncestorAccordion(target);
+        });
+      });
+
+      function ensureHashTargetOpen() {
+        if (!location.hash || location.hash.length < 2) return;
+        var target = document.getElementById(location.hash.slice(1));
+        openAncestorAccordion(target);
+      }
+      window.addEventListener('hashchange', ensureHashTargetOpen);
+      ensureHashTargetOpen();
 
       // Lightbox
       var lb = document.getElementById('lightbox');
@@ -1255,7 +1696,10 @@
         if (ev.target === lb) closeLightbox();
       });
       document.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+        if (ev.key === 'Escape') {
+          if (lb.classList.contains('open')) closeLightbox();
+          setDropdownOpen(false);
+        }
       });
 
       // Initial sync
