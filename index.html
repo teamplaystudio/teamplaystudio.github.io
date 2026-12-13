@@ -1085,7 +1085,7 @@
           </button>
           <div id="games-dropdown" class="dropdown-menu" hidden>
             <a class="drop-item" href="#tamagoroom" data-open-game="tamagoroom">
-              <img class="drop-icon" src="./img/tamagoroom-icon.png" width="32" height="32" alt="Tamagoroom icon">
+              <img class="drop-icon" src="./img/tamagoroom-icon.webp" width="32" height="32" alt="Tamagoroom icon">
               <span>
                 <strong>Tamagoroom</strong>
                 <small class="l-en">Pet Puzzle &middot; Coming Soon</small>
@@ -1170,7 +1170,7 @@
         <details class="game-accordion" id="tamagoroom" open>
           <summary class="game-summary">
             <div class="game-summary-left">
-              <img class="summary-icon" src="./img/tamagoroom-icon.png" width="512" height="512" alt="Tamagoroom icon">
+              <img class="summary-icon" src="./img/tamagoroom-icon.webp" width="192" height="192" alt="Tamagoroom icon">
               <div>
                 <div class="summary-title-row">
                   <span class="summary-title">Tamagoroom</span>
@@ -1199,7 +1199,7 @@
             <div class="game-hero-grid">
               <div>
                 <div class="brand-lockup">
-                  <img class="game-logo" src="./img/tamagoroom-logo.png" width="520" height="484" alt="Tamagoroom Pet Puzzle logo">
+                  <img class="game-logo" src="./img/tamagoroom-logo.webp" width="480" height="447" alt="Tamagoroom Pet Puzzle logo">
                 </div>
 
                 <h3 class="game-hero-title">
@@ -1265,7 +1265,7 @@
 
               <div class="hero-phone-wrap">
                 <div class="phone-frame hero-phone" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom pet room screenshot">
-                  <img data-shot="pet" src="./img/shot-pet-pl.jpg" width="720" height="1280" alt="Tamagoroom virtual pet room">
+                  <img data-shot="pet" src="./img/shot-pet-pl.webp" width="540" height="960" alt="Tamagoroom virtual pet room">
                 </div>
               </div>
             </div>
@@ -1294,7 +1294,7 @@
               <div class="gallery-grid">
                 <figure class="shot-item" style="margin:0;">
                   <div class="phone-frame" data-zoom-key="room" role="button" tabindex="0" aria-label="Zoom room puzzle screenshot">
-                    <img data-shot="room" src="./img/shot-room-pl.jpg" width="720" height="1280" alt="Tamagoroom room-sorting puzzle">
+                    <img loading="lazy" data-shot="room" src="./img/shot-room-pl.webp" width="540" height="960" alt="Tamagoroom room-sorting puzzle">
                   </div>
                   <figcaption class="shot-cap">
                     <span class="l-en">Room-Sorting Puzzle</span>
@@ -1308,7 +1308,7 @@
 
                 <figure class="shot-item" style="margin:0;">
                   <div class="phone-frame" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom pet room screenshot">
-                    <img data-shot="pet" src="./img/shot-pet-pl.jpg" width="720" height="1280" alt="Tamagoroom virtual pet room">
+                    <img loading="lazy" data-shot="pet" src="./img/shot-pet-pl.webp" width="540" height="960" alt="Tamagoroom virtual pet room">
                   </div>
                   <figcaption class="shot-cap">
                     <span class="l-en">Cozy Pet Care</span>
@@ -1322,7 +1322,7 @@
 
                 <figure class="shot-item" style="margin:0;">
                   <div class="phone-frame" data-zoom-key="rooms" role="button" tabindex="0" aria-label="Zoom room levels screenshot">
-                    <img data-shot="rooms" src="./img/shot-rooms-pl.jpg" width="720" height="1280" alt="Tamagoroom room levels">
+                    <img loading="lazy" data-shot="rooms" src="./img/shot-rooms-pl.webp" width="540" height="960" alt="Tamagoroom room levels">
                   </div>
                   <figcaption class="shot-cap">
                     <span class="l-en">6 Hand-Crafted Rooms</span>
@@ -1528,7 +1528,8 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var currentShotLang = (root.dataset.lang === 'pl') ? 'pl' : 'en';
+      var shotLanguages = ['pl'];
+      var currentShotLang = 'pl';
       var fallbackNote = document.getElementById('shot-fallback-note');
 
       var captions = {
@@ -1557,31 +1558,16 @@
         try { localStorage.setItem('tps_theme', theme); } catch (e) {}
       }
 
-      function checkFallbackNote() {
-        if (!fallbackNote) return;
-        var anyFallback = false;
-        document.querySelectorAll('img[data-shot]').forEach(function (img) {
-          if (img.dataset.fallback === '1') anyFallback = true;
-        });
-        fallbackNote.hidden = !anyFallback;
-      }
-
       function setShotLang(lang) {
-        currentShotLang = lang;
+        var availableLang = shotLanguages.includes(lang) ? lang : 'pl';
         document.querySelectorAll('.shot-lang-btn').forEach(function (btn) {
           btn.setAttribute('aria-pressed', btn.dataset.shotLang === lang ? 'true' : 'false');
         });
-        if (fallbackNote) fallbackNote.hidden = true;
+        if (fallbackNote) fallbackNote.hidden = availableLang === lang;
+        if (currentShotLang === availableLang) return;
+        currentShotLang = availableLang;
         document.querySelectorAll('img[data-shot]').forEach(function (img) {
-          var key = img.dataset.shot;
-          img.dataset.fallback = '';
-          img.onerror = function () {
-            if (img.dataset.fallback === '1') return;
-            img.dataset.fallback = '1';
-            img.src = './img/shot-' + key + '-pl.jpg';
-            checkFallbackNote();
-          };
-          img.src = './img/shot-' + key + '-' + lang + '.jpg';
+          img.src = './img/shot-' + img.dataset.shot + '-' + currentShotLang + '.webp';
         });
       }
 
@@ -1667,9 +1653,9 @@
       var lbCap = document.getElementById('lightbox-cap');
       var lbClose = document.getElementById('lightbox-close');
 
-      function openLightbox(key, imgEl) {
+      function openLightbox(key) {
         var ui = root.dataset.lang === 'pl' ? 'pl' : 'en';
-        lbImg.src = imgEl ? imgEl.src : ('./img/shot-' + key + '-' + currentShotLang + '.jpg');
+        lbImg.src = './img/shot-' + key + '-' + currentShotLang + '.jpg';
         lbCap.textContent = (captions[ui] && captions[ui][key]) || '';
         lb.classList.add('open');
       }
@@ -1681,12 +1667,12 @@
 
       document.querySelectorAll('[data-zoom-key]').forEach(function (frame) {
         frame.addEventListener('click', function () {
-          openLightbox(frame.dataset.zoomKey, frame.querySelector('img'));
+          openLightbox(frame.dataset.zoomKey);
         });
         frame.addEventListener('keydown', function (ev) {
           if (ev.key === 'Enter' || ev.key === ' ') {
             ev.preventDefault();
-            openLightbox(frame.dataset.zoomKey, frame.querySelector('img'));
+            openLightbox(frame.dataset.zoomKey);
           }
         });
       });
