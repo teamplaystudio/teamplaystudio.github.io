@@ -1,46 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TeamPlay Studio — Cozy Mobile Games</title>
-  <meta name="description" content="TeamPlay Studio — independent mobile game studio creating Tamagoroom, a cozy room-sorting puzzle and virtual pet game.">
+  <title>TeamPlay Studio — Tamagoroom</title>
+  <meta name="description" content="TeamPlay Studio — cozy room-sorting puzzle and virtual companion mobile game Tamagoroom.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="TeamPlay Studio — Tamagoroom">
-  <meta property="og:description" content="Tidy the room. Hug your pet. Cozy room-sorting puzzle and virtual companion mobile game by TeamPlay Studio.">
+  <meta property="og:description" content="Tidy the room. Hug your pet. Cozy room-sorting puzzle and virtual companion mobile game.">
   <meta property="og:url" content="https://teamplaystudio.com/">
   <meta property="og:image" content="https://teamplaystudio.com/img/tamagoroom-icon.png">
   <link rel="icon" type="image/png" href="./img/favicon.png">
   <link rel="apple-touch-icon" href="./img/tamagoroom-icon.png">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var savedTheme = localStorage.getItem('tps_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          root.dataset.theme = savedTheme;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.dataset.theme = 'dark';
+        }
+        var hash = (location.hash || '').toLowerCase();
+        var lang = (hash === '#pl') ? 'pl' : (hash === '#en' ? 'en' : localStorage.getItem('tps_lang'));
+        if (lang !== 'pl' && lang !== 'en') {
+          lang = (navigator.language || '').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en';
+        }
+        root.dataset.lang = lang;
+        root.lang = lang;
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root {
+    :root,
+    html[data-theme="light"] {
       --bg: #FBF1E2;
       --bg-deep: #F1DFC4;
       --surface: #FFF9EF;
       --surface-warm: #FDF4E6;
+      --surface-glass: rgba(255, 249, 239, 0.90);
       --border: #EED8BA;
       --ink: #5A3A22;
       --ink-soft: #8A6342;
       --ink-faint: #B2906C;
       --teal: #2F7D83;
       --teal-dark: #236166;
-      --leaf: #8CBE84;
+      --teal-fg: #FFF9EF;
       --leaf-deep: #4F8A52;
+      --chip-green-bg: #DCEFE5;
+      --chip-green-fg: #3B7340;
+      --eyebrow-bg: #FCE2CC;
+      --eyebrow-fg: #8A4A1E;
       --peach: #F6C49A;
-      --mint: #A8D6BD;
-      --honey: #EFB950;
-      --pink: #F2B5BC;
+      --phone-bezel: #4A301C;
+      --phone-rim: #7A5436;
       --shadow: rgba(95, 63, 33, 0.12);
-      --shadow-strong: rgba(95, 63, 33, 0.18);
+      --shadow-strong: rgba(95, 63, 33, 0.22);
+      --glow-1: rgba(246, 196, 154, 0.44);
+      --glow-2: rgba(168, 214, 189, 0.36);
+      --glow-3: rgba(239, 185, 80, 0.20);
+      --icon-1-bg: #FCE2CC;
+      --icon-1-fg: #8A4A1E;
+      --icon-2-bg: #FADDE1;
+      --icon-2-fg: #9A3B48;
+      --icon-3-bg: #DCEFE5;
+      --icon-3-fg: #3B7340;
+      --icon-4-bg: #F9EBCA;
+      --icon-4-fg: #8A5B14;
+      --icon-5-bg: #E5E0F5;
+      --icon-5-fg: #5D4A8C;
+      --icon-6-bg: #D9ECF2;
+      --icon-6-fg: #26657A;
     }
 
-    * {
-      box-sizing: border-box;
+    html[data-theme="dark"] {
+      --bg: #1B1613;
+      --bg-deep: #2C231D;
+      --surface: #251E19;
+      --surface-warm: #2F2620;
+      --surface-glass: rgba(37, 30, 25, 0.90);
+      --border: #42352C;
+      --ink: #F7EBDC;
+      --ink-soft: #CEB89F;
+      --ink-faint: #9B846B;
+      --teal: #63C2C9;
+      --teal-dark: #4CA9B0;
+      --teal-fg: #142224;
+      --leaf-deep: #88CFA0;
+      --chip-green-bg: rgba(136, 207, 160, 0.16);
+      --chip-green-fg: #9FE0B4;
+      --eyebrow-bg: rgba(246, 196, 154, 0.16);
+      --eyebrow-fg: #F6C49A;
+      --peach: #D99B6C;
+      --phone-bezel: #120E0C;
+      --phone-rim: #4D3D31;
+      --shadow: rgba(0, 0, 0, 0.36);
+      --shadow-strong: rgba(0, 0, 0, 0.54);
+      --glow-1: rgba(239, 185, 80, 0.12);
+      --glow-2: rgba(99, 194, 201, 0.12);
+      --glow-3: rgba(195, 181, 222, 0.10);
+      --icon-1-bg: rgba(246, 196, 154, 0.16);
+      --icon-1-fg: #F6C49A;
+      --icon-2-bg: rgba(242, 181, 188, 0.16);
+      --icon-2-fg: #F2B5BC;
+      --icon-3-bg: rgba(136, 207, 160, 0.16);
+      --icon-3-fg: #9FE0B4;
+      --icon-4-bg: rgba(239, 185, 80, 0.16);
+      --icon-4-fg: #F5CE7A;
+      --icon-5-bg: rgba(195, 181, 222, 0.16);
+      --icon-5-fg: #D5C8ED;
+      --icon-6-bg: rgba(99, 194, 201, 0.16);
+      --icon-6-fg: #7DD8DF;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html[data-lang="en"] .l-pl { display: none; }
+    html[data-lang="pl"] .l-en { display: none; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -48,118 +126,167 @@
       min-height: 100vh;
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 900px 540px at 10% -4%, rgba(246, 196, 154, 0.42), transparent 68%),
-        radial-gradient(ellipse 760px 520px at 95% 8%, rgba(168, 214, 189, 0.34), transparent 66%),
-        radial-gradient(ellipse 820px 600px at 50% 100%, rgba(239, 185, 80, 0.18), transparent 72%);
+        radial-gradient(ellipse 960px 560px at 8% -4%, var(--glow-1), transparent 68%),
+        radial-gradient(ellipse 840px 540px at 94% 10%, var(--glow-2), transparent 66%),
+        radial-gradient(ellipse 900px 620px at 50% 100%, var(--glow-3), transparent 72%);
       background-attachment: fixed;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    a {
-      color: var(--teal);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     .wrap {
-      max-width: 1080px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 26px 20px 56px;
+      padding: 24px 20px 60px;
     }
 
-    /* Header bar */
+    /* Topbar */
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 12px 18px;
+      gap: 12px;
+      padding: 10px 16px;
       margin-bottom: 26px;
-      background: rgba(255, 249, 239, 0.92);
+      background: var(--surface-glass);
+      backdrop-filter: blur(8px);
       border: 2px solid var(--border);
       border-radius: 999px;
-      box-shadow: 0 8px 22px var(--shadow);
+      box-shadow: 0 10px 26px var(--shadow);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       color: var(--ink);
       font-weight: 800;
       font-size: 1.12rem;
       letter-spacing: -0.01em;
     }
-
-    .brand:hover {
-      text-decoration: none;
-    }
+    .brand:hover { text-decoration: none; }
 
     .brand-mark {
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--leaf), var(--teal));
+      background: linear-gradient(135deg, #8CBE84, #2F7D83);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 10px rgba(47, 125, 131, 0.25);
+      box-shadow: 0 4px 12px rgba(47, 125, 131, 0.28);
       flex-shrink: 0;
     }
 
-    .nav-links {
+    .nav-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .nav-links a {
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--ink);
-      transition: background-color 0.15s ease, color 0.15s ease;
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
     }
 
+    .nav-links a {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      transition: background-color 0.15s ease;
+    }
     .nav-links a:hover {
       background-color: var(--bg-deep);
       text-decoration: none;
     }
-
     .nav-links a.nav-cta {
       background-color: var(--teal);
-      color: #FFF9EF;
+      color: var(--teal-fg);
     }
-
     .nav-links a.nav-cta:hover {
       background-color: var(--teal-dark);
     }
 
-    /* Main Hero Showcase */
+    .controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg button[aria-pressed="true"] {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-deep);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      background-color: var(--surface-warm);
+    }
+    html[data-theme="light"] .icon-sun { display: none; }
+    html[data-theme="dark"] .icon-moon { display: none; }
+
+    /* Hero */
     .hero-card {
       background: linear-gradient(155deg, var(--surface) 0%, var(--surface-warm) 100%);
       border: 2px solid var(--border);
       border-radius: 30px;
-      padding: 36px;
-      box-shadow: 0 18px 42px var(--shadow);
-      margin-bottom: 24px;
-      position: relative;
-      overflow: hidden;
+      padding: 38px;
+      box-shadow: 0 18px 44px var(--shadow);
+      margin-bottom: 28px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.8fr);
+      gap: 36px;
       align-items: center;
     }
 
@@ -175,82 +302,71 @@
       width: 96px;
       height: 96px;
       border-radius: 22%;
-      border: 3px solid #FFF9EF;
-      box-shadow: 0 10px 24px var(--shadow-strong);
+      border: 3px solid var(--surface);
+      box-shadow: 0 12px 26px var(--shadow-strong);
       object-fit: cover;
       flex-shrink: 0;
     }
 
     .game-logo {
-      width: 176px;
+      width: 210px;
       max-width: 100%;
       height: auto;
       display: block;
-      filter: drop-shadow(0 6px 12px rgba(95, 63, 33, 0.14));
+      filter: drop-shadow(0 6px 14px var(--shadow));
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
-      background-color: #FCE2CC;
-      color: #8A4A1E;
+      background-color: var(--eyebrow-bg);
+      color: var(--eyebrow-fg);
       font-size: 0.8rem;
       font-weight: 800;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.75rem, 3.3vw, 2.35rem);
-      line-height: 1.18;
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+      line-height: 1.15;
       color: var(--ink);
       letter-spacing: -0.02em;
     }
 
     .lead {
-      margin: 0 0 14px;
-      font-size: 1.04rem;
-      color: var(--ink);
-    }
-
-    .pl-note {
       margin: 0 0 18px;
-      padding: 10px 14px;
-      background-color: rgba(241, 223, 196, 0.45);
-      border-left: 4px solid var(--peach);
-      border-radius: 0 12px 12px 0;
+      font-size: 1.07rem;
       color: var(--ink-soft);
-      font-size: 0.95rem;
+      max-width: 56ch;
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .chip {
       display: inline-flex;
       align-items: center;
-      padding: 5px 12px;
+      padding: 5px 13px;
       border-radius: 999px;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 700;
       background-color: var(--bg-deep);
       color: var(--ink);
-      border: 1px solid rgba(178, 144, 108, 0.35);
+      border: 1px solid var(--border);
     }
 
     .chip.green {
-      background-color: #DCEFE5;
-      color: var(--leaf-deep);
-      border-color: rgba(79, 138, 82, 0.25);
+      background-color: var(--chip-green-bg);
+      color: var(--chip-green-fg);
     }
 
     .cta-row {
@@ -264,13 +380,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 13px 24px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.94rem;
-      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      font-size: 0.95rem;
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
-
     .btn:hover {
       text-decoration: none;
       transform: translateY(-2px);
@@ -278,42 +393,49 @@
 
     .btn-primary {
       background-color: var(--teal);
-      color: #FFF9EF;
-      box-shadow: 0 8px 18px rgba(47, 125, 131, 0.26);
+      color: var(--teal-fg);
+      box-shadow: 0 8px 20px var(--shadow);
     }
-
-    .btn-primary:hover {
-      background-color: var(--teal-dark);
-    }
+    .btn-primary:hover { background-color: var(--teal-dark); }
 
     .btn-secondary {
       background-color: var(--surface);
       color: var(--ink);
       border: 2px solid var(--border);
     }
+    .btn-secondary:hover { background-color: var(--bg-deep); }
 
-    .btn-secondary:hover {
-      background-color: var(--bg-deep);
+    .hero-phone-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
     }
 
-    /* 3-Phone Gallery */
-    .phone-stage {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 12px 4px;
+    .hero-phone-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 10% 8%;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow-1) 0%, transparent 72%);
+      z-index: 0;
+      pointer-events: none;
     }
 
     .phone-frame {
-      width: 31%;
-      max-width: 170px;
-      background-color: #4A301C;
-      padding: 7px;
-      border-radius: 24px;
-      box-shadow: 0 16px 32px rgba(90, 58, 34, 0.22);
-      border: 2px solid #7A5436;
-      transition: transform 0.2s ease;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background-color: var(--phone-bezel);
+      padding: 9px;
+      border-radius: 30px;
+      border: 2px solid var(--phone-rim);
+      box-shadow: 0 22px 44px var(--shadow-strong);
+      cursor: zoom-in;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .phone-frame:hover {
+      transform: translateY(-4px);
     }
 
     .phone-frame img {
@@ -322,37 +444,139 @@
       height: auto;
       aspect-ratio: 9 / 16;
       object-fit: cover;
-      border-radius: 17px;
+      border-radius: 22px;
       background-color: var(--bg);
     }
 
-    .phone-left {
-      transform: rotate(-4deg) translateY(10px);
+    .hero-phone {
+      max-width: 296px;
     }
 
-    .phone-center {
-      width: 35%;
-      max-width: 190px;
-      z-index: 2;
-      transform: translateY(-8px);
-      box-shadow: 0 22px 40px rgba(90, 58, 34, 0.28);
+    /* Section Headings */
+    .section-card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 14px 34px var(--shadow);
+      margin-bottom: 28px;
     }
 
-    .phone-right {
-      transform: rotate(4deg) translateY(10px);
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
-    .phone-frame:hover {
-      transform: translateY(-10px) scale(1.03);
-      z-index: 3;
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      color: var(--ink);
     }
 
-    /* Feature highlights */
+    .section-head p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+
+    /* Gallery */
+    .shot-lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .shot-lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .shot-lang-btn[aria-pressed="true"] {
+      background-color: var(--teal);
+      color: var(--teal-fg);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .shot-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .shot-item .phone-frame {
+      max-width: 336px;
+    }
+
+    .shot-cap {
+      margin-top: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .shot-sub {
+      margin-top: 2px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+
+    .shot-note {
+      margin: 16px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-faint);
+      text-align: center;
+    }
+
+    /* Features 3x2 */
+    .features-section {
+      margin-bottom: 28px;
+    }
+
+    .features-head {
+      margin-bottom: 18px;
+      padding: 0 4px;
+    }
+
+    .features-head h2 {
+      margin: 0 0 4px;
+      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      color: var(--ink);
+    }
+
+    .features-head p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
-      margin-bottom: 24px;
     }
 
     .feature-card {
@@ -361,11 +585,16 @@
       border-radius: 22px;
       padding: 24px;
       box-shadow: 0 10px 24px var(--shadow);
+      transition: transform 0.15s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
     }
 
     .feature-icon {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
       display: inline-flex;
       align-items: center;
@@ -373,22 +602,14 @@
       margin-bottom: 14px;
     }
 
-    .icon-peach {
-      background-color: #FCE2CC;
-      color: #8A4A1E;
-    }
+    .fi-1 { background-color: var(--icon-1-bg); color: var(--icon-1-fg); }
+    .fi-2 { background-color: var(--icon-2-bg); color: var(--icon-2-fg); }
+    .fi-3 { background-color: var(--icon-3-bg); color: var(--icon-3-fg); }
+    .fi-4 { background-color: var(--icon-4-bg); color: var(--icon-4-fg); }
+    .fi-5 { background-color: var(--icon-5-bg); color: var(--icon-5-fg); }
+    .fi-6 { background-color: var(--icon-6-bg); color: var(--icon-6-fg); }
 
-    .icon-pink {
-      background-color: #FADDE1;
-      color: #9A3B48;
-    }
-
-    .icon-mint {
-      background-color: #DCEFE5;
-      color: var(--leaf-deep);
-    }
-
-    .feature-card h2 {
+    .feature-card h3 {
       margin: 0 0 8px;
       font-size: 1.12rem;
       color: var(--ink);
@@ -396,17 +617,17 @@
 
     .feature-card p {
       margin: 0;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ink-soft);
     }
 
-    /* Contact card */
+    /* Contact */
     .contact-card {
       background-color: var(--surface);
       border: 2px solid var(--border);
       border-radius: 24px;
       padding: 26px 30px;
-      box-shadow: 0 10px 26px var(--shadow);
+      box-shadow: 0 12px 28px var(--shadow);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -473,57 +694,84 @@
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(16, 12, 10, 0.86);
+      backdrop-filter: blur(6px);
+    }
+    .lightbox.open { display: flex; }
 
-      .phone-stage {
-        margin-top: 8px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
+    .lightbox-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: min(92vw, 480px);
     }
 
-    @media (max-width: 600px) {
-      .topbar {
-        border-radius: 20px;
-      }
+    .lightbox-img {
+      max-height: 85vh;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      border-radius: 24px;
+      border: 3px solid rgba(255, 249, 239, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      background-color: #1B1613;
+    }
 
-      .hero-card {
-        padding: 22px;
-        border-radius: 24px;
-      }
+    .lightbox-cap {
+      margin-top: 12px;
+      color: #FFF9EF;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-align: center;
+    }
 
-      .app-icon {
-        width: 80px;
-        height: 80px;
-      }
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 249, 239, 0.35);
+      background-color: #251E19;
+      color: #FFF9EF;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-      .game-logo {
-        width: 148px;
-      }
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-phone { max-width: 280px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
-      .phone-left,
-      .phone-right,
-      .phone-center {
-        transform: none;
-        width: 32%;
-      }
-
-      .phone-frame {
-        padding: 5px;
-        border-radius: 16px;
-      }
-
-      .phone-frame img {
-        border-radius: 12px;
-      }
+    @media (max-width: 640px) {
+      .topbar { border-radius: 22px; padding: 12px 14px; }
+      .nav-links { display: none; }
+      .hero-card, .section-card { padding: 22px; border-radius: 22px; }
+      .app-icon { width: 80px; height: 80px; }
+      .game-logo { width: 168px; }
+      .gallery-grid { grid-template-columns: 1fr; gap: 24px; }
+      .shot-item .phone-frame { max-width: 310px; }
+      .features-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -540,11 +788,32 @@
         </span>
         <span>TeamPlay Studio</span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#tamagoroom">Tamagoroom</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="./privacy.html">Privacy Policy</a>
-      </nav>
+
+      <div class="nav-group">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#tamagoroom">Tamagoroom</a>
+          <a href="#screenshots"><span class="l-en">Screenshots</span><span class="l-pl">Screeny</span></a>
+          <a href="#features"><span class="l-en">Features</span><span class="l-pl">Funkcje</span></a>
+          <a href="#contact"><span class="l-en">Contact</span><span class="l-pl">Kontakt</span></a>
+          <a id="nav-privacy" class="nav-cta" href="./privacy.html"><span class="l-en">Privacy</span><span class="l-pl">Prywatność</span></a>
+        </nav>
+
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Language">
+            <button type="button" data-ui-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-ui-lang="pl" aria-pressed="false">PL</button>
+          </div>
+          <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+        </div>
+      </div>
     </header>
 
     <main>
@@ -552,93 +821,272 @@
         <div class="hero-grid">
           <div>
             <div class="brand-lockup">
-              <img class="app-icon" src="./img/tamagoroom-icon.png" width="512" height="512" alt="Tamagoroom app icon">
+              <img class="app-icon" src="./img/tamagoroom-icon.png" width="512" height="512" alt="Tamagoroom icon">
               <img class="game-logo" src="./img/tamagoroom-logo.png" width="520" height="484" alt="Tamagoroom Pet Puzzle logo">
             </div>
 
-            <span class="eyebrow">Mobile Game · TeamPlay Studio</span>
-            <h1>Tidy the room. Hug your pet.</h1>
+            <span class="eyebrow">
+              <span class="l-en">Mobile Game &middot; TeamPlay Studio</span>
+              <span class="l-pl">Gra mobilna &middot; TeamPlay Studio</span>
+            </span>
+
+            <h1>
+              <span class="l-en">Tidy the room.<br>Hug your pet.</span>
+              <span class="l-pl">Ogarnij pokój.<br>Przytul stworka.</span>
+            </h1>
+
             <p class="lead">
-              A warm, tactile room-sorting puzzle paired with a fluffy virtual companion. Clean up cozy cluttered rooms, collect coins, hatch your buddy, and take care of it between levels.
-            </p>
-            <p class="pl-note" lang="pl">
-              <strong>Ogarnij pokój. Przytul stworka.</strong> Przytulna gra logiczna o porządkowaniu pokoi i opiece nad własnym zwierzaczkiem.
+              <span class="l-en">A warm, tactile room-sorting puzzle paired with a fluffy virtual companion. Clean up cluttered cozy rooms, pack items into order boxes, hatch your buddy, and care for it between levels.</span>
+              <span class="l-pl">Przytulna gra łącząca porządkowanie zagraconych pokoi z opieką nad wirtualnym zwierzaczkiem. Układaj przedmioty do pudełek, wykluj własnego stworka i dbaj o niego między poziomami.</span>
             </p>
 
             <div class="chips">
-              <span class="chip green">Android · Coming Soon</span>
-              <span class="chip">16 Languages</span>
-              <span class="chip">Free to Play</span>
-              <span class="chip">Local Save</span>
+              <span class="chip green">
+                <span class="l-en">Android &middot; Coming Soon</span>
+                <span class="l-pl">Android &middot; Wkrótce</span>
+              </span>
+              <span class="chip">
+                <span class="l-en">16 Languages</span>
+                <span class="l-pl">16 języków</span>
+              </span>
+              <span class="chip">
+                <span class="l-en">Free to Play</span>
+                <span class="l-pl">Darmowa</span>
+              </span>
+              <span class="chip">
+                <span class="l-en">Offline Save</span>
+                <span class="l-pl">Zapis offline</span>
+              </span>
             </div>
 
             <div class="cta-row">
-              <a class="btn btn-primary" href="./privacy.html">Privacy Policy / Polityka Prywatności</a>
-              <a class="btn btn-secondary" href="mailto:support@teamplaystudio.com">Player Support</a>
+              <a id="hero-privacy" class="btn btn-primary" href="./privacy.html">
+                <span class="l-en">Privacy Policy</span>
+                <span class="l-pl">Polityka Prywatności</span>
+              </a>
+              <a class="btn btn-secondary" href="mailto:support@teamplaystudio.com">
+                <span class="l-en">Player Support</span>
+                <span class="l-pl">Pomoc dla graczy</span>
+              </a>
             </div>
           </div>
 
-          <div class="phone-stage" aria-label="Tamagoroom gameplay screenshots">
-            <div class="phone-frame phone-left">
-              <img src="./img/shot-room.jpg" width="540" height="960" alt="Tamagoroom room-sorting puzzle gameplay">
-            </div>
-            <div class="phone-frame phone-center">
-              <img src="./img/shot-pet.jpg" width="540" height="960" alt="Tamagoroom virtual pet care room">
-            </div>
-            <div class="phone-frame phone-right">
-              <img src="./img/shot-rooms.jpg" width="540" height="960" alt="Tamagoroom room levels overview">
+          <div class="hero-phone-wrap">
+            <div class="phone-frame hero-phone" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom pet room screenshot">
+              <img data-shot="pet" src="./img/shot-pet-pl.jpg" width="720" height="1280" alt="Tamagoroom virtual pet room">
             </div>
           </div>
         </div>
       </section>
 
-      <section class="features-grid" aria-label="Game highlights">
-        <article class="feature-card">
-          <div class="feature-icon icon-peach" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
-              <path d="m3.3 7 8.7 5 8.7-5"/>
-              <path d="M12 22V12"/>
-            </svg>
+      <section id="screenshots" class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>
+              <span class="l-en">Inside Tamagoroom</span>
+              <span class="l-pl">Zajrzyj do gry</span>
+            </h2>
+            <p>
+              <span class="l-en">Click any screenshot to enlarge, or preview the game in different languages.</span>
+              <span class="l-pl">Kliknij dowolny ekran, aby powiększyć, albo podejrzyj grę w innych językach.</span>
+            </p>
           </div>
-          <h2>Cozy Room Sorting</h2>
-          <p>Hand-crafted rooms packed with charming objects, satisfying combos, and zero forced banners or pop-up ads.</p>
-        </article>
 
-        <article class="feature-card">
-          <div class="feature-icon icon-pink" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-            </svg>
+          <div class="shot-lang-bar" role="group" aria-label="Screenshot language">
+            <button type="button" class="shot-lang-btn" data-shot-lang="en" aria-pressed="false">English</button>
+            <button type="button" class="shot-lang-btn" data-shot-lang="pl" aria-pressed="true">Polski</button>
+            <button type="button" class="shot-lang-btn" data-shot-lang="de" aria-pressed="false">Deutsch</button>
+            <button type="button" class="shot-lang-btn" data-shot-lang="es" aria-pressed="false">Español</button>
           </div>
-          <h2>Virtual Companion</h2>
-          <p>Hatch an egg, pick a friendly pet name, feed, wash, heal, play, and watch your companion evolve as you progress.</p>
-        </article>
+        </div>
 
-        <article class="feature-card">
-          <div class="feature-icon icon-mint" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-          </div>
-          <h2>Privacy-First &amp; Offline</h2>
-          <p>No user accounts or logins. Your save stays on your device, ads are strictly optional rewarded videos, and age-appropriate defaults protect younger players.</p>
-        </article>
+        <div class="gallery-grid">
+          <figure class="shot-item" style="margin:0;">
+            <div class="phone-frame" data-zoom-key="room" role="button" tabindex="0" aria-label="Zoom room puzzle screenshot">
+              <img data-shot="room" src="./img/shot-room-pl.jpg" width="720" height="1280" alt="Tamagoroom room-sorting puzzle">
+            </div>
+            <figcaption class="shot-cap">
+              <span class="l-en">Room-Sorting Puzzle</span>
+              <span class="l-pl">Sprzątanie pokoju</span>
+            </figcaption>
+            <div class="shot-sub">
+              <span class="l-en">Pack categories into crates using your waiting shelf</span>
+              <span class="l-pl">Pakuj kategorie do pudełek przez półkę pomocniczą</span>
+            </div>
+          </figure>
+
+          <figure class="shot-item" style="margin:0;">
+            <div class="phone-frame" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom pet room screenshot">
+              <img data-shot="pet" src="./img/shot-pet-pl.jpg" width="720" height="1280" alt="Tamagoroom virtual pet room">
+            </div>
+            <figcaption class="shot-cap">
+              <span class="l-en">Cozy Pet Care</span>
+              <span class="l-pl">Opieka nad stworkiem</span>
+            </figcaption>
+            <div class="shot-sub">
+              <span class="l-en">Feed, wash, play, heal &amp; dress up your buddy</span>
+              <span class="l-pl">Karm, kąp, lecz, baw się i przebieraj stworka</span>
+            </div>
+          </figure>
+
+          <figure class="shot-item" style="margin:0;">
+            <div class="phone-frame" data-zoom-key="rooms" role="button" tabindex="0" aria-label="Zoom room levels screenshot">
+              <img data-shot="rooms" src="./img/shot-rooms-pl.jpg" width="720" height="1280" alt="Tamagoroom room levels">
+            </div>
+            <figcaption class="shot-cap">
+              <span class="l-en">6 Hand-Crafted Rooms</span>
+              <span class="l-pl">6 ręcznych pokoi</span>
+            </figcaption>
+            <div class="shot-sub">
+              <span class="l-en">Fresh item layouts every time you replay a room</span>
+              <span class="l-pl">Świeże rozłożenie przedmiotów przy każdej rundzie</span>
+            </div>
+          </figure>
+        </div>
+
+        <p id="shot-fallback-note" class="shot-note" hidden>
+          <span class="l-en">Showing Polish preview screens while localized captures for this language are queued for export.</span>
+          <span class="l-pl">Wyświetlono podgląd polski — zrzuty dla tego języka czekają na eksport z Unity.</span>
+        </p>
+      </section>
+
+      <section id="features" class="features-section">
+        <div class="features-head">
+          <h2>
+            <span class="l-en">What Makes Tamagoroom Special</span>
+            <span class="l-pl">Co wyróżnia Tamagoroom</span>
+          </h2>
+          <p>
+            <span class="l-en">Designed as a calm, rewarding loop with real depth and zero pushy monetization.</span>
+            <span class="l-pl">Spokojna, satysfakcjonująca pętla gry z głębią i bez nachalnej monetyzacji.</span>
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon fi-1" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/>
+                <path d="M12 22V12"/>
+              </svg>
+            </div>
+            <h3>
+              <span class="l-en">6 Hand-Crafted Rooms</span>
+              <span class="l-pl">6 ręcznie zaprojektowanych pokoi</span>
+            </h3>
+            <p>
+              <span class="l-en">Bedroom, Kitchen, Pet Corner, Café, Living Room &amp; Playroom. Order crates ask for item categories (not just identical twins) with a tactical waiting shelf and fresh shuffles every run.</span>
+              <span class="l-pl">Sypialnia, Kuchnia, Kącik zwierzaka, Kawiarnia, Salon i Pokój zabaw. Pudełka zbierają całe kategorie przedmiotów z półką pomocniczą i nowym układem w każdej rundzie.</span>
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon fi-2" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="4" r="2"/>
+                <circle cx="18" cy="8" r="2"/>
+                <circle cx="20" cy="16" r="2"/>
+                <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
+              </svg>
+            </div>
+            <h3>
+              <span class="l-en">12 Collectible Companions &amp; Album</span>
+              <span class="l-pl">12 gatunków stworków i album</span>
+            </h3>
+            <p>
+              <span class="l-en">Hatch an egg, evolve your companion through growth stages, discover 12 painted animal species (fox, bunny, panda, duckling, frog, lamb, deer &amp; more), and build your album across generations.</span>
+              <span class="l-pl">Wykluj jajko, rozwijaj stworka przez kolejne etapy, odkrywaj 12 malowanych gatunków (m.in. lisek, króliczek, panda, kaczuszka, żabka, owieczka, jelonek) i zbieraj wpisy w albumie pokoleń.</span>
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon fi-3" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+              </svg>
+            </div>
+            <h3>
+              <span class="l-en">Dress-Up Outfits &amp; 4 Room Themes</span>
+              <span class="l-pl">Przebieranki i 4 wystroje pokoju</span>
+            </h3>
+            <p>
+              <span class="l-en">Style your companion with 12 wearable accessories across hat, face &amp; neck slots (crowns, glasses, scarves, capes) and switch between 4 room themes: Cozy, Mint, Sakura &amp; Night.</span>
+              <span class="l-pl">Ubieraj stworka w 12 dodatków w slotach na głowę, pyszczek i szyję (korony, okulary, szaliki, peleryny) oraz zmieniaj wystrój pokoju: Przytulny, Miętowy, Sakura i Nocny.</span>
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon fi-4" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </div>
+            <h3>
+              <span class="l-en">Living Companion &amp; +25% Care Bonus</span>
+              <span class="l-pl">Żywy stworek i bonus +25% za opiekę</span>
+            </h3>
+            <p>
+              <span class="l-en">Real-time needs, wishes, nap cycles, and playful pet chats — keep your companion thriving to earn +25% bonus coins &amp; XP in every puzzle room.</span>
+              <span class="l-pl">Potrzeby działające w czasie rzeczywistym, życzenia, drzemki i rozmowy ze stworkiem — zadbany pupil daje +25% więcej monet i XP za każdy posprzątany pokój.</span>
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon fi-5" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+                <path d="m9 16 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>
+              <span class="l-en">Daily Quests &amp; 7-Day Rewards</span>
+              <span class="l-pl">Codzienne zadania i 7-dniowe nagrody</span>
+            </h3>
+            <p>
+              <span class="l-en">Three fresh daily quests rolled every calendar day across care, tidying, and bonding, plus an escalating 7-day login streak with coins, items &amp; XP.</span>
+              <span class="l-pl">Trzy świeże zadania każdego dnia (opieka, sprzątanie i więź ze stworkiem) oraz rosnące 7-dniowe nagrody za regularne powroty z monetami, przedmiotami i XP.</span>
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon fi-6" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>
+              <span class="l-en">16 Languages, Privacy-First &amp; Offline</span>
+              <span class="l-pl">16 języków, prywatność i gra offline</span>
+            </h3>
+            <p>
+              <span class="l-en">Play in 16 languages with no account or login. Saves stay locally on your device, rewarded ads are strictly optional (no banners or forced pop-ups), and a neutral age gate protects younger players.</span>
+              <span class="l-pl">Gra dostępna w 16 językach bez logowania i konta. Zapis zostaje na urządzeniu, reklamy są wyłącznie opcjonalne (zero bannerów i wymuszonych wyskoków), a neutralna bramka wieku chroni młodszych graczy.</span>
+            </p>
+          </article>
+        </div>
       </section>
 
       <section id="contact" class="contact-card">
         <div class="contact-copy">
-          <h2>Contact &amp; Support</h2>
-          <p>Questions about Tamagoroom, bug reports, or privacy requests? Reach us directly by email.</p>
+          <h2>
+            <span class="l-en">Contact &amp; Support</span>
+            <span class="l-pl">Kontakt i wsparcie</span>
+          </h2>
+          <p>
+            <span class="l-en">Questions about Tamagoroom, bug reports, or privacy requests? Write to us directly.</span>
+            <span class="l-pl">Pytania o Tamagoroom, zgłoszenia błędów lub sprawy prywatności? Napisz do nas bezpośrednio.</span>
+          </p>
         </div>
         <div class="contact-pills">
           <div class="mail-pill">
-            <span>Player Support</span>
+            <span><span class="l-en">Player Support</span><span class="l-pl">Pomoc dla graczy</span></span>
             <a href="mailto:support@teamplaystudio.com">support@teamplaystudio.com</a>
           </div>
           <div class="mail-pill">
-            <span>General &amp; Privacy</span>
+            <span><span class="l-en">General &amp; Privacy</span><span class="l-pl">Ogólny i prywatność</span></span>
             <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a>
           </div>
         </div>
@@ -648,10 +1096,151 @@
     <footer>
       <span>&copy; 2026 TeamPlay Studio</span>
       <nav class="footer-links" aria-label="Footer navigation">
-        <a href="./privacy.html">Privacy Policy (EN)</a>
+        <a href="./privacy.html#en">Privacy Policy (EN)</a>
         <a href="./privacy.html#pl">Polityka Prywatności (PL)</a>
       </nav>
     </footer>
   </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Tamagoroom screenshot">
+      <div id="lightbox-cap" class="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var currentShotLang = (root.dataset.lang === 'pl') ? 'pl' : 'en';
+      var fallbackNote = document.getElementById('shot-fallback-note');
+
+      var captions = {
+        en: {
+          room: 'Room-Sorting Puzzle',
+          pet: 'Cozy Pet Care',
+          rooms: '6 Hand-Crafted Rooms'
+        },
+        pl: {
+          room: 'Sprzątanie pokoju',
+          pet: 'Opieka nad stworkiem',
+          rooms: '6 ręcznie zaprojektowanych pokoi'
+        }
+      };
+
+      function updatePrivacyLinks(lang) {
+        var href = './privacy.html#' + lang;
+        var navP = document.getElementById('nav-privacy');
+        var heroP = document.getElementById('hero-privacy');
+        if (navP) navP.href = href;
+        if (heroP) heroP.href = href;
+      }
+
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+        try { localStorage.setItem('tps_theme', theme); } catch (e) {}
+      }
+
+      function checkFallbackNote() {
+        if (!fallbackNote) return;
+        var anyFallback = false;
+        document.querySelectorAll('img[data-shot]').forEach(function (img) {
+          if (img.dataset.fallback === '1') anyFallback = true;
+        });
+        fallbackNote.hidden = !anyFallback;
+      }
+
+      function setShotLang(lang) {
+        currentShotLang = lang;
+        document.querySelectorAll('.shot-lang-btn').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.dataset.shotLang === lang ? 'true' : 'false');
+        });
+        if (fallbackNote) fallbackNote.hidden = true;
+        document.querySelectorAll('img[data-shot]').forEach(function (img) {
+          var key = img.dataset.shot;
+          img.dataset.fallback = '';
+          img.onerror = function () {
+            if (img.dataset.fallback === '1') return;
+            img.dataset.fallback = '1';
+            img.src = './img/shot-' + key + '-pl.jpg';
+            checkFallbackNote();
+          };
+          img.src = './img/shot-' + key + '-' + lang + '.jpg';
+        });
+      }
+
+      function setUiLang(lang, syncShots) {
+        root.dataset.lang = lang;
+        root.lang = lang;
+        document.title = lang === 'pl'
+          ? 'TeamPlay Studio — Tamagoroom (PL)'
+          : 'TeamPlay Studio — Tamagoroom';
+        document.querySelectorAll('[data-ui-lang]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.dataset.uiLang === lang ? 'true' : 'false');
+        });
+        updatePrivacyLinks(lang);
+        try { localStorage.setItem('tps_lang', lang); } catch (e) {}
+        if (syncShots) setShotLang(lang);
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      document.querySelectorAll('[data-ui-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setUiLang(btn.dataset.uiLang, true);
+        });
+      });
+
+      document.querySelectorAll('.shot-lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setShotLang(btn.dataset.shotLang);
+        });
+      });
+
+      // Lightbox
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbCap = document.getElementById('lightbox-cap');
+      var lbClose = document.getElementById('lightbox-close');
+
+      function openLightbox(key, imgEl) {
+        var ui = root.dataset.lang === 'pl' ? 'pl' : 'en';
+        lbImg.src = imgEl ? imgEl.src : ('./img/shot-' + key + '-' + currentShotLang + '.jpg');
+        lbCap.textContent = (captions[ui] && captions[ui][key]) || '';
+        lb.classList.add('open');
+      }
+
+      function closeLightbox() {
+        lb.classList.remove('open');
+        lbImg.src = '';
+      }
+
+      document.querySelectorAll('[data-zoom-key]').forEach(function (frame) {
+        frame.addEventListener('click', function () {
+          openLightbox(frame.dataset.zoomKey, frame.querySelector('img'));
+        });
+        frame.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            openLightbox(frame.dataset.zoomKey, frame.querySelector('img'));
+          }
+        });
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lb.addEventListener('click', function (ev) {
+        if (ev.target === lb) closeLightbox();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+      });
+
+      // Initial sync
+      setUiLang(root.dataset.lang === 'pl' ? 'pl' : 'en', true);
+    })();
+  </script>
 </body>
 </html>

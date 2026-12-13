@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,29 +7,76 @@
   <meta name="description" content="Official Privacy Policy (English and Polish) for the mobile game Tamagoroom by TeamPlay Studio.">
   <link rel="icon" type="image/png" href="./img/favicon.png">
   <link rel="apple-touch-icon" href="./img/tamagoroom-icon.png">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js-lang-ready');
+      try {
+        var savedTheme = localStorage.getItem('tps_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          root.dataset.theme = savedTheme;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          root.dataset.theme = 'dark';
+        }
+        var hash = (location.hash || '').toLowerCase();
+        var lang = (hash === '#pl') ? 'pl' : (hash === '#en' ? 'en' : localStorage.getItem('tps_lang'));
+        if (lang !== 'pl' && lang !== 'en') {
+          lang = (navigator.language || '').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en';
+        }
+        root.dataset.lang = lang;
+        root.lang = lang;
+      } catch (e) {}
+    })();
+  </script>
   <style>
-    :root {
+    :root,
+    html[data-theme="light"] {
       --bg: #FBF1E2;
       --bg-deep: #F1DFC4;
       --surface: #FFF9EF;
       --surface-warm: #FDF4E6;
+      --surface-glass: rgba(255, 249, 239, 0.92);
       --border: #EED8BA;
       --ink: #5A3A22;
       --ink-soft: #8A6342;
       --teal: #2F7D83;
       --teal-dark: #236166;
       --leaf-deep: #4F8A52;
+      --badge-bg: #DCEFE5;
       --peach: #F6C49A;
       --shadow: rgba(95, 63, 33, 0.12);
+      --glow-1: rgba(246, 196, 154, 0.38);
+      --glow-2: rgba(168, 214, 189, 0.30);
+      --glow-3: rgba(239, 185, 80, 0.15);
     }
 
-    * {
-      box-sizing: border-box;
+    html[data-theme="dark"] {
+      --bg: #1B1613;
+      --bg-deep: #2C231D;
+      --surface: #251E19;
+      --surface-warm: #2F2620;
+      --surface-glass: rgba(37, 30, 25, 0.92);
+      --border: #42352C;
+      --ink: #F7EBDC;
+      --ink-soft: #CEB89F;
+      --teal: #63C2C9;
+      --teal-dark: #88D7DD;
+      --leaf-deep: #9FE0B4;
+      --badge-bg: rgba(136, 207, 160, 0.16);
+      --peach: #D99B6C;
+      --shadow: rgba(0, 0, 0, 0.36);
+      --glow-1: rgba(239, 185, 80, 0.12);
+      --glow-2: rgba(99, 194, 201, 0.12);
+      --glow-3: rgba(195, 181, 222, 0.10);
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html.js-lang-ready[data-lang="en"] #pl { display: none; }
+    html.js-lang-ready[data-lang="pl"] #en { display: none; }
+    html.js-lang-ready[data-lang="both"] #en,
+    html.js-lang-ready[data-lang="both"] #pl { display: block; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -41,20 +88,15 @@
       -webkit-font-smoothing: antialiased;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 900px 540px at 10% -4%, rgba(246, 196, 154, 0.38), transparent 68%),
-        radial-gradient(ellipse 760px 520px at 95% 8%, rgba(168, 214, 189, 0.30), transparent 66%),
-        radial-gradient(ellipse 820px 600px at 50% 100%, rgba(239, 185, 80, 0.15), transparent 72%);
+        radial-gradient(ellipse 900px 540px at 10% -4%, var(--glow-1), transparent 68%),
+        radial-gradient(ellipse 760px 520px at 95% 8%, var(--glow-2), transparent 66%),
+        radial-gradient(ellipse 820px 600px at 50% 100%, var(--glow-3), transparent 72%);
       background-attachment: fixed;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    a {
-      color: var(--teal);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -65,9 +107,9 @@
     }
 
     .wrap {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 26px 20px 56px;
+      padding: 24px 20px 56px;
     }
 
     .topbar {
@@ -77,8 +119,9 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 24px;
-      padding: 12px 18px;
-      background: rgba(255, 249, 239, 0.94);
+      padding: 10px 16px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(8px);
       border: 2px solid var(--border);
       border-radius: 999px;
       box-shadow: 0 8px 22px var(--shadow);
@@ -91,7 +134,6 @@
       font-weight: 800;
       color: var(--ink);
     }
-
     .nav-back:hover {
       text-decoration: none;
       color: var(--teal);
@@ -106,27 +148,79 @@
       flex-shrink: 0;
     }
 
-    .lang-nav {
+    .controls {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
     }
 
-    .lang-pill {
-      display: inline-block;
-      padding: 7px 16px;
-      border-radius: 999px;
+    .seg {
+      display: inline-flex;
       background-color: var(--bg-deep);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: background-color 0.15s ease;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
     }
 
-    .lang-pill:hover {
-      background-color: var(--peach);
-      text-decoration: none;
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
+
+    .seg button[aria-pressed="true"] {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+
+    .both-btn {
+      border: 1px solid var(--border);
+      background-color: var(--bg-deep);
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .both-btn[aria-pressed="true"] {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-deep);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      background-color: var(--surface-warm);
+    }
+    html[data-theme="light"] .icon-sun { display: none; }
+    html[data-theme="dark"] .icon-moon { display: none; }
 
     .card {
       background-color: var(--surface);
@@ -143,7 +237,7 @@
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 800;
-      background-color: #DCEFE5;
+      background-color: var(--badge-bg);
       color: var(--leaf-deep);
       margin-bottom: 10px;
       text-transform: uppercase;
@@ -172,18 +266,9 @@
       color: var(--teal-dark);
     }
 
-    p {
-      margin: 0 0 12px;
-    }
-
-    ul {
-      margin: 8px 0 14px;
-      padding-left: 22px;
-    }
-
-    li {
-      margin-bottom: 8px;
-    }
+    p { margin: 0 0 12px; }
+    ul { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 8px; }
 
     .meta-box {
       background-color: var(--surface-warm);
@@ -195,13 +280,8 @@
       font-size: 0.96rem;
     }
 
-    .meta-box p {
-      margin: 0 0 5px;
-    }
-
-    .meta-box p:last-child {
-      margin-bottom: 0;
-    }
+    .meta-box p { margin: 0 0 5px; }
+    .meta-box p:last-child { margin-bottom: 0; }
 
     footer {
       margin-top: 20px;
@@ -216,14 +296,8 @@
     }
 
     @media (max-width: 600px) {
-      .topbar {
-        border-radius: 20px;
-      }
-
-      .card {
-        padding: 22px;
-        border-radius: 20px;
-      }
+      .topbar { border-radius: 22px; padding: 12px 14px; }
+      .card { padding: 22px; border-radius: 20px; }
     }
   </style>
 </head>
@@ -234,10 +308,22 @@
         <img class="nav-icon" src="./img/tamagoroom-icon.png" width="512" height="512" alt="Tamagoroom icon">
         <span>&larr; TeamPlay Studio</span>
       </a>
-      <nav class="lang-nav" aria-label="Language navigation">
-        <a class="lang-pill" href="#en">English</a>
-        <a class="lang-pill" href="#pl">Polski</a>
-      </nav>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="pl" aria-pressed="false">PL</button>
+        </div>
+        <button id="both-btn" class="both-btn" type="button" data-lang-btn="both" aria-pressed="false">Show both / Oba</button>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <main>
@@ -405,5 +491,49 @@
       <span><a href="./">teamplaystudio.com</a></span>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js-lang-ready');
+
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+        try { localStorage.setItem('tps_theme', theme); } catch (e) {}
+      }
+
+      function applyLang(lang, persist) {
+        root.dataset.lang = lang;
+        if (lang === 'en' || lang === 'pl') {
+          root.lang = lang;
+          if (persist) {
+            try { localStorage.setItem('tps_lang', lang); } catch (e) {}
+          }
+        }
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.dataset.langBtn === lang ? 'true' : 'false');
+        });
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.dataset.langBtn;
+          applyLang(target, target === 'en' || target === 'pl');
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        var h = (location.hash || '').toLowerCase();
+        if (h === '#pl') applyLang('pl', true);
+        else if (h === '#en') applyLang('en', true);
+      });
+
+      applyLang(root.dataset.lang === 'pl' ? 'pl' : 'en', false);
+    })();
+  </script>
 </body>
 </html>
