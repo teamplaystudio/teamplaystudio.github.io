@@ -140,7 +140,12 @@
       color: var(--teal);
     }
 
-    .brand-mark { flex-shrink: 0; }
+    .brand-mark {
+      display: grid;
+      flex-shrink: 0;
+      grid-template: 44px / 44px;
+      place-items: center;
+    }
     html[data-theme="dark"] .brand-mark { filter: brightness(0) invert(1); }
 
     .controls {
@@ -301,7 +306,11 @@
     <header class="topbar">
       <a class="nav-back" href="./">
         <span aria-hidden="true">&larr;</span>
-        <img class="brand-mark" src="./img/teamplay-studio.svg" width="44" height="44" alt="">
+        <picture class="brand-mark">
+          <source media="(prefers-reduced-motion: no-preference)" type="image/webp"
+                  srcset="./img/teamplay-studio-03.webp" width="48" height="48">
+          <img src="./img/teamplay-studio.svg" width="44" height="44" alt="">
+        </picture>
         <span>TeamPlay Studio</span>
       </a>
       <div class="controls">
