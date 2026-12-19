@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy / Polityka Prywatności — Tamagoroom | TeamPlay Studio</title>
   <meta name="description" content="Official Privacy Policy (English and Polish) for the mobile game Tamagoroom by TeamPlay Studio.">
-  <link rel="icon" type="image/png" href="./img/favicon.png?v=2">
+  <link rel="icon" type="image/svg+xml" href="./img/teamplay-ghosts.svg">
+  <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="./img/teamplay-ghosts-white.svg">
   <link rel="apple-touch-icon" href="./img/tamagoroom-icon.png?v=2">
   <script>
     (function () {
@@ -139,14 +140,8 @@
       color: var(--teal);
     }
 
-    .nav-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 22%;
-      border: 2px solid var(--border);
-      object-fit: cover;
-      flex-shrink: 0;
-    }
+    .brand-mark { flex-shrink: 0; }
+    html[data-theme="dark"] .brand-mark { filter: brightness(0) invert(1); }
 
     .controls {
       display: flex;
@@ -305,8 +300,9 @@
   <div class="wrap">
     <header class="topbar">
       <a class="nav-back" href="./">
-        <img class="nav-icon" src="./img/tamagoroom-icon.webp?v=2" width="192" height="192" alt="Tamagoroom icon">
-        <span>&larr; TeamPlay Studio</span>
+        <span aria-hidden="true">&larr;</span>
+        <img class="brand-mark" src="./img/teamplay-ghosts.svg" width="44" height="44" alt="">
+        <span>TeamPlay Studio</span>
       </a>
       <div class="controls">
         <div class="seg" role="group" aria-label="Language">
