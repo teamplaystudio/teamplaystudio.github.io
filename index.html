@@ -640,10 +640,34 @@
       border: 1px solid var(--border);
     }
 
-    .chip.green {
+    .play-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-weight: 800;
+      min-height: 44px;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.94rem;
       background-color: var(--chip-green-bg);
       color: var(--chip-green-fg);
     }
+    .play-link:hover { text-underline-offset: 3px; }
+    .play-link:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    .game-actions { align-items: center; gap: 20px; }
+    .game-actions .play-link {
+      padding: 9px 22px 9px 16px;
+      color: #fff;
+      background: #171717;
+      border: 1px solid #676767;
+      border-radius: 15px;
+      line-height: 1.15;
+      font-size: 1.15rem;
+    }
+    .play-link small { display: block; font-size: 0.76rem; font-weight: 500; }
+    .game-actions > a:not(.play-link) { font-weight: 700; font-size: 0.91rem; }
 
     .hero-phone-wrap {
       display: flex;
@@ -1047,6 +1071,8 @@
       .studio-card, .game-body, .game-subpanel { padding: 20px; border-radius: 22px; }
       .game-summary { padding: 18px 20px; }
       .summary-icon { width: 54px; height: 54px; }
+      .game-actions { justify-content: center; gap: 12px 20px; }
+      .game-actions .play-link { width: 100%; }
       .game-logo { width: 176px; }
       .gallery-grid { grid-template-columns: 1fr; gap: 24px; }
       .shot-lang-bar { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 18px; }
@@ -1169,10 +1195,10 @@
               <div>
                 <div class="summary-title-row">
                   <span class="summary-title">Tamagoroom</span>
-                  <span class="chip green">
-                    <span class="l-en">Android &middot; Coming Soon</span>
-                    <span class="l-pl">Android &middot; Wkrótce</span>
-                  </span>
+                  <a class="play-link" href="https://play.google.com/store/apps/details?id=com.teamplay.tamagoroom" target="_blank" rel="noopener noreferrer" aria-label="Tamagoroom — Google Play">
+                    <img src="./img/google-play.png" width="22" height="22" alt="">
+                    Google Play
+                  </a>
                 </div>
                 <div class="summary-sub">
                   <span class="l-en">Tidy the room. Hug your pet.</span>
@@ -1208,10 +1234,6 @@
                 </p>
 
                 <div class="chips">
-                  <span class="chip green">
-                    <span class="l-en">Android &middot; Coming Soon</span>
-                    <span class="l-pl">Android &middot; Wkrótce</span>
-                  </span>
                   <span class="chip">
                     <span class="l-en">9 rooms</span>
                     <span class="l-pl">9 pokoi</span>
@@ -1246,12 +1268,16 @@
                   </span>
                 </div>
 
-                <div class="cta-row">
-                  <a id="hero-privacy" class="btn btn-primary" href="./privacy.html">
+                <div class="cta-row game-actions">
+                  <a class="play-link" href="https://play.google.com/store/apps/details?id=com.teamplay.tamagoroom" target="_blank" rel="noopener noreferrer">
+                    <img src="./img/google-play.png" width="34" height="34" alt="">
+                    <span><small><span class="l-en">View on</span><span class="l-pl">Zobacz w</span></small>Google Play</span>
+                  </a>
+                  <a id="hero-privacy" href="./privacy.html">
                     <span class="l-en">Privacy Policy</span>
                     <span class="l-pl">Polityka Prywatności</span>
                   </a>
-                  <a class="btn btn-secondary" href="mailto:support@teamplaystudio.com">
+                  <a href="mailto:support@teamplaystudio.com">
                     <span class="l-en">Player Support</span>
                     <span class="l-pl">Pomoc dla graczy</span>
                   </a>
