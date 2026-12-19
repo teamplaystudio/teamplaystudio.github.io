@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TeamPlay Studio — Mobile Games</title>
-  <meta name="description" content="TeamPlay Studio — independent mobile game studio crafting cozy, privacy-friendly games including Tamagoroom.">
+  <meta name="description" content="Meet Tamagoroom, a cozy Android puzzle game by TeamPlay Studio. Sort nine rooms, uncover hidden items and raise a virtual pet between levels.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="TeamPlay Studio — Mobile Games">
-  <meta property="og:description" content="Cozy, tactile, privacy-friendly mobile games by TeamPlay Studio. Discover Tamagoroom: tidy the room, hug your pet.">
+  <meta property="og:description" content="Sort your way from a bedroom to a classroom packed with 144 items. Come home to a little pet who grows up as you play.">
   <meta property="og:url" content="https://teamplaystudio.com/">
   <meta property="og:image" content="https://teamplaystudio.com/img/tamagoroom-icon.png?v=2">
   <link rel="icon" type="image/png" href="./img/favicon.png?v=2">
@@ -753,8 +753,8 @@
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
       align-items: start;
     }
 
@@ -780,13 +780,6 @@
       margin-top: 2px;
       font-size: 0.88rem;
       color: var(--ink-soft);
-    }
-
-    .shot-note {
-      margin: 16px 0 0;
-      font-size: 0.85rem;
-      color: var(--ink-faint);
-      text-align: center;
     }
 
     /* Features 3x2 inside Game Body */
@@ -1056,6 +1049,8 @@
       .summary-icon { width: 54px; height: 54px; }
       .game-logo { width: 176px; }
       .gallery-grid { grid-template-columns: 1fr; gap: 24px; }
+      .shot-lang-bar { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: 18px; }
+      .shot-lang-btn { min-height: 40px; padding: 6px; }
       .shot-item .phone-frame { max-width: 310px; }
       .features-grid { grid-template-columns: 1fr; }
     }
@@ -1088,8 +1083,8 @@
               <img class="drop-icon" src="./img/tamagoroom-icon.webp?v=2" width="32" height="32" alt="Tamagoroom icon">
               <span>
                 <strong>Tamagoroom</strong>
-                <small class="l-en">Pet Puzzle &middot; Coming Soon</small>
-                <small class="l-pl">Łamigłówka i stworek &middot; Wkrótce</small>
+                <small class="l-en">Cozy Room Sort &middot; Android</small>
+                <small class="l-pl">Sortowanie i opieka &middot; Android</small>
               </span>
             </a>
             <div class="drop-soon">
@@ -1131,8 +1126,8 @@
           </span>
           <h1>TeamPlay Studio</h1>
           <p class="lead">
-            <span class="l-en">We craft warm, tactile, privacy-friendly mobile games designed to relax and delight.</span>
-            <span class="l-pl">Tworzymy przytulne, dopracowane gry mobilne — spokojne, bez nachalnych reklam i przyjazne prywatności.</span>
+            <span class="l-en">We make cozy mobile games for the little breaks in your day.</span>
+            <span class="l-pl">Tworzymy przytulne gry mobilne na krótkie chwile odpoczynku.</span>
           </p>
         </div>
 
@@ -1156,8 +1151,8 @@
               <span class="l-pl">Gry</span>
             </h2>
             <p>
-              <span class="l-en">Click a title to expand or collapse game details, screenshots, and features.</span>
-              <span class="l-pl">Kliknij tytuł, aby rozwinąć lub zwinąć szczegóły gry, screeny i funkcje.</span>
+              <span class="l-en">Explore our games and see how they play.</span>
+              <span class="l-pl">Zajrzyj do naszych gier i zobacz, jak się w nie gra.</span>
             </p>
           </div>
           <span class="count-pill">
@@ -1199,7 +1194,7 @@
             <div class="game-hero-grid">
               <div>
                 <div class="brand-lockup">
-                  <img class="game-logo" src="./img/tamagoroom-logo.webp" width="480" height="447" alt="Tamagoroom Pet Puzzle logo">
+                  <img class="game-logo" src="./img/tamagoroom-logo.webp" width="480" height="447" alt="Tamagoroom">
                 </div>
 
                 <h3 class="game-hero-title">
@@ -1208,8 +1203,8 @@
                 </h3>
 
                 <p class="lead">
-                  <span class="l-en">A warm, tactile room-sorting puzzle paired with a fluffy virtual companion. Clean up cluttered cozy rooms, pack items into order boxes, hatch your buddy, and care for it between levels.</span>
-                  <span class="l-pl">Przytulna gra łącząca porządkowanie zagraconych pokoi z opieką nad wirtualnym zwierzaczkiem. Układaj przedmioty do pudełek, wykluj własnego stworka i dbaj o niego między poziomami.</span>
+                  <span class="l-en">One jar of jam is sitting on the kitchen table. Can you find two more to fill the box? Swipe across the room, uncover hidden items and save a spot on the shelf for your next move. Between puzzles, play with your pet or tuck it in for a nap.</span>
+                  <span class="l-pl">Na kuchennym stole stoi słoik dżemu. Znajdziesz jeszcze dwa, żeby zapełnić pudełko? Przesuwaj widok, odkrywaj schowane przedmioty i zostaw na półce miejsce na kolejny ruch. Między zagadkami pobaw się ze stworkiem albo ułóż go do snu.</span>
                 </p>
 
                 <div class="chips">
@@ -1218,15 +1213,15 @@
                     <span class="l-pl">Android &middot; Wkrótce</span>
                   </span>
                   <span class="chip">
-                    <span class="l-en">6 Hand-Crafted Rooms</span>
-                    <span class="l-pl">6 ręcznych pokoi</span>
+                    <span class="l-en">9 rooms</span>
+                    <span class="l-pl">9 pokoi</span>
                   </span>
                   <span class="chip">
                     <span class="l-en">12 Pet Species</span>
                     <span class="l-pl">12 gatunków stworków</span>
                   </span>
                   <span class="chip">
-                    <span class="l-en">12 Outfits &amp; 4 Themes</span>
+                    <span class="l-en">12 accessories &amp; 4 themes</span>
                     <span class="l-pl">12 dodatków i 4 wystroje</span>
                   </span>
                   <span class="chip">
@@ -1234,8 +1229,8 @@
                     <span class="l-pl">Codzienne zadania</span>
                   </span>
                   <span class="chip">
-                    <span class="l-en">No Forced Ads</span>
-                    <span class="l-pl">Bez wymuszonych reklam</span>
+                    <span class="l-en">No account needed</span>
+                    <span class="l-pl">Bez zakładania konta</span>
                   </span>
                   <span class="chip">
                     <span class="l-en">16 Languages</span>
@@ -1264,8 +1259,8 @@
               </div>
 
               <div class="hero-phone-wrap">
-                <div class="phone-frame hero-phone" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom pet room screenshot">
-                  <img data-shot="pet" src="./img/shot-pet-pl.webp" width="540" height="960" alt="Tamagoroom virtual pet room">
+                <div class="phone-frame hero-phone" data-zoom-key="room" role="button" tabindex="0" aria-label="Zoom kitchen screenshot">
+                  <img data-shot="room" src="./img/shot-room-en.webp?v=2" width="540" height="960" fetchpriority="high" alt="Tamagoroom kitchen">
                 </div>
               </div>
             </div>
@@ -1284,8 +1279,8 @@
                 </div>
 
                 <div class="shot-lang-bar" role="group" aria-label="Screenshot language">
-                  <button type="button" class="shot-lang-btn" data-shot-lang="en" aria-pressed="false">English</button>
-                  <button type="button" class="shot-lang-btn" data-shot-lang="pl" aria-pressed="true">Polski</button>
+                  <button type="button" class="shot-lang-btn" data-shot-lang="en" aria-pressed="true">English</button>
+                  <button type="button" class="shot-lang-btn" data-shot-lang="pl" aria-pressed="false">Polski</button>
                   <button type="button" class="shot-lang-btn" data-shot-lang="de" aria-pressed="false">Deutsch</button>
                   <button type="button" class="shot-lang-btn" data-shot-lang="es" aria-pressed="false">Español</button>
                 </div>
@@ -1293,63 +1288,72 @@
 
               <div class="gallery-grid">
                 <figure class="shot-item" style="margin:0;">
-                  <div class="phone-frame" data-zoom-key="room" role="button" tabindex="0" aria-label="Zoom room puzzle screenshot">
-                    <img loading="lazy" data-shot="room" src="./img/shot-room-pl.webp" width="540" height="960" alt="Tamagoroom room-sorting puzzle">
+                  <div class="phone-frame" data-zoom-key="hallway" role="button" tabindex="0" aria-label="Zoom in — The hallway">
+                    <img loading="lazy" data-shot="hallway" src="./img/shot-hallway-en.webp?v=2" width="540" height="960" alt="The hallway">
                   </div>
                   <figcaption class="shot-cap">
-                    <span class="l-en">Room-Sorting Puzzle</span>
-                    <span class="l-pl">Sprzątanie pokoju</span>
+                    <span class="l-en">The hallway</span>
+                    <span class="l-pl">Przedpokój</span>
                   </figcaption>
                   <div class="shot-sub">
-                    <span class="l-en">Pack categories into crates using your waiting shelf</span>
-                    <span class="l-pl">Pakuj kategorie do pudełek przez półkę pomocniczą</span>
+                    <span class="l-en">Check the bench for scarves and search the rug for a matching boot.</span>
+                    <span class="l-pl">Poszukaj szalików na ławce i sprawdź, czy na dywanie nie leży drugi kalosz.</span>
                   </div>
                 </figure>
 
                 <figure class="shot-item" style="margin:0;">
-                  <div class="phone-frame" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom pet room screenshot">
-                    <img loading="lazy" data-shot="pet" src="./img/shot-pet-pl.webp" width="540" height="960" alt="Tamagoroom virtual pet room">
+                  <div class="phone-frame" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom in — Your little companion">
+                    <img loading="lazy" data-shot="pet" src="./img/shot-pet-en.webp?v=2" width="540" height="960" alt="Your little companion">
                   </div>
                   <figcaption class="shot-cap">
-                    <span class="l-en">Cozy Pet Care</span>
-                    <span class="l-pl">Opieka nad stworkiem</span>
+                    <span class="l-en">Your little companion</span>
+                    <span class="l-pl">Twój stworek</span>
                   </figcaption>
                   <div class="shot-sub">
-                    <span class="l-en">Feed, wash, play, heal &amp; dress up your buddy</span>
-                    <span class="l-pl">Karm, kąp, lecz, baw się i przebieraj stworka</span>
+                    <span class="l-en">A little crown, a snack and a tickle before the next puzzle.</span>
+                    <span class="l-pl">Przymierz koronę, podaj przekąskę i połaskocz stworka.</span>
                   </div>
                 </figure>
 
                 <figure class="shot-item" style="margin:0;">
-                  <div class="phone-frame" data-zoom-key="rooms" role="button" tabindex="0" aria-label="Zoom room levels screenshot">
-                    <img loading="lazy" data-shot="rooms" src="./img/shot-rooms-pl.webp" width="540" height="960" alt="Tamagoroom room levels">
+                  <div class="phone-frame" data-zoom-key="classroom" role="button" tabindex="0" aria-label="Zoom in — The classroom">
+                    <img loading="lazy" data-shot="classroom" src="./img/shot-classroom-en.webp?v=2" width="540" height="960" alt="The classroom">
                   </div>
                   <figcaption class="shot-cap">
-                    <span class="l-en">6 Hand-Crafted Rooms</span>
-                    <span class="l-pl">6 ręcznych pokoi</span>
+                    <span class="l-en">The classroom</span>
+                    <span class="l-pl">Klasa szkolna</span>
                   </figcaption>
                   <div class="shot-sub">
-                    <span class="l-en">Fresh item layouts every time you replay a room</span>
-                    <span class="l-pl">Świeże rozłożenie przedmiotów przy każdej rundzie</span>
+                    <span class="l-en">144 items, two open boxes and a shelf that fills up fast. What goes first?</span>
+                    <span class="l-pl">144 rzeczy, dwa otwarte pudełka i półka, która szybko się zapełnia. Od czego zaczniesz?</span>
+                  </div>
+                </figure>
+
+                <figure class="shot-item" style="margin:0;">
+                  <div class="phone-frame" data-zoom-key="rooms" role="button" tabindex="0" aria-label="Zoom in — Nine rooms to tidy">
+                    <img loading="lazy" data-shot="rooms" src="./img/shot-rooms-en.webp?v=2" width="540" height="960" alt="Nine rooms to tidy">
+                  </div>
+                  <figcaption class="shot-cap">
+                    <span class="l-en">Nine rooms to tidy</span>
+                    <span class="l-pl">Dziewięć pokoi</span>
+                  </figcaption>
+                  <div class="shot-sub">
+                    <span class="l-en">Start with 16 items in the bedroom. Come back for any stars you missed.</span>
+                    <span class="l-pl">Zacznij od 16 rzeczy w sypialni. Wracaj po brakujące gwiazdki.</span>
                   </div>
                 </figure>
               </div>
-
-              <p id="shot-fallback-note" class="shot-note" hidden>
-                <span class="l-en">Showing Polish preview screens while localized captures for this language are queued for export.</span>
-                <span class="l-pl">Wyświetlono podgląd polski — zrzuty dla tego języka czekają na eksport z Unity.</span>
-              </p>
             </div>
 
             <div id="features" class="features-section">
               <div class="features-head">
                 <h3>
-                  <span class="l-en">What Makes Tamagoroom Special</span>
-                  <span class="l-pl">Co wyróżnia Tamagoroom</span>
+                  <span class="l-en">From the first box to the last star</span>
+                  <span class="l-pl">Od pierwszego pudełka do ostatniej gwiazdki</span>
                 </h3>
                 <p>
-                  <span class="l-en">Designed as a calm, rewarding loop with real depth and zero pushy monetization.</span>
-                  <span class="l-pl">Spokojna, satysfakcjonująca pętla gry z głębią i bez nachalnej monetyzacji.</span>
+                  <span class="l-en">Spend the coins you earn tidying rooms on treats, toys and outfits for your pet.</span>
+                  <span class="l-pl">Za monety z porządkowania pokoi kupisz stworkowi smakołyki, zabawki i ubranka.</span>
                 </p>
               </div>
 
@@ -1363,12 +1367,12 @@
                     </svg>
                   </div>
                   <h4>
-                    <span class="l-en">6 Hand-Crafted Rooms</span>
-                    <span class="l-pl">6 ręcznie zaprojektowanych pokoi</span>
+                    <span class="l-en">What goes on the shelf?</span>
+                    <span class="l-pl">Co schowasz na półce?</span>
                   </h4>
                   <p>
-                    <span class="l-en">Bedroom, Kitchen, Pet Corner, Café, Living Room &amp; Playroom. Order crates ask for item categories (not just identical twins) with a tactical waiting shelf and fresh shuffles every run.</span>
-                    <span class="l-pl">Sypialnia, Kuchnia, Kącik zwierzaka, Kawiarnia, Salon i Pokój zabaw. Pudełka zbierają całe kategorie przedmiotów z półką pomocniczą i nowym układem w każdej rundzie.</span>
+                    <span class="l-en">A sock is covering the camera you need. Pop it on the shelf, pack the camera and keep a slot free for your next move.</span>
+                    <span class="l-pl">Skarpetka zasłania aparat, którego szukasz. Odłóż ją na półkę, spakuj aparat i zostaw sobie miejsce na kolejny ruch.</span>
                   </p>
                 </article>
 
@@ -1382,12 +1386,12 @@
                     </svg>
                   </div>
                   <h4>
-                    <span class="l-en">12 Collectible Companions &amp; Album</span>
-                    <span class="l-pl">12 gatunków stworków i album</span>
+                    <span class="l-en">Who will hatch?</span>
+                    <span class="l-pl">Kto wykluje się z jajka?</span>
                   </h4>
                   <p>
-                    <span class="l-en">Hatch an egg, evolve your companion through growth stages, discover 12 painted animal species (fox, bunny, panda, duckling, frog, lamb, deer &amp; more), and build your album across generations.</span>
-                    <span class="l-pl">Wykluj jajko, rozwijaj stworka przez kolejne etapy, odkrywaj 12 malowanych gatunków (m.in. lisek, króliczek, panda, kaczuszka, żabka, owieczka, jelonek) i zbieraj wpisy w albumie pokoleń.</span>
+                    <span class="l-en">The way you care for your pet helps shape who it grows up to be. Discover 12 species and keep their portraits in your album.</span>
+                    <span class="l-pl">To, jak opiekujesz się stworkiem, wpływa na to, kim zostanie, gdy dorośnie. Odkryj 12 gatunków i zbierz ich portrety w albumie.</span>
                   </p>
                 </article>
 
@@ -1398,12 +1402,12 @@
                     </svg>
                   </div>
                   <h4>
-                    <span class="l-en">Dress-Up Outfits &amp; 4 Room Themes</span>
-                    <span class="l-pl">Przebieranki i 4 wystroje pokoju</span>
+                    <span class="l-en">Crown or straw hat?</span>
+                    <span class="l-pl">Korona czy słomkowy kapelusz?</span>
                   </h4>
                   <p>
-                    <span class="l-en">Style your companion with 12 wearable accessories across hat, face &amp; neck slots (crowns, glasses, scarves, capes) and switch between 4 room themes: Cozy, Mint, Sakura &amp; Night.</span>
-                    <span class="l-pl">Ubieraj stworka w 12 dodatków w slotach na głowę, pyszczek i szyję (korony, okulary, szaliki, peleryny) oraz zmieniaj wystrój pokoju: Przytulny, Miętowy, Sakura i Nocny.</span>
+                    <span class="l-en">Try round glasses with a scarf, then give your pet a mint-green bedroom. Mix 12 accessories and four room themes.</span>
+                    <span class="l-pl">Połącz okrągłe okulary z szalikiem i urządź stworkowi miętowy pokój. Do wyboru masz 12 dodatków i cztery wystroje.</span>
                   </p>
                 </article>
 
@@ -1414,12 +1418,12 @@
                     </svg>
                   </div>
                   <h4>
-                    <span class="l-en">Living Companion &amp; +25% Care Bonus</span>
-                    <span class="l-pl">Żywy stworek i bonus +25% za opiekę</span>
+                    <span class="l-en">A little care goes a long way</span>
+                    <span class="l-pl">Premia za opiekę</span>
                   </h4>
                   <p>
-                    <span class="l-en">Real-time needs, wishes, nap cycles, and playful pet chats — keep your companion thriving to earn +25% bonus coins &amp; XP in every puzzle room.</span>
-                    <span class="l-pl">Potrzeby działające w czasie rzeczywistym, życzenia, drzemki i rozmowy ze stworkiem — zadbany pupil daje +25% więcej monet i XP za każdy posprzątany pokój.</span>
+                    <span class="l-en">Feed your pet, play together and let it rest. A happy pet can earn you 25% more coins and XP for tidying a room.</span>
+                    <span class="l-pl">Nakarm stworka, pobaw się z nim i daj mu odpocząć. Za posprzątanie pokoju możesz wtedy zdobyć o 25% więcej monet i doświadczenia.</span>
                   </p>
                 </article>
 
@@ -1432,12 +1436,12 @@
                     </svg>
                   </div>
                   <h4>
-                    <span class="l-en">Daily Quests &amp; 7-Day Rewards</span>
-                    <span class="l-pl">Codzienne zadania i 7-dniowe nagrody</span>
+                    <span class="l-en">Three daily quests</span>
+                    <span class="l-pl">Trzy zadania dziennie</span>
                   </h4>
                   <p>
-                    <span class="l-en">Three fresh daily quests rolled every calendar day across care, tidying, and bonding, plus an escalating 7-day login streak with coins, items &amp; XP.</span>
-                    <span class="l-pl">Trzy świeże zadania każdego dnia (opieka, sprzątanie i więź ze stworkiem) oraz rosnące 7-dniowe nagrody za regularne powroty z monetami, przedmiotami i XP.</span>
+                    <span class="l-en">Check in for three fresh tasks each day. Play seven days in a row to collect coins, items and XP along the way.</span>
+                    <span class="l-pl">Codziennie czekają trzy nowe zadania. Wróć do gry przez siedem dni z rzędu, żeby zebrać monety, przedmioty i doświadczenie.</span>
                   </p>
                 </article>
 
@@ -1449,12 +1453,12 @@
                     </svg>
                   </div>
                   <h4>
-                    <span class="l-en">16 Languages, Privacy-First &amp; Offline</span>
-                    <span class="l-pl">16 języków, prywatność i gra offline</span>
+                    <span class="l-en">Play without an account</span>
+                    <span class="l-pl">Graj bez konta</span>
                   </h4>
                   <p>
-                    <span class="l-en">Play in 16 languages with no account or login. Saves stay locally on your device, rewarded ads are strictly optional (no banners or forced pop-ups), and a neutral age gate protects younger players.</span>
-                    <span class="l-pl">Gra dostępna w 16 językach bez logowania i konta. Zapis zostaje na urządzeniu, reklamy są wyłącznie opcjonalne (zero bannerów i wymuszonych wyskoków), a neutralna bramka wieku chroni młodszych graczy.</span>
+                    <span class="l-en">Choose from 16 languages. Your progress stays on your device. You can watch ads for rewards, and a full-screen ad may appear when you leave a puzzle.</span>
+                    <span class="l-pl">Wybierz jeden z 16 języków. Postępy zapisują się na urządzeniu. Możesz oglądać reklamy za nagrody. Przy wyjściu z poziomu może pojawić się reklama pełnoekranowa.</span>
                   </p>
                 </article>
               </div>
@@ -1520,7 +1524,7 @@
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
     <div class="lightbox-inner">
       <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
-      <img id="lightbox-img" class="lightbox-img" src="" alt="Tamagoroom screenshot">
+      <img id="lightbox-img" class="lightbox-img" alt="Tamagoroom screenshot">
       <div id="lightbox-cap" class="lightbox-cap"></div>
     </div>
   </div>
@@ -1528,21 +1532,10 @@
   <script>
     (function () {
       var root = document.documentElement;
-      var shotLanguages = ['pl'];
-      var currentShotLang = 'pl';
-      var fallbackNote = document.getElementById('shot-fallback-note');
-
+      var currentShotLang = 'en';
       var captions = {
-        en: {
-          room: 'Room-Sorting Puzzle',
-          pet: 'Cozy Pet Care',
-          rooms: '6 Hand-Crafted Rooms'
-        },
-        pl: {
-          room: 'Sprzątanie pokoju',
-          pet: 'Opieka nad stworkiem',
-          rooms: '6 ręcznie zaprojektowanych pokoi'
-        }
+        en: { room: 'Kitchen', hallway: 'The hallway', pet: 'Your little companion', classroom: 'The classroom', rooms: 'Nine rooms to tidy' },
+        pl: { room: 'Kuchnia', hallway: 'Przedpokój', pet: 'Twój stworek', classroom: 'Klasa szkolna', rooms: 'Dziewięć pokoi' }
       };
 
       function updatePrivacyLinks(lang) {
@@ -1559,15 +1552,17 @@
       }
 
       function setShotLang(lang) {
-        var availableLang = shotLanguages.includes(lang) ? lang : 'pl';
+        currentShotLang = lang;
+        var ui = root.dataset.lang;
         document.querySelectorAll('.shot-lang-btn').forEach(function (btn) {
           btn.setAttribute('aria-pressed', btn.dataset.shotLang === lang ? 'true' : 'false');
         });
-        if (fallbackNote) fallbackNote.hidden = availableLang === lang;
-        if (currentShotLang === availableLang) return;
-        currentShotLang = availableLang;
         document.querySelectorAll('img[data-shot]').forEach(function (img) {
-          img.src = './img/shot-' + img.dataset.shot + '-' + currentShotLang + '.webp';
+          var key = img.dataset.shot;
+          var url = './img/shot-' + key + '-' + lang + '.webp?v=2';
+          if (img.getAttribute('src') !== url) img.src = url;
+          img.alt = 'Tamagoroom — ' + captions[ui][key];
+          img.parentElement.setAttribute('aria-label', (ui === 'pl' ? 'Powiększ — ' : 'Zoom in — ') + captions[ui][key]);
         });
       }
 
@@ -1655,14 +1650,15 @@
 
       function openLightbox(key) {
         var ui = root.dataset.lang === 'pl' ? 'pl' : 'en';
-        lbImg.src = './img/shot-' + key + '-' + currentShotLang + '.jpg';
+        lbImg.src = './img/shot-' + key + '-' + currentShotLang + '.jpg?v=2';
+        lbImg.alt = 'Tamagoroom — ' + captions[ui][key];
         lbCap.textContent = (captions[ui] && captions[ui][key]) || '';
         lb.classList.add('open');
       }
 
       function closeLightbox() {
         lb.classList.remove('open');
-        lbImg.src = '';
+        lbImg.removeAttribute('src');
       }
 
       document.querySelectorAll('[data-zoom-key]').forEach(function (frame) {
