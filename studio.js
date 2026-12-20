@@ -3,8 +3,8 @@
   var root = document.documentElement;
   var currentShotLang = 'en';
   var captions = {
-    en: { room: 'Kitchen', cafe: 'The café', pet: 'Your little companion', orbit: 'Space station', rooms: 'Choose a level', hallway: 'The hallway', classroom: 'The classroom', workshop: 'Toy factory', lagoon: 'Mermaid palace' },
-    pl: { room: 'Kuchnia', cafe: 'Kawiarnia', pet: 'Twój stworek', orbit: 'Stacja kosmiczna', rooms: 'Lista poziomów', hallway: 'Przedpokój', classroom: 'Klasa szkolna', workshop: 'Fabryka zabawek', lagoon: 'Pałac syren' }
+    en: { room: 'Kitchen', cafe: 'The café', pet: 'Your little companion', orbit: 'Space station', rooms: 'Choose a level', hallway: 'The hallway', classroom: 'The classroom', workshop: 'Toy factory', bedroom: 'Bedroom' },
+    pl: { room: 'Kuchnia', cafe: 'Kawiarnia', pet: 'Twój stworek', orbit: 'Stacja kosmiczna', rooms: 'Lista poziomów', hallway: 'Przedpokój', classroom: 'Klasa szkolna', workshop: 'Fabryka zabawek', bedroom: 'Sypialnia' }
   };
 
   function updatePrivacyLinks(lang) {
@@ -38,7 +38,7 @@
   // Gameplay follows the page language, regardless of the selected screenshot set.
   var tamagoroomVideo = document.querySelector('#tamagoroom video');
   function setTamagoroomVideo(lang) {
-    var url = './img/tamagoroom/gameplay-' + lang + '.mp4?v=3';
+    var url = './img/tamagoroom/gameplay-' + lang + '.mp4?v=4';
     if (tamagoroomVideo.getAttribute('src') === url) return;
     tamagoroomVideo.pause();
     tamagoroomVideo.poster = './img/tamagoroom/poster-' + lang + '.webp';
