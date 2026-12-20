@@ -909,6 +909,22 @@
       text-transform: uppercase;
     }
     .prototype-story .lead { max-width: 64ch; font-size: 1.03rem; }
+    .apk-download {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 18px;
+    }
+    .apk-download .btn { min-height: 48px; }
+    .apk-download small { font-size: .85rem; line-height: 1.4; color: var(--ink-soft); }
+    .apk-download strong { display: block; color: var(--ink); }
+    @media (max-width: 460px) {
+      .apk-download { justify-content: center; text-align: center; }
+      .apk-download .btn { width: 100%; }
+      .apk-download strong { display: inline; }
+      .apk-download strong::after { content: " · "; }
+    }
     .prototype-media {
       grid-area: movie;
       width: 100%;

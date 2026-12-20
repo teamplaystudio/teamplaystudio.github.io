@@ -11,8 +11,16 @@ Use Node.js 22 or later. The private directory contains three items.
 - `media/` contains the original WebP, JPEG and MP4 files. Use relative
   paths in `data-file`, `data-poster` and `data-full`. Polish variants can use
   `data-file-pl` and `data-poster-pl`.
-- `Haslo.txt` contains a randomly generated, high-entropy password. Send
-  it only to intended viewers via a private channel.
+- `Haslo.txt` contains the passphrase (at least 20 characters). Share it
+  only with intended viewers via a private channel.
+
+For an Android download, start the link in the private template with
+`<a data-drive-id="FILE_ID"`, replacing the placeholder with the individual
+Drive file ID. The packager adds a Google Drive download URL to the encrypted
+catalog. Never commit the ID, a sharing URL or the APK to the website.
+The website password protects the link in the catalog. Drive controls access
+to the file independently. Anyone with a copy of a link shared for anonymous
+viewing can download that file even after the website password changes.
 
 From the website root run
 

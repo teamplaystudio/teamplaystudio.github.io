@@ -10,12 +10,17 @@ const outside = relative(site, input);
 if (!outside.startsWith('..' + sep)) throw Error('Keep private files outside the website');
 const output = join(site, 'vault');
 const mime = { '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4' };
-const html = await readFile(join(input, 'catalog.html'), 'utf8');
-if (/<(?:script|iframe|object|embed)\b|\s(?:src|href|poster|on\w+)=|\.apk\b/i.test(html)) {
-  throw Error('Use only inert markup with data-file, data-poster and data-full');
+const template = await readFile(join(input, 'catalog.html'), 'utf8');
+if (/<(?:script|iframe|object|embed)\b|\s(?:src|href|poster|on\w+)\s*=|\.apk\b/i.test(template)) {
+  throw Error('Use only inert markup with data-file, data-poster, data-full and data-drive-id');
 }
+// Only generate download URLs for validated file IDs inside the sealed catalog.
+const html = template.replace(/<a data-drive-id="([\w-]{10,100})"(?=[\s>])/g, (_, id) =>
+  `<a href="https://drive.google.com/uc?export=download&amp;id=${id}" target="_blank" rel="noopener noreferrer"`
+);
+if (/\bdata-drive-id\b/i.test(html)) throw Error('Invalid Google Drive download marker');
 const password = (await readFile(join(input, 'Haslo.txt'), 'utf8')).trim();
-if (password.length < 24) throw Error('Generate a long random password');
+if (password.length < 20) throw Error('Use a passphrase of at least 20 characters');
 const salt = randomBytes(16);
 const subtle = webcrypto.subtle;
 const material = await subtle.importKey('raw', Buffer.from(password), 'PBKDF2', false, ['deriveKey']);
