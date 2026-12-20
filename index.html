@@ -714,6 +714,27 @@
       max-width: 296px;
     }
 
+    #soulwick figure { margin: 0; }
+    #soulwick .game-subpanel { margin-bottom: 0; }
+    #soulwick .hero-phone-wrap { flex-direction: column; align-items: center; }
+    #soulwick video {
+      display: block;
+      width: 100%;
+      max-width: 264px;
+      height: auto;
+      aspect-ratio: 1 / 2;
+      background: #070d1d;
+      border-radius: 22px;
+      box-shadow: 0 16px 36px var(--shadow-strong);
+      z-index: 1;
+    }
+    #soulwick .hero-phone-wrap figcaption {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 16px;
+    }
+
     /* Subpanels inside Game Body */
     .game-subpanel {
       background-color: var(--surface);
@@ -1128,6 +1149,14 @@
                 <small class="l-pl">Sortowanie i opieka &middot; Android</small>
               </span>
             </a>
+            <a class="drop-item" href="#soulwick" data-open-game="soulwick">
+              <img class="drop-icon" src="./img/soulwick/icon.webp" width="32" height="32" alt="">
+              <span>
+                <strong>Soulwick</strong>
+                <small class="l-en">Action RPG &middot; Android prototype</small>
+                <small class="l-pl">RPG akcji &middot; Prototyp na Androida</small>
+              </span>
+            </a>
             <div class="drop-soon">
               <span class="l-en">More games coming soon&hellip;</span>
               <span class="l-pl">Kolejne gry wkrótce&hellip;</span>
@@ -1197,8 +1226,8 @@
             </p>
           </div>
           <span class="count-pill">
-            <span class="l-en">1 title</span>
-            <span class="l-pl">1 tytuł</span>
+            <span class="l-en">2 titles</span>
+            <span class="l-pl">2 tytuły</span>
           </span>
         </div>
 
@@ -1570,6 +1599,156 @@
           </div>
         </details>
 
+        <details class="game-accordion" id="soulwick">
+          <summary class="game-summary">
+            <div class="game-summary-left">
+              <img class="summary-icon" src="./img/soulwick/icon.webp" width="192" height="192" alt="">
+              <div>
+                <div class="summary-title-row">
+                  <span class="summary-title">Soulwick</span>
+                  <span class="chip">
+                    <span class="l-en">Android prototype</span>
+                    <span class="l-pl">Prototyp na Androida</span>
+                  </span>
+                </div>
+                <div class="summary-sub">
+                  <span class="l-en">Your torch burns for 30 seconds. Every kill buys you time.</span>
+                  <span class="l-pl">Na starcie masz 30 sekund. Pokonuj wrogów, by zyskać czas.</span>
+                </div>
+              </div>
+            </div>
+
+            <span class="game-summary-right">
+              <span class="label-show"><span class="l-en">Show details</span><span class="l-pl">Rozwiń</span></span>
+              <span class="label-hide"><span class="l-en">Hide details</span><span class="l-pl">Zwiń</span></span>
+              <svg class="summary-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </span>
+          </summary>
+
+          <div class="game-body">
+            <div class="game-hero-grid">
+              <div>
+                <h3 class="game-hero-title">
+                  <span class="l-en">One more room or straight to the boss?</span>
+                  <span class="l-pl">Jeszcze jedna izba czy prosto do bossa?</span>
+                </h3>
+                <p class="lead">
+                  <span class="l-en">Your torch is down to its last few seconds. Head right through the Armory or turn left to face the Gravedigger. His compass could lead you to a hidden vault.</span>
+                  <span class="l-pl">Pochodnia zgaśnie za kilka sekund. Po prawej masz przejście przez Zbrojownię. Po lewej czeka Grabarz. Zaryzykujesz walkę o jego kompas, który wskaże ci drogę do sejfu?</span>
+                </p>
+                <p class="lead">
+                  <span class="l-en">When the flame goes out, you return to the courtyard with your coins. Upgrade your gear at the forge, then follow clues to hidden rooms across three dungeons.</span>
+                  <span class="l-pl">Gdy ogień zgaśnie, wracasz na dziedziniec ze zdobytymi monetami. Ulepsz ekwipunek w kuźni i ruszaj tropem pamiątek, które prowadzą do skrytek w trzech lochach.</span>
+                </p>
+                <div class="chips">
+                  <span class="chip"><span class="l-en">Action RPG</span><span class="l-pl">RPG akcji</span></span>
+                  <span class="chip">Pixel art</span>
+                  <span class="chip"><span class="l-en">Single player</span><span class="l-pl">Dla jednego gracza</span></span>
+                </div>
+              </div>
+
+              <figure class="hero-phone-wrap">
+                <video controls playsinline preload="none" width="540" height="1080" aria-labelledby="soulwick-film"
+                  poster="./img/soulwick/poster-en.webp" src="./img/soulwick/gameplay-en.mp4"></video>
+                <figcaption id="soulwick-film">
+                  <span class="l-en">Soulwick gameplay &middot; 27 seconds</span>
+                  <span class="l-pl">Rozgrywka w Soulwick &middot; 27 sekund</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="game-subpanel">
+              <div class="section-head">
+                <div>
+                  <h3>
+                    <span class="l-en">From the Crypt to the Gardens</span>
+                    <span class="l-pl">Od Krypty po Ogrody</span>
+                  </h3>
+                  <p>
+                    <span class="l-en">Select a screenshot to enlarge it.</span>
+                    <span class="l-pl">Wybierz zrzut ekranu, aby go powiększyć.</span>
+                  </p>
+                </div>
+              </div>
+              <div class="gallery-grid">
+                <figure class="shot-item">
+                  <button type="button" class="phone-frame" aria-haspopup="dialog">
+                    <img loading="lazy" src="./img/soulwick/crypt-en.webp" width="720" height="1280"
+                      data-soulwick-shot="crypt" alt="The Gravedigger raises his spade over a red attack zone."
+                      data-alt-en="The Gravedigger raises his spade over a red attack zone." data-alt-pl="Grabarz unosi łopatę nad czerwonym polem ataku.">
+                  </button>
+                  <figcaption>
+                    <div class="shot-cap">
+                      <span class="l-en">The Crypt</span>
+                      <span class="l-pl">Krypta</span>
+                    </div>
+                    <div class="shot-sub">
+                      <span class="l-en">Dodge the swing, then strike while the spade is stuck in the ground.</span>
+                      <span class="l-pl">Omiń zamach Grabarza i uderz, gdy jego łopata utknie w ziemi.</span>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <figure class="shot-item">
+                  <button type="button" class="phone-frame" aria-haspopup="dialog">
+                    <img loading="lazy" src="./img/soulwick/cathedral-en.webp" width="720" height="1280"
+                      data-soulwick-shot="cathedral" alt="The Bell Keeper marks a red circle beneath the knight by the stained glass windows."
+                      data-alt-en="The Bell Keeper marks a red circle beneath the knight by the stained glass windows." data-alt-pl="Przy witrażach Dzwonnik wyznacza czerwony krąg pod stopami rycerza.">
+                  </button>
+                  <figcaption>
+                    <div class="shot-cap">
+                      <span class="l-en">The Cathedral</span>
+                      <span class="l-pl">Katedra</span>
+                    </div>
+                    <div class="shot-sub">
+                      <span class="l-en">When the bell cracks, get clear of the red circle.</span>
+                      <span class="l-pl">Gdy dzwon pęknie, wyjdź z czerwonego kręgu.</span>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <figure class="shot-item">
+                  <button type="button" class="phone-frame" aria-haspopup="dialog">
+                    <img loading="lazy" src="./img/soulwick/gardens-en.webp" width="720" height="1280"
+                      data-soulwick-shot="gardens" alt="An amber acorn glows beside the knight in the glasshouse."
+                      data-alt-en="An amber acorn glows beside the knight in the glasshouse." data-alt-pl="Bursztynowy żołądź lśni obok rycerza w szklarni.">
+                  </button>
+                  <figcaption>
+                    <div class="shot-cap">
+                      <span class="l-en">The Underground Gardens</span>
+                      <span class="l-pl">Podziemne Ogrody</span>
+                    </div>
+                    <div class="shot-sub">
+                      <span class="l-en">Pick up the amber acorn to reveal a clue on your map.</span>
+                      <span class="l-pl">Podnieś bursztynowy żołądź, a na mapie pojawi się trop do skrytki.</span>
+                    </div>
+                  </figcaption>
+                </figure>
+
+                <figure class="shot-item">
+                  <button type="button" class="phone-frame" aria-haspopup="dialog">
+                    <img loading="lazy" src="./img/soulwick/courtyard-en.webp" width="720" height="1280"
+                      data-soulwick-shot="courtyard" alt="The blacksmith and the Lightkeeper at work on either side of the dungeon entrance."
+                      data-alt-en="The blacksmith and the Lightkeeper at work on either side of the dungeon entrance." data-alt-pl="Kowal i Latarniczka po obu stronach wejścia do lochu.">
+                  </button>
+                  <figcaption>
+                    <div class="shot-cap">
+                      <span class="l-en">The courtyard</span>
+                      <span class="l-pl">Dziedziniec</span>
+                    </div>
+                    <div class="shot-sub">
+                      <span class="l-en">A sharper blade or a longer wick? Spend your coins before the next descent.</span>
+                      <span class="l-pl">Ostrzejszy miecz czy dłuższy knot? Wydaj monety w kuźni przed kolejnym zejściem.</span>
+                    </div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </details>
+
         <div class="game-upcoming">
           <div class="upcoming-left">
             <span class="upcoming-icon" aria-hidden="true">
@@ -1670,6 +1849,28 @@
         });
       }
 
+      // Soulwick follows the site language independently of Tamagoroom's screenshot selector.
+      var soulwick = document.getElementById('soulwick');
+      var soulwickVideo = soulwick.querySelector('video');
+      soulwick.addEventListener('toggle', function () {
+        if (!soulwick.open) soulwickVideo.pause();
+      });
+
+      function setSoulwickLang(lang) {
+        var path = './img/soulwick/';
+        var url = path + 'gameplay-' + lang + '.mp4';
+        if (soulwickVideo.getAttribute('src') !== url) {
+          soulwickVideo.poster = path + 'poster-' + lang + '.webp';
+          soulwickVideo.src = url;
+        }
+        soulwick.querySelectorAll('[data-soulwick-shot]').forEach(function (img) {
+          var shot = path + img.dataset.soulwickShot + '-' + lang + '.webp';
+          if (img.getAttribute('src') !== shot) img.src = shot;
+          img.alt = img.getAttribute('data-alt-' + lang);
+          img.parentElement.setAttribute('aria-label', (lang === 'pl' ? 'Powiększ — ' : 'Enlarge — ') + img.alt);
+        });
+      }
+
       function setUiLang(lang, syncShots) {
         root.dataset.lang = lang;
         root.lang = lang;
@@ -1682,6 +1883,7 @@
         updatePrivacyLinks(lang);
         try { localStorage.setItem('tps_lang', lang); } catch (e) {}
         if (syncShots) setShotLang(lang);
+        setSoulwickLang(lang);
       }
 
       document.getElementById('theme-toggle').addEventListener('click', function () {
@@ -1760,9 +1962,26 @@
         lb.classList.add('open');
       }
 
+      var soulwickOpener;
+      soulwick.querySelectorAll('button.phone-frame').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var img = button.querySelector('img');
+          soulwickOpener = button;
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lbCap.textContent = button.parentElement.querySelector('.shot-cap .l-' + root.dataset.lang).textContent;
+          lb.classList.add('open');
+          lbClose.focus();
+        });
+      });
+
       function closeLightbox() {
         lb.classList.remove('open');
         lbImg.removeAttribute('src');
+        if (soulwickOpener) {
+          soulwickOpener.focus();
+          soulwickOpener = null;
+        }
       }
 
       document.querySelectorAll('[data-zoom-key]').forEach(function (frame) {
