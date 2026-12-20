@@ -701,8 +701,33 @@
       background-color: var(--bg);
     }
 
-    .hero-phone {
+    #tamagoroom .hero-phone-wrap {
+      margin: 0;
+      flex-direction: column;
+      align-items: center;
+    }
+    #tamagoroom .prototype-player, #tamagoroom video {
+      width: 100%;
       max-width: 296px;
+      z-index: 1;
+    }
+    #tamagoroom video {
+      display: block;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 22px;
+      background: var(--phone-bezel);
+      box-shadow: 0 16px 36px var(--shadow-strong);
+    }
+    #tamagoroom .hero-phone-wrap figcaption {
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-top: 16px;
+      text-align: center;
+    }
+    @media (min-width: 981px) {
+      #tamagoroom .more-rooms .gallery-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
 
     #soulwick figure { margin: 0; }
@@ -1184,7 +1209,11 @@
 
     @media (max-width: 980px) {
       .game-hero-grid { grid-template-columns: 1fr; }
-      .hero-phone { max-width: 280px; }
+      #tamagoroom .game-hero-grid { gap: 0; }
+      #tamagoroom .game-hero-grid > div { display: contents; }
+      #tamagoroom .brand-lockup, #tamagoroom .game-hero-title { order: -2; justify-content: center; text-align: center; }
+      #tamagoroom .hero-phone-wrap { order: -1; margin: 12px 0 24px; }
+      #tamagoroom .prototype-player, #tamagoroom video { max-width: 280px; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -1438,11 +1467,14 @@
                 </div>
               </div>
 
-              <div class="hero-phone-wrap">
-                <div class="phone-frame hero-phone" data-zoom-key="room" role="button" tabindex="0" aria-label="Zoom kitchen screenshot">
-                  <img data-shot="room" src="./img/shot-room-en.webp?v=9" width="540" height="960" fetchpriority="high" alt="Tamagoroom kitchen">
-                </div>
-              </div>
+              <figure class="hero-phone-wrap">
+                <video controls playsinline preload="none" width="540" height="960" aria-labelledby="tamagoroom-film"
+                  poster="./img/shot-room-en.webp?v=9" src="./img/tamagoroom/gameplay-en.mp4"></video>
+                <figcaption id="tamagoroom-film">
+                  <span class="l-en">Tamagoroom gameplay &middot; 26 seconds</span>
+                  <span class="l-pl">Rozgrywka w Tamagoroom &middot; 26 sekund</span>
+                </figcaption>
+              </figure>
             </div>
 
             <div id="screenshots" class="game-subpanel">
@@ -1525,10 +1557,24 @@
               </div>
               <details class="more-rooms">
                 <summary>
-                  <span class="more-show"><span class="l-en">Explore four more rooms</span><span class="l-pl">Zobacz jeszcze 4 miejsca</span></span>
+                  <span class="more-show"><span class="l-en">Explore five more rooms</span><span class="l-pl">Zobacz jeszcze 5 miejsc</span></span>
                   <span class="more-hide"><span class="l-en">Show fewer rooms</span><span class="l-pl">Pokaż mniej</span></span>
                 </summary>
                 <div class="gallery-grid">
+                  <figure class="shot-item" style="margin:0;">
+                    <div class="phone-frame" data-zoom-key="room" role="button" tabindex="0" aria-label="Zoom in — Kitchen">
+                      <img loading="lazy" data-shot="room" src="./img/shot-room-en.webp?v=9" width="540" height="960" alt="Kitchen">
+                    </div>
+                    <figcaption class="shot-cap">
+                      <span class="l-en">Kitchen</span>
+                      <span class="l-pl">Kuchnia</span>
+                    </figcaption>
+                    <div class="shot-sub">
+                      <span class="l-en">Pack the scales and recipe books to clear the table.</span>
+                      <span class="l-pl">Spakuj wagi i książki kucharskie, żeby zrobić miejsce na stole.</span>
+                    </div>
+                  </figure>
+
                   <figure class="shot-item" style="margin:0;">
                     <div class="phone-frame" data-zoom-key="hallway" role="button" tabindex="0" aria-label="Zoom in — The hallway">
                       <img loading="lazy" data-shot="hallway" src="./img/shot-hallway-en.webp?v=9" width="540" height="960" alt="The hallway">
@@ -2117,6 +2163,16 @@
         });
       }
 
+      // Gameplay follows the page language, regardless of the selected screenshot set.
+      var tamagoroomVideo = document.querySelector('#tamagoroom video');
+      function setTamagoroomVideo(lang) {
+        var url = './img/tamagoroom/gameplay-' + lang + '.mp4';
+        if (tamagoroomVideo.getAttribute('src') === url) return;
+        tamagoroomVideo.pause();
+        tamagoroomVideo.poster = './img/shot-room-' + lang + '.webp?v=9';
+        tamagoroomVideo.src = url;
+      }
+
       function setUiLang(lang, syncShots) {
         root.dataset.lang = lang;
         root.lang = lang;
@@ -2131,6 +2187,7 @@
         lbClose.setAttribute('aria-label', lang === 'pl' ? 'Zamknij' : 'Close');
         try { localStorage.setItem('tps_lang', lang); } catch (e) {}
         if (syncShots) setShotLang(lang);
+        setTamagoroomVideo(lang);
         setSoulwickLang(lang);
       }
 
@@ -2204,7 +2261,7 @@
 
       // Prototype media is independent of Tamagoroom's screenshot language picker.
       var previousShot = null;
-      var demos = document.querySelectorAll('.prototype video');
+      var demos = document.querySelectorAll('.prototype video, #tamagoroom video');
       function pauseDemos(except) {
         if (soulwickVideo !== except && !soulwickVideo.paused) soulwickVideo.pause();
         demos.forEach(function (demo) {
