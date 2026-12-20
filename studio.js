@@ -38,7 +38,7 @@
   // Gameplay follows the page language, regardless of the selected screenshot set.
   var tamagoroomVideo = document.querySelector('#tamagoroom video');
   function setTamagoroomVideo(lang) {
-    var url = './img/tamagoroom/gameplay-' + lang + '.mp4?v=2';
+    var url = './img/tamagoroom/gameplay-' + lang + '.mp4?v=3';
     if (tamagoroomVideo.getAttribute('src') === url) return;
     tamagoroomVideo.pause();
     tamagoroomVideo.poster = './img/tamagoroom/poster-' + lang + '.webp';
