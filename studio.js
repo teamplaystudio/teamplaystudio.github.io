@@ -317,7 +317,7 @@
   function bindPrivateCards() {
     privateGames.querySelectorAll('details').forEach(card => {
       const video = card.querySelector('video');
-      setupPlayer(video, () => loadMovie(video));
+      if (video) setupPlayer(video, () => loadMovie(video));
       card.addEventListener('toggle', () => { if (card.open) refreshCard(card); });
     });
     privateGames.querySelectorAll('.prototype-shot,button.phone-frame').forEach(button => {

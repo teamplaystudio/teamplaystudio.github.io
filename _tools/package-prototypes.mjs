@@ -9,7 +9,7 @@ const input = await realpath(process.argv[2]);
 const outside = relative(site, input);
 if (!outside.startsWith('..' + sep)) throw Error('Keep private files outside the website');
 const output = join(site, 'vault');
-const mime = { '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4' };
+const mime = { '.jpg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png', '.mp4': 'video/mp4' };
 const template = await readFile(join(input, 'catalog.html'), 'utf8');
 if (/<(?:script|iframe|object|embed)\b|\s(?:src|href|poster|on\w+)\s*=|\.apk\b/i.test(template)) {
   throw Error('Use only inert markup with data-file, data-poster, data-full and data-drive-id');
@@ -39,7 +39,7 @@ const media = Object.create(null);
 for (const [, name] of html.matchAll(/data-(?:file|poster|full)(?:-pl)?="([^"]+)"/g)) {
   if (media[name]) continue;
   const type = mime[extname(name)];
-  if (!type || !/^[a-zA-Z0-9_/-]+\.(?:webp|jpg|mp4)$/.test(name)) throw Error('Unexpected media path');
+  if (!type || !/^[a-zA-Z0-9_/-]+\.(?:webp|jpg|png|mp4)$/.test(name)) throw Error('Unexpected media path');
   const bytes = await readFile(join(input,'media',name));
   const file = randomBytes(16).toString('hex') + '.bin';
   await writeFile(join(output,file), await seal(name, bytes), {flag:'wx'});

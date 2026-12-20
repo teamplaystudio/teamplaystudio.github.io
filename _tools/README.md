@@ -7,8 +7,9 @@ Back them up securely. The website cannot recover a lost password.
 Use Node.js 22 or later. The private directory contains three items.
 
 - `catalog.html` holds the bilingual game cards. Copy an existing card to
-  preserve the gallery and video controls.
-- `media/` contains the original WebP, JPEG and MP4 files. Use relative
+  preserve the gallery and download controls. A game without a video
+  can use a still image in the media column.
+- `media/` contains the original WebP, JPEG, PNG and MP4 files. Use relative
   paths in `data-file`, `data-poster` and `data-full`. Polish variants can use
   `data-file-pl` and `data-poster-pl`.
 - `Haslo.txt` contains the passphrase (at least 20 characters). Share it
