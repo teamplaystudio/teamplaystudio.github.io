@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TeamPlay Studio — Mobile Games</title>
-  <meta name="description" content="Meet Tamagoroom, a cozy Android puzzle game by TeamPlay Studio. Sort nine rooms, uncover hidden items and raise a virtual pet between levels.">
+  <meta name="description" content="Preview 47 puzzles in the next Tamagoroom update. Sort hidden objects from a cozy café to a space station and raise a virtual pet between levels.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="TeamPlay Studio — Mobile Games">
-  <meta property="og:description" content="Sort your way from a bedroom to a classroom packed with 144 items. Come home to a little pet who grows up as you play.">
+  <meta property="og:description" content="Take a peek at 47 levels coming to Tamagoroom. Pack your boxes, make room on the shelf and come home to your growing pet.">
   <meta property="og:url" content="https://teamplaystudio.com/">
   <meta property="og:image" content="https://teamplaystudio.com/img/tamagoroom-icon.png?v=2">
   <link rel="icon" type="image/svg+xml" href="./img/teamplay-studio.svg">
@@ -780,6 +780,25 @@
       align-items: start;
     }
 
+    .more-rooms { margin-top: 24px; }
+    .more-rooms summary {
+      display: block;
+      width: fit-content;
+      margin: 0 auto;
+      padding: 10px 20px;
+      border-radius: 24px;
+      background: var(--bg-deep);
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    .more-rooms summary::-webkit-details-marker { display: none; }
+    .more-rooms summary::after { content: " ＋"; }
+    .more-rooms[open] summary::after { content: " −"; }
+    .more-rooms[open] summary { margin-bottom: 20px; }
+    .more-rooms[open] .more-show, .more-rooms:not([open]) .more-hide { display: none; }
+
     .shot-item {
       display: flex;
       flex-direction: column;
@@ -1225,14 +1244,14 @@
                 </h3>
 
                 <p class="lead">
-                  <span class="l-en">One jar of jam is sitting on the kitchen table. Can you find two more to fill the box? Swipe across the room, uncover hidden items and save a spot on the shelf for your next move. Between puzzles, play with your pet or tuck it in for a nap.</span>
-                  <span class="l-pl">Na kuchennym stole stoi słoik dżemu. Znajdziesz jeszcze dwa, żeby zapełnić pudełko? Przesuwaj widok, odkrywaj schowane przedmioty i zostaw na półce miejsce na kolejny ruch. Między zagadkami pobaw się ze stworkiem albo ułóż go do snu.</span>
+                  <span class="l-en">A paper bag is hiding a jar of jam. Can you spot the other jar on the table? Fill your boxes and use the shelf to set things aside. Between puzzles, feed your pet or tuck it in for a nap.</span>
+                  <span class="l-pl">Papierowa torba zasłania słoik dżemu. Widzisz drugi słoik na stole? Zapełniaj pudełka, a rzeczy, które Ci przeszkadzają, odkładaj na półkę. Między zagadkami nakarm stworka albo ułóż go do snu.</span>
                 </p>
 
                 <div class="chips">
                   <span class="chip">
-                    <span class="l-en">9 rooms</span>
-                    <span class="l-pl">9 pokoi</span>
+                    <span class="l-en">47 levels in the next update</span>
+                    <span class="l-pl">47 poziomów w kolejnej aktualizacji</span>
                   </span>
                   <span class="chip">
                     <span class="l-en">12 Pet Species</span>
@@ -1282,7 +1301,7 @@
 
               <div class="hero-phone-wrap">
                 <div class="phone-frame hero-phone" data-zoom-key="room" role="button" tabindex="0" aria-label="Zoom kitchen screenshot">
-                  <img data-shot="room" src="./img/shot-room-en.webp?v=2" width="540" height="960" fetchpriority="high" alt="Tamagoroom kitchen">
+                  <img data-shot="room" src="./img/shot-room-en.webp?v=9" width="540" height="960" fetchpriority="high" alt="Tamagoroom kitchen">
                 </div>
               </div>
             </div>
@@ -1295,8 +1314,8 @@
                     <span class="l-pl">Zajrzyj do gry</span>
                   </h3>
                   <p>
-                    <span class="l-en">Click any screenshot to enlarge, or preview the game in different languages.</span>
-                    <span class="l-pl">Kliknij dowolny ekran, aby powiększyć, albo podejrzyj grę w innych językach.</span>
+                    <span class="l-en">A first look at the next update. Tap a screenshot to zoom in.</span>
+                    <span class="l-pl">Zobacz, co czeka Cię w kolejnej aktualizacji. Dotknij zrzutu, żeby go powiększyć.</span>
                   </p>
                 </div>
 
@@ -1310,61 +1329,124 @@
 
               <div class="gallery-grid">
                 <figure class="shot-item" style="margin:0;">
-                  <div class="phone-frame" data-zoom-key="hallway" role="button" tabindex="0" aria-label="Zoom in — The hallway">
-                    <img loading="lazy" data-shot="hallway" src="./img/shot-hallway-en.webp?v=2" width="540" height="960" alt="The hallway">
+                  <div class="phone-frame" data-zoom-key="cafe" role="button" tabindex="0" aria-label="Zoom in — The café">
+                    <img loading="lazy" data-shot="cafe" src="./img/shot-cafe-en.webp?v=9" width="540" height="960" alt="The café">
                   </div>
                   <figcaption class="shot-cap">
-                    <span class="l-en">The hallway</span>
-                    <span class="l-pl">Przedpokój</span>
+                    <span class="l-en">The café</span>
+                    <span class="l-pl">Kawiarnia</span>
                   </figcaption>
                   <div class="shot-sub">
-                    <span class="l-en">Check the bench for scarves and search the rug for a matching boot.</span>
-                    <span class="l-pl">Poszukaj szalików na ławce i sprawdź, czy na dywanie nie leży drugi kalosz.</span>
+                    <span class="l-en">Look under the coffee poster. What can you pack straight from the counter?</span>
+                    <span class="l-pl">Spójrz pod plakat z filiżanką. Co możesz spakować prosto z lady?</span>
                   </div>
                 </figure>
 
                 <figure class="shot-item" style="margin:0;">
                   <div class="phone-frame" data-zoom-key="pet" role="button" tabindex="0" aria-label="Zoom in — Your little companion">
-                    <img loading="lazy" data-shot="pet" src="./img/shot-pet-en.webp?v=2" width="540" height="960" alt="Your little companion">
+                    <img loading="lazy" data-shot="pet" src="./img/shot-pet-en.webp?v=9" width="540" height="960" alt="Your little companion">
                   </div>
                   <figcaption class="shot-cap">
                     <span class="l-en">Your little companion</span>
                     <span class="l-pl">Twój stworek</span>
                   </figcaption>
                   <div class="shot-sub">
-                    <span class="l-en">A little crown, a snack and a tickle before the next puzzle.</span>
+                    <span class="l-en">Try on a crown, share a snack and give your pet a tickle.</span>
                     <span class="l-pl">Przymierz koronę, podaj przekąskę i połaskocz stworka.</span>
                   </div>
                 </figure>
 
                 <figure class="shot-item" style="margin:0;">
-                  <div class="phone-frame" data-zoom-key="classroom" role="button" tabindex="0" aria-label="Zoom in — The classroom">
-                    <img loading="lazy" data-shot="classroom" src="./img/shot-classroom-en.webp?v=2" width="540" height="960" alt="The classroom">
+                  <div class="phone-frame" data-zoom-key="orbit" role="button" tabindex="0" aria-label="Zoom in — Space station">
+                    <img loading="lazy" data-shot="orbit" src="./img/shot-orbit-en.webp?v=9" width="540" height="960" alt="Space station">
                   </div>
                   <figcaption class="shot-cap">
-                    <span class="l-en">The classroom</span>
-                    <span class="l-pl">Klasa szkolna</span>
+                    <span class="l-en">Space station</span>
+                    <span class="l-pl">Stacja kosmiczna</span>
                   </figcaption>
                   <div class="shot-sub">
-                    <span class="l-en">144 items, two open boxes and a shelf that fills up fast. What goes first?</span>
-                    <span class="l-pl">144 rzeczy, dwa otwarte pudełka i półka, która szybko się zapełnia. Od czego zaczniesz?</span>
+                    <span class="l-en">Earth is right outside the window. Can you find the plants among the gadgets?</span>
+                    <span class="l-pl">Za oknem Ziemia. A gdzie wśród tych wszystkich gadżetów schowały się rośliny?</span>
                   </div>
                 </figure>
 
                 <figure class="shot-item" style="margin:0;">
-                  <div class="phone-frame" data-zoom-key="rooms" role="button" tabindex="0" aria-label="Zoom in — Nine rooms to tidy">
-                    <img loading="lazy" data-shot="rooms" src="./img/shot-rooms-en.webp?v=2" width="540" height="960" alt="Nine rooms to tidy">
+                  <div class="phone-frame" data-zoom-key="rooms" role="button" tabindex="0" aria-label="Zoom in — Choose a level">
+                    <img loading="lazy" data-shot="rooms" src="./img/shot-rooms-en.webp?v=9" width="540" height="960" alt="Choose a level">
                   </div>
                   <figcaption class="shot-cap">
-                    <span class="l-en">Nine rooms to tidy</span>
-                    <span class="l-pl">Dziewięć pokoi</span>
+                    <span class="l-en">Choose a level</span>
+                    <span class="l-pl">Lista poziomów</span>
                   </figcaption>
                   <div class="shot-sub">
-                    <span class="l-en">Start with 16 items in the bedroom. Come back for any stars you missed.</span>
-                    <span class="l-pl">Zacznij od 16 rzeczy w sypialni. Wracaj po brakujące gwiazdki.</span>
+                    <span class="l-en">Start with 24 items in the bedroom. Replay a puzzle to earn any stars you missed.</span>
+                    <span class="l-pl">Zacznij od 24 rzeczy w sypialni. Wracaj do zagadek po brakujące gwiazdki.</span>
                   </div>
                 </figure>
               </div>
+              <details class="more-rooms">
+                <summary>
+                  <span class="more-show"><span class="l-en">Explore four more rooms</span><span class="l-pl">Zobacz jeszcze 4 miejsca</span></span>
+                  <span class="more-hide"><span class="l-en">Show fewer rooms</span><span class="l-pl">Pokaż mniej</span></span>
+                </summary>
+                <div class="gallery-grid">
+                  <figure class="shot-item" style="margin:0;">
+                    <div class="phone-frame" data-zoom-key="hallway" role="button" tabindex="0" aria-label="Zoom in — The hallway">
+                      <img loading="lazy" data-shot="hallway" src="./img/shot-hallway-en.webp?v=9" width="540" height="960" alt="The hallway">
+                    </div>
+                    <figcaption class="shot-cap">
+                      <span class="l-en">The hallway</span>
+                      <span class="l-pl">Przedpokój</span>
+                    </figcaption>
+                    <div class="shot-sub">
+                      <span class="l-en">Swipe past the front door to search the shelves on both sides.</span>
+                      <span class="l-pl">Przesuń widok w obie strony i przeszukaj półki po bokach drzwi.</span>
+                    </div>
+                  </figure>
+
+                  <figure class="shot-item" style="margin:0;">
+                    <div class="phone-frame" data-zoom-key="classroom" role="button" tabindex="0" aria-label="Zoom in — The classroom">
+                      <img loading="lazy" data-shot="classroom" src="./img/shot-classroom-en.webp?v=9" width="540" height="960" alt="The classroom">
+                    </div>
+                    <figcaption class="shot-cap">
+                      <span class="l-en">The classroom</span>
+                      <span class="l-pl">Klasa szkolna</span>
+                    </figcaption>
+                    <div class="shot-sub">
+                      <span class="l-en">216 items, two open boxes and a shelf that fills up fast. What goes first?</span>
+                      <span class="l-pl">216 rzeczy, dwa otwarte pudełka i półka, która szybko się zapełnia. Od czego zaczniesz?</span>
+                    </div>
+                  </figure>
+
+                  <figure class="shot-item" style="margin:0;">
+                    <div class="phone-frame" data-zoom-key="workshop" role="button" tabindex="0" aria-label="Zoom in — Toy factory">
+                      <img loading="lazy" data-shot="workshop" src="./img/shot-workshop-en.webp?v=9" width="540" height="960" alt="Toy factory">
+                    </div>
+                    <figcaption class="shot-cap">
+                      <span class="l-en">Toy factory</span>
+                      <span class="l-pl">Fabryka zabawek</span>
+                    </figcaption>
+                    <div class="shot-sub">
+                      <span class="l-en">From the conveyor belt to the floor, there are toys tucked behind toys.</span>
+                      <span class="l-pl">Na taśmie i na podłodze jedne zabawki kryją się za drugimi.</span>
+                    </div>
+                  </figure>
+
+                  <figure class="shot-item" style="margin:0;">
+                    <div class="phone-frame" data-zoom-key="lagoon" role="button" tabindex="0" aria-label="Zoom in — Mermaid palace">
+                      <img loading="lazy" data-shot="lagoon" src="./img/shot-lagoon-en.webp?v=9" width="540" height="960" alt="Mermaid palace">
+                    </div>
+                    <figcaption class="shot-cap">
+                      <span class="l-en">Mermaid palace</span>
+                      <span class="l-pl">Pałac syren</span>
+                    </figcaption>
+                    <div class="shot-sub">
+                      <span class="l-en">The last puzzle takes you underwater. Start your search on the shell throne.</span>
+                      <span class="l-pl">Ostatnia zagadka czeka pod wodą. Zacznij poszukiwania od tronu z muszli.</span>
+                    </div>
+                  </figure>
+                </div>
+              </details>
             </div>
 
             <div id="features" class="features-section">
@@ -1556,8 +1638,8 @@
       var root = document.documentElement;
       var currentShotLang = 'en';
       var captions = {
-        en: { room: 'Kitchen', hallway: 'The hallway', pet: 'Your little companion', classroom: 'The classroom', rooms: 'Nine rooms to tidy' },
-        pl: { room: 'Kuchnia', hallway: 'Przedpokój', pet: 'Twój stworek', classroom: 'Klasa szkolna', rooms: 'Dziewięć pokoi' }
+        en: { room: 'Kitchen', cafe: 'The café', pet: 'Your little companion', orbit: 'Space station', rooms: 'Choose a level', hallway: 'The hallway', classroom: 'The classroom', workshop: 'Toy factory', lagoon: 'Mermaid palace' },
+        pl: { room: 'Kuchnia', cafe: 'Kawiarnia', pet: 'Twój stworek', orbit: 'Stacja kosmiczna', rooms: 'Lista poziomów', hallway: 'Przedpokój', classroom: 'Klasa szkolna', workshop: 'Fabryka zabawek', lagoon: 'Pałac syren' }
       };
 
       function updatePrivacyLinks(lang) {
@@ -1581,7 +1663,7 @@
         });
         document.querySelectorAll('img[data-shot]').forEach(function (img) {
           var key = img.dataset.shot;
-          var url = './img/shot-' + key + '-' + lang + '.webp?v=2';
+          var url = './img/shot-' + key + '-' + lang + '.webp?v=9';
           if (img.getAttribute('src') !== url) img.src = url;
           img.alt = 'Tamagoroom — ' + captions[ui][key];
           img.parentElement.setAttribute('aria-label', (ui === 'pl' ? 'Powiększ — ' : 'Zoom in — ') + captions[ui][key]);
@@ -1672,7 +1754,7 @@
 
       function openLightbox(key) {
         var ui = root.dataset.lang === 'pl' ? 'pl' : 'en';
-        lbImg.src = './img/shot-' + key + '-' + currentShotLang + '.jpg?v=2';
+        lbImg.src = './img/shot-' + key + '-' + currentShotLang + '.jpg?v=9';
         lbImg.alt = 'Tamagoroom — ' + captions[ui][key];
         lbCap.textContent = (captions[ui] && captions[ui][key]) || '';
         lb.classList.add('open');
