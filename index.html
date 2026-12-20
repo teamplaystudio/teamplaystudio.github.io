@@ -719,6 +719,8 @@
       background: var(--phone-bezel);
       box-shadow: 0 16px 36px var(--shadow-strong);
     }
+    /* Keep the play icon above the pet and the ball. */
+    #tamagoroom .prototype-play { grid-template-rows: 67% 33%; }
     #tamagoroom .hero-phone-wrap figcaption {
       font-size: .88rem;
       font-weight: 700;
@@ -1412,8 +1414,8 @@
                 </h3>
 
                 <p class="lead">
-                  <span class="l-en">A paper bag is hiding a jar of jam. Can you spot the other jar on the table? Fill your boxes and use the shelf to set things aside. Between puzzles, feed your pet or tuck it in for a nap.</span>
-                  <span class="l-pl">Papierowa torba zasłania słoik dżemu. Widzisz drugi słoik na stole? Zapełniaj pudełka, a rzeczy, które Ci przeszkadzają, odkładaj na półkę. Między zagadkami nakarm stworka albo ułóż go do snu.</span>
+                  <span class="l-en">Play ball with your pet, then tidy up a hair salon, a mermaid palace and even a space station. Sort each find into the right box and save a spot on the shelf for later.</span>
+                  <span class="l-pl">Zagraj ze stworkiem w piłkę. Potem posprzątaj salon fryzjerski, pałac syren, a nawet stację kosmiczną. Pakuj rzeczy do odpowiednich pudełek i zostaw sobie wolne miejsce na półce.</span>
                 </p>
 
                 <div class="chips">
@@ -1469,7 +1471,7 @@
 
               <figure class="hero-phone-wrap">
                 <video controls playsinline preload="none" width="540" height="960" aria-labelledby="tamagoroom-film"
-                  poster="./img/shot-room-en.webp?v=9" src="./img/tamagoroom/gameplay-en.mp4"></video>
+                  poster="./img/tamagoroom/poster-en.webp" src="./img/tamagoroom/gameplay-en.mp4?v=2"></video>
                 <figcaption id="tamagoroom-film">
                   <span class="l-en">Tamagoroom gameplay &middot; 26 seconds</span>
                   <span class="l-pl">Rozgrywka w Tamagoroom &middot; 26 sekund</span>
@@ -2166,10 +2168,10 @@
       // Gameplay follows the page language, regardless of the selected screenshot set.
       var tamagoroomVideo = document.querySelector('#tamagoroom video');
       function setTamagoroomVideo(lang) {
-        var url = './img/tamagoroom/gameplay-' + lang + '.mp4';
+        var url = './img/tamagoroom/gameplay-' + lang + '.mp4?v=2';
         if (tamagoroomVideo.getAttribute('src') === url) return;
         tamagoroomVideo.pause();
-        tamagoroomVideo.poster = './img/shot-room-' + lang + '.webp?v=9';
+        tamagoroomVideo.poster = './img/tamagoroom/poster-' + lang + '.webp';
         tamagoroomVideo.src = url;
       }
 
