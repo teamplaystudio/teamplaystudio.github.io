@@ -192,84 +192,32 @@
       gap: 8px;
     }
 
-    .nav-dropdown {
-      position: relative;
+    [hidden] { display: none !important; }
+    .catalog-nav {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
     }
-
-    .nav-drop-btn {
+    .catalog-nav a {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 7px 14px;
-      border: 0;
+      padding: 9px 16px;
       border-radius: 999px;
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
-    }
-    .nav-drop-btn:hover,
-    .nav-drop-btn[aria-expanded="true"] {
-      background-color: var(--bg-deep);
-    }
-
-    .nav-drop-btn .chev {
-      transition: transform 0.18s ease;
-    }
-    .nav-drop-btn[aria-expanded="true"] .chev {
-      transform: rotate(180deg);
-    }
-
-    .dropdown-menu {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 0;
-      min-width: 270px;
-      padding: 8px;
-      background-color: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 18px 40px var(--shadow-strong);
-      z-index: 80;
-    }
-    .dropdown-menu[hidden] { display: none; }
-
-    .drop-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      color: var(--ink);
-      transition: background-color 0.14s ease;
-    }
-    .drop-item:hover {
-      background-color: var(--bg-deep);
+      color: var(--ink-soft);
+      font-size: .94rem;
+      font-weight: 750;
       text-decoration: none;
     }
-
-    .drop-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 22%;
-      border: 1px solid var(--border);
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-
-    .drop-item strong {
-      display: block;
-      font-size: 0.94rem;
-      line-height: 1.25;
-      color: var(--ink);
-    }
-    .drop-item small {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--ink-soft);
+    .catalog-nav a:hover { color: var(--ink); }
+    .catalog-nav a[aria-current] {
+      color: var(--teal-fg);
+      background: var(--teal);
+      box-shadow: 0 2px 6px var(--shadow);
     }
 
     .nav-links {
@@ -732,10 +680,10 @@
       #tamagoroom .more-rooms .gallery-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
 
-    #soulwick figure { margin: 0; }
-    #soulwick .game-subpanel { margin-bottom: 0; }
-    #soulwick .hero-phone-wrap { flex-direction: column; align-items: center; }
-    #soulwick video {
+    .feature-demo figure { margin: 0; }
+    .feature-demo .game-subpanel { margin-bottom: 0; }
+    .feature-demo .hero-phone-wrap { flex-direction: column; align-items: center; }
+    .feature-demo video {
       display: block;
       width: 100%;
       max-width: 264px;
@@ -746,7 +694,7 @@
       box-shadow: 0 16px 36px var(--shadow-strong);
       z-index: 1;
     }
-    #soulwick .hero-phone-wrap figcaption {
+    .feature-demo .hero-phone-wrap figcaption {
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--ink-soft);
@@ -933,17 +881,10 @@
     }
 
     /* Playable footage and stills from the prototype builds */
-    #prototypes, .prototype { scroll-margin-top: 20px; }
-    .prototype-link { gap: 10px; min-height: 44px; }
-    .prototype-link img {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      box-shadow: 0 0 0 2px var(--bg-deep);
-    }
-    .prototype-link img + img { margin-left: -16px; }
-    .prototype .game-summary { flex-wrap: nowrap; }
-    .prototype .game-summary-left { flex: 1; }
+    #prototypes { scroll-margin-top: 230px; }
+    #private-games details { scroll-margin-top: 20px; }
+    #private-games .game-summary { flex-wrap: nowrap; }
+    #private-games .game-summary-left { flex: 1; }
     .prototype-cover {
       width: 24%;
       height: 78px;
@@ -1057,18 +998,95 @@
         padding: 20px 16px 24px;
       }
       .prototype-media { max-width: clamp(216px, 35svh, 280px); }
-      .prototype .game-summary { gap: 8px; padding: 18px 14px; }
-      .prototype .game-summary-left { gap: 12px; }
-      .prototype .summary-sub { line-height: 1.35; }
-      .prototype .game-summary-right { padding: 8px; }
-      .prototype .game-summary .game-summary-right > span { display: none; }
+      #private-games .game-summary { gap: 8px; padding: 18px 14px; }
+      #private-games .game-summary-left { gap: 12px; }
+      #private-games .summary-sub { line-height: 1.35; }
+      #private-games .game-summary-right { padding: 8px; }
+      #private-games .game-summary-right > span { display: none; }
       .prototype .prototype-shot { font-size: .8rem; }
       .prototype-shot img { border-radius: 9px; }
       .prototype-story .lead { font-size: 1rem; }
+      #private-area .games-catalog-head { flex-wrap: nowrap; align-items: flex-start; }
+      #private-area .games-catalog-head p { font-size: .88rem; }
+      #prototypes #lock { padding: 10px 14px; font-size: .86rem; }
     }
-    @media (max-width: 820px) {
-      .nav-dropdown { position: static; }
-      .dropdown-menu { top: calc(100% + 6px); min-width: min(270px, calc(100vw - 48px)); }
+    #gate {
+      max-width: 470px;
+      margin: clamp(24px, 6vw, 72px) auto;
+      padding: 30px clamp(20px, 4vw, 44px) 40px;
+      background: linear-gradient(160deg, var(--surface), var(--surface-warm));
+      border: 2px solid var(--border);
+      border-radius: 30px;
+      box-shadow: 0 18px 44px var(--shadow);
+      text-align: center;
+    }
+    #gate h1, #private-title { font-size: clamp(1.7rem, 3vw, 2.1rem); }
+    #gate .lead { font-size: 1rem; text-wrap: balance; }
+    #unlock { margin-top: 24px; text-align: left; }
+    #unlock label { display: block; font-size: .95rem; font-weight: 700; margin-bottom: 6px; }
+    .gate-field { position: relative; }
+    #access {
+      display: block;
+      width: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 52px 13px 16px;
+      font: inherit;
+    }
+    #access:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+    #show-password {
+      width: 48px;
+      position: absolute;
+      inset: 0 0 0 auto;
+      display: grid;
+      place-items: center;
+      background: transparent;
+      color: var(--ink-soft);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    #show-password[aria-pressed=false] .slash { display: none; }
+    #unlock-error, #media-error { color: var(--icon-2-fg); font-weight: 650; }
+    #unlock-error:not(:empty) { margin-top: 10px; }
+    #prototypes .btn { cursor: pointer; font-family: inherit; }
+    #unlock .btn { margin-top: 18px; width: 100%; border: none; min-height: 50px; }
+    #unlock .btn:disabled, .prototype-play:disabled { cursor: progress; }
+    .prototype-play:disabled::after {
+      margin: 0;
+      width: 26px;
+      height: 26px;
+      border: 3px solid #236166;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: loading 1s linear infinite;
+    }
+    @keyframes loading { to { transform: rotate(360deg); } }
+    .feature-demo .prototype-player { z-index: 1; width: 100%; max-width: 264px; }
+    .prototype-shot { font-family: inherit; background: none; border: 0; padding: 0; align-self: start; }
+    #prototypes button.phone-frame { display: block; }
+
+    @media (max-width: 950px) {
+      .topbar { border-radius: 24px; }
+      .nav-group { display: contents; }
+      .catalog-nav { order: 1; width: 100%; }
+      .catalog-nav a { flex: 1; }
+      .nav-links { margin-left: auto; }
+    }
+    @media (max-width: 490px) {
+      .wrap { padding-inline: 12px; }
+      .topbar { gap: 10px 4px; }
+      .brand { gap: 6px; font-size: .98rem; }
+      .brand-mark { width: 36px; }
+      .brand-mark img { width: 36px; height: 36px; }
+      .controls { gap: 4px; }
+      .catalog-nav a { padding-inline: 8px; }
+    }
+    @media (max-width: 385px) {
+      .brand { max-width: 136px; line-height: 1.15; }
+      .topbar .seg button { padding-inline: 7px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1223,7 +1241,6 @@
     @media (max-width: 640px) {
       .topbar { border-radius: 22px; padding: 12px 14px; }
       .nav-links { display: none; }
-      .dropdown-menu { right: auto; left: 0; }
       .studio-card, .game-body, .game-subpanel { padding: 20px; border-radius: 22px; }
       .game-summary { padding: 18px 20px; }
       .summary-icon { width: 54px; height: 54px; }
@@ -1251,56 +1268,15 @@
       </a>
 
       <div class="nav-group">
-        <div class="nav-dropdown">
-          <button type="button" id="games-menu-btn" class="nav-drop-btn" aria-expanded="false" aria-haspopup="true">
-            <span class="l-en">Games</span><span class="l-pl">Gry</span>
-            <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m6 9 6 6 6-6"/>
+        <nav class="catalog-nav" aria-label="TeamPlay">
+          <a href="#games" id="games-tab" aria-current="page"><span class="l-en">Games</span><span class="l-pl">Gry</span></a>
+          <a href="#prototypes" id="prototypes-tab">
+            <svg width="15" height="16" viewBox="0 0 20 21" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="3" y="9" width="14" height="10" rx="3"/><path d="M5.5 9V6a4.5 4.5 0 0 1 9 0v3M10 13v2" stroke-linecap="round"/>
             </svg>
-          </button>
-          <div id="games-dropdown" class="dropdown-menu" hidden>
-            <a class="drop-item" href="#tamagoroom" data-open-game="tamagoroom">
-              <img class="drop-icon" src="./img/tamagoroom-icon.webp?v=2" width="32" height="32" alt="Tamagoroom icon">
-              <span>
-                <strong>Tamagoroom</strong>
-                <small class="l-en">Cozy Room Sort &middot; Android</small>
-                <small class="l-pl">Sortowanie i opieka &middot; Android</small>
-              </span>
-            </a>
-            <a class="drop-item" href="#soulwick" data-open-game="soulwick">
-              <img class="drop-icon" src="./img/soulwick/icon.webp" width="32" height="32" alt="">
-              <span>
-                <strong>Soulwick</strong>
-                <small class="l-en">Action RPG &middot; Android prototype</small>
-                <small class="l-pl">RPG akcji &middot; Prototyp na Androida</small>
-              </span>
-            </a>
-            <a class="drop-item" href="#mural" data-open-game="mural">
-              <img class="drop-icon" src="./prototypes/mural/icon.webp" width="32" height="32" alt="">
-              <span>
-                <strong>Mural</strong>
-                <small class="l-en">Prototype &middot; Android</small>
-                <small class="l-pl">Prototyp &middot; Android</small>
-              </span>
-            </a>
-            <a class="drop-item" href="#pranie" data-open-game="pranie">
-              <img class="drop-icon" src="./prototypes/pranie/icon.webp" width="32" height="32" alt="">
-              <span>
-                <strong>Pranie</strong>
-                <small class="l-en">Prototype &middot; Android</small>
-                <small class="l-pl">Prototyp &middot; Android</small>
-              </span>
-            </a>
-            <a class="drop-item" href="#paczka" data-open-game="paczka">
-              <img class="drop-icon" src="./prototypes/paczka/icon.webp" width="32" height="32" alt="">
-              <span>
-                <strong>Paczka</strong>
-                <small class="l-en">Prototype &middot; Android</small>
-                <small class="l-pl">Prototyp &middot; Android</small>
-              </span>
-            </a>
-          </div>
-        </div>
+            <span class="l-en">Prototypes</span><span class="l-pl">Prototypy</span>
+          </a>
+        </nav>
 
         <nav class="nav-links" aria-label="Primary navigation">
           <a href="#contact"><span class="l-en">Contact</span><span class="l-pl">Kontakt</span></a>
@@ -1363,13 +1339,6 @@
               <span class="l-pl">Zajrzyj do naszych gier i zobacz, jak się w nie gra.</span>
             </p>
           </div>
-          <a class="count-pill prototype-link" href="#prototypes">
-            <img src="./prototypes/mural/icon.webp" width="26" height="26" alt="">
-            <img src="./prototypes/pranie/icon.webp" width="26" height="26" alt="">
-            <img src="./prototypes/paczka/icon.webp" width="26" height="26" alt="">
-            <span class="l-en">3 puzzle prototypes</span><span class="l-pl">3 prototypy gier logicznych</span>
-            <span aria-hidden="true">↓</span>
-          </a>
         </div>
 
         <!-- Duplicate a <details class="game-accordion"> block below to add a new game -->
@@ -1757,312 +1726,70 @@
           </div>
         </details>
 
-        <details class="game-accordion" id="soulwick">
-          <summary class="game-summary">
-            <div class="game-summary-left">
-              <img class="summary-icon" src="./img/soulwick/icon.webp" width="192" height="192" alt="">
-              <div>
-                <div class="summary-title-row">
-                  <span class="summary-title">Soulwick</span>
-                  <span class="chip">
-                    <span class="l-en">Android prototype</span>
-                    <span class="l-pl">Prototyp na Androida</span>
-                  </span>
-                </div>
-                <div class="summary-sub">
-                  <span class="l-en">Your torch burns for 30 seconds. Every kill buys you time.</span>
-                  <span class="l-pl">Na starcie masz 30 sekund. Pokonuj wrogów, by zyskać czas.</span>
-                </div>
-              </div>
-            </div>
-
-            <span class="game-summary-right">
-              <span class="label-show"><span class="l-en">Show details</span><span class="l-pl">Rozwiń</span></span>
-              <span class="label-hide"><span class="l-en">Hide details</span><span class="l-pl">Zwiń</span></span>
-              <svg class="summary-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"/>
-              </svg>
-            </span>
-          </summary>
-
-          <div class="game-body">
-            <div class="game-hero-grid">
-              <div>
-                <h3 class="game-hero-title">
-                  <span class="l-en">One more room or straight to the boss?</span>
-                  <span class="l-pl">Jeszcze jedna izba czy prosto do bossa?</span>
-                </h3>
-                <p class="lead">
-                  <span class="l-en">Your torch is down to its last few seconds. Head right through the Armory or turn left to face the Gravedigger. His compass could lead you to a hidden vault.</span>
-                  <span class="l-pl">Pochodnia zgaśnie za kilka sekund. Po prawej masz przejście przez Zbrojownię. Po lewej czeka Grabarz. Zaryzykujesz walkę o jego kompas, który wskaże ci drogę do sejfu?</span>
-                </p>
-                <p class="lead">
-                  <span class="l-en">When the flame goes out, you return to the courtyard with your coins. Upgrade your gear at the forge, then follow clues to hidden rooms across three dungeons.</span>
-                  <span class="l-pl">Gdy ogień zgaśnie, wracasz na dziedziniec ze zdobytymi monetami. Ulepsz ekwipunek w kuźni i ruszaj tropem pamiątek, które prowadzą do skrytek w trzech lochach.</span>
-                </p>
-                <div class="chips">
-                  <span class="chip"><span class="l-en">Action RPG</span><span class="l-pl">RPG akcji</span></span>
-                  <span class="chip">Pixel art</span>
-                  <span class="chip"><span class="l-en">Single player</span><span class="l-pl">Dla jednego gracza</span></span>
-                </div>
-              </div>
-
-              <figure class="hero-phone-wrap">
-                <video controls playsinline preload="none" width="540" height="1080" aria-labelledby="soulwick-film"
-                  poster="./img/soulwick/poster-en.webp" src="./img/soulwick/gameplay-en.mp4"></video>
-                <figcaption id="soulwick-film">
-                  <span class="l-en">Soulwick gameplay &middot; 27 seconds</span>
-                  <span class="l-pl">Rozgrywka w Soulwick &middot; 27 sekund</span>
-                </figcaption>
-              </figure>
-            </div>
-
-            <div class="game-subpanel">
-              <div class="section-head">
-                <div>
-                  <h3>
-                    <span class="l-en">From the Crypt to the Gardens</span>
-                    <span class="l-pl">Od Krypty po Ogrody</span>
-                  </h3>
-                  <p>
-                    <span class="l-en">Select a screenshot to enlarge it.</span>
-                    <span class="l-pl">Wybierz zrzut ekranu, aby go powiększyć.</span>
-                  </p>
-                </div>
-              </div>
-              <div class="gallery-grid">
-                <figure class="shot-item">
-                  <button type="button" class="phone-frame" aria-haspopup="dialog">
-                    <img loading="lazy" src="./img/soulwick/crypt-en.webp" width="720" height="1280"
-                      data-soulwick-shot="crypt" alt="The Gravedigger raises his spade over a red attack zone."
-                      data-alt-en="The Gravedigger raises his spade over a red attack zone." data-alt-pl="Grabarz unosi łopatę nad czerwonym polem ataku.">
-                  </button>
-                  <figcaption>
-                    <div class="shot-cap">
-                      <span class="l-en">The Crypt</span>
-                      <span class="l-pl">Krypta</span>
-                    </div>
-                    <div class="shot-sub">
-                      <span class="l-en">Dodge the swing, then strike while the spade is stuck in the ground.</span>
-                      <span class="l-pl">Omiń zamach Grabarza i uderz, gdy jego łopata utknie w ziemi.</span>
-                    </div>
-                  </figcaption>
-                </figure>
-
-                <figure class="shot-item">
-                  <button type="button" class="phone-frame" aria-haspopup="dialog">
-                    <img loading="lazy" src="./img/soulwick/cathedral-en.webp" width="720" height="1280"
-                      data-soulwick-shot="cathedral" alt="The Bell Keeper marks a red circle beneath the knight by the stained glass windows."
-                      data-alt-en="The Bell Keeper marks a red circle beneath the knight by the stained glass windows." data-alt-pl="Przy witrażach Dzwonnik wyznacza czerwony krąg pod stopami rycerza.">
-                  </button>
-                  <figcaption>
-                    <div class="shot-cap">
-                      <span class="l-en">The Cathedral</span>
-                      <span class="l-pl">Katedra</span>
-                    </div>
-                    <div class="shot-sub">
-                      <span class="l-en">When the bell cracks, get clear of the red circle.</span>
-                      <span class="l-pl">Gdy dzwon pęknie, wyjdź z czerwonego kręgu.</span>
-                    </div>
-                  </figcaption>
-                </figure>
-
-                <figure class="shot-item">
-                  <button type="button" class="phone-frame" aria-haspopup="dialog">
-                    <img loading="lazy" src="./img/soulwick/gardens-en.webp" width="720" height="1280"
-                      data-soulwick-shot="gardens" alt="An amber acorn glows beside the knight in the glasshouse."
-                      data-alt-en="An amber acorn glows beside the knight in the glasshouse." data-alt-pl="Bursztynowy żołądź lśni obok rycerza w szklarni.">
-                  </button>
-                  <figcaption>
-                    <div class="shot-cap">
-                      <span class="l-en">The Underground Gardens</span>
-                      <span class="l-pl">Podziemne Ogrody</span>
-                    </div>
-                    <div class="shot-sub">
-                      <span class="l-en">Pick up the amber acorn to reveal a clue on your map.</span>
-                      <span class="l-pl">Podnieś bursztynowy żołądź, a na mapie pojawi się trop do skrytki.</span>
-                    </div>
-                  </figcaption>
-                </figure>
-
-                <figure class="shot-item">
-                  <button type="button" class="phone-frame" aria-haspopup="dialog">
-                    <img loading="lazy" src="./img/soulwick/courtyard-en.webp" width="720" height="1280"
-                      data-soulwick-shot="courtyard" alt="The blacksmith and the Lightkeeper at work on either side of the dungeon entrance."
-                      data-alt-en="The blacksmith and the Lightkeeper at work on either side of the dungeon entrance." data-alt-pl="Kowal i Latarniczka po obu stronach wejścia do lochu.">
-                  </button>
-                  <figcaption>
-                    <div class="shot-cap">
-                      <span class="l-en">The courtyard</span>
-                      <span class="l-pl">Dziedziniec</span>
-                    </div>
-                    <div class="shot-sub">
-                      <span class="l-en">A sharper blade or a longer wick? Spend your coins before the next descent.</span>
-                      <span class="l-pl">Ostrzejszy miecz czy dłuższy knot? Wydaj monety w kuźni przed kolejnym zejściem.</span>
-                    </div>
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-          </div>
-        </details>
-
       </section>
 
-      <section id="prototypes" class="games-section" aria-labelledby="prototypes-title">
-        <div class="games-catalog-head">
-          <div>
-            <h2 id="prototypes-title"><span class="l-en">Puzzle prototypes</span><span class="l-pl">Prototypy gier logicznych</span></h2>
-            <p><span class="l-en">Explore three puzzle games in development. Gameplay footage and screenshots are in Polish.</span><span class="l-pl">Rozwiń kartę gry, żeby obejrzeć film z rozgrywki i powiększyć zrzuty ekranu.</span></p>
+      <section id="prototypes" class="games-section" hidden>
+        <div id="gate">
+          <div class="key-art" aria-hidden="true">
+            <svg viewBox="0 0 172 106" width="172" height="106" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <ellipse cx="86" cy="94" rx="39" ry="5" fill="var(--shadow)"/>
+              <g transform="rotate(-14 83 63)">
+                <path d="M31 33h67v54H31z" fill="#EDAE78" stroke="#975324" stroke-width="2.4"/>
+                <path d="M39 42h50v26H39z" fill="#FFE7AE"/>
+                <circle cx="75" cy="50" r="5" fill="#EE8650"/>
+                <path d="m39 60 14-13 12 13 9-6 15 11v3H39z" fill="#4B9489"/>
+              </g>
+              <g transform="rotate(12 101 60)">
+                <rect x="72" y="31" width="66" height="54" rx="5" fill="#FFE9B7" stroke="#9D6336" stroke-width="2.5"/>
+                <path d="m73 38 29 20q4 3 8 0l27-20" stroke="#CC8845" stroke-width="2.5"/>
+              </g>
+              <path d="M71 57V37a15 15 0 0 1 30 0v20" stroke="#16484C" stroke-width="11"/>
+              <path d="M71 57V37a15 15 0 0 1 30 0v20" stroke="#9DD8BB" stroke-width="5"/>
+              <rect x="58" y="47" width="56" height="43" rx="11" fill="#357E7F" stroke="#193F40" stroke-width="3"/>
+              <path d="M64 57q1-5 7-5h30" stroke="#92D2B9" stroke-width="3"/>
+              <path d="M82 70a6 6 0 1 1 8 0l2 8H80z" fill="#FFE7AC"/>
+              <path d="M28 10v12m-6-6h12m107-5v12m-6-6h12M16 66v7m-3-3h6m131-10v9m-4-5h8" stroke="var(--eyebrow-fg)" stroke-width="2.5"/>
+            </svg>
           </div>
+          <h1><span class="l-en">Prototypes</span><span class="l-pl">Prototypy</span></h1>
+          <p class="lead">
+            <span class="l-en">Enter the studio password to preview games in development.</span>
+            <span class="l-pl">Wpisz hasło, żeby zobaczyć gry, nad którymi pracujemy.</span>
+          </p>
+          <form id="unlock" method="post">
+            <label for="access"><span class="l-en">Password</span><span class="l-pl">Hasło</span></label>
+            <div class="gate-field">
+              <input id="access" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="unlock-error" required>
+              <button id="show-password" type="button" aria-controls="access" aria-pressed="false">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                  <path class="slash" d="M3 3l18 18"/>
+                </svg>
+              </button>
+            </div>
+            <div id="unlock-error" role="alert"></div>
+            <button type="submit" class="btn btn-primary">
+              <span class="l-en">Unlock prototypes</span><span class="l-pl">Odblokuj prototypy</span>
+            </button>
+          </form>
         </div>
 
-        <details class="game-accordion prototype" id="mural">
-          <summary class="game-summary">
-            <div class="game-summary-left">
-              <img class="summary-icon" src="./prototypes/mural/icon.webp" width="192" height="192" alt="">
-              <div>
-                <div class="summary-title">Mural</div>
-                <div class="summary-sub"><span class="l-en">Peel back the posters to reveal a mural.</span><span class="l-pl">Odklej plakaty i odkryj, co namalowano na ścianie.</span></div>
-              </div>
+        <div id="private-area" hidden>
+          <div class="games-catalog-head">
+            <div>
+              <h1 tabindex="-1" id="private-title"><span class="l-en">Prototypes</span><span class="l-pl">Prototypy</span></h1>
+              <p><span class="l-en">Open a game to see its footage and screenshots.</span><span class="l-pl">Rozwiń kartę, żeby obejrzeć film i zrzuty ekranu.</span></p>
             </div>
-            <img class="prototype-cover" src="./prototypes/mural/cover.webp" width="600" height="203" alt="" loading="lazy">
-            <span class="game-summary-right">
-              <span class="label-show"><span class="l-en">Show details</span><span class="l-pl">Rozwiń</span></span>
-              <span class="label-hide"><span class="l-en">Hide details</span><span class="l-pl">Zwiń</span></span>
-              <svg class="summary-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="game-body">
-            <div class="prototype-story">
-              <h3><span class="l-en">Prototype</span><span class="l-pl">Prototyp</span> &middot; Android &middot; <span class="l-en">9 walls</span><span class="l-pl">9 ścian</span></h3>
-              <p class="lead">
-                <span class="l-en">A fox is hiding behind a jazz poster. Lift a curled corner and pull to see what’s underneath. A few streets on, the posters are torn in half. Match the pieces before your three pockets fill up, and leave room for posters that come off together.</span>
-                <span class="l-pl">Za plakatem jazzowym kryje się lis. Chwyć zagięty róg i pociągnij, żeby go odsłonić. Kilka ulic dalej afisze są już podarte. Dobieraj połówki, zanim zapełnisz trzy przegródki w teczce. Uważaj na klej, bo czasem jednym ruchem zdejmiesz dwa fragmenty.</span>
-              </p>
-            </div>
-            <figure class="prototype-media">
-              <video controls playsinline preload="none" width="720" height="1560"
-                     aria-labelledby="mural-film" poster="./prototypes/mural/poster.webp"
-                     src="./prototypes/mural/play.mp4"></video>
-              <figcaption id="mural-film">Mural &middot; <span class="l-en">Gameplay</span><span class="l-pl">Rozgrywka</span> &middot; 0:30</figcaption>
-            </figure>
-            <div class="prototype-gallery">
-              <a class="prototype-shot" href="./prototypes/mural/shot1.jpg" aria-haspopup="dialog">
-                <img src="./prototypes/mural/shot1.webp" width="384" height="832" loading="lazy" decoding="async" alt="">
-                <span class="l-en">Matching the halves</span><span class="l-pl">Łączenie połówek</span>
-              </a>
-              <a class="prototype-shot" href="./prototypes/mural/shot2.jpg" aria-haspopup="dialog">
-                <img src="./prototypes/mural/shot2.webp" width="384" height="832" loading="lazy" decoding="async" alt="">
-                <span class="l-en">Stuck together</span><span class="l-pl">Sklejone afisze</span>
-              </a>
-              <a class="prototype-shot" href="./prototypes/mural/shot3.jpg" aria-haspopup="dialog">
-                <img src="./prototypes/mural/shot3.webp" width="384" height="832" loading="lazy" decoding="async" alt="">
-                <span class="l-en">Fox in the birches</span><span class="l-pl">Lis wśród brzóz</span>
-              </a>
-            </div>
+            <button type="button" class="btn btn-secondary" id="lock">
+              <span class="l-en">Lock</span><span class="l-pl">Zablokuj</span>
+            </button>
           </div>
-        </details>
-
-        <details class="game-accordion prototype" id="pranie">
-          <summary class="game-summary">
-            <div class="game-summary-left">
-              <img class="summary-icon" src="./prototypes/pranie/icon.webp" width="192" height="192" alt="">
-              <div>
-                <div class="summary-title">Pranie</div>
-                <div class="summary-sub"><span class="l-en">Untangle the laundry and uncover the view.</span><span class="l-pl">Odepnij pranie i odsłoń wakacyjny widok.</span></div>
-              </div>
-            </div>
-            <img class="prototype-cover" src="./prototypes/pranie/cover.webp" width="600" height="203" alt="" loading="lazy">
-            <span class="game-summary-right">
-              <span class="label-show"><span class="l-en">Show details</span><span class="l-pl">Rozwiń</span></span>
-              <span class="label-hide"><span class="l-en">Hide details</span><span class="l-pl">Zwiń</span></span>
-              <svg class="summary-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="game-body">
-            <div class="prototype-story">
-              <h3><span class="l-en">Prototype</span><span class="l-pl">Prototyp</span> &middot; Android &middot; <span class="l-en">12 balconies</span><span class="l-pl">12 balkonów</span></h3>
-              <p class="lead">
-                <span class="l-en">On Corfu, a striped towel is blocking the view of a sailboat. Unclip one corner and watch the fabric swing in the breeze. Dry laundry can go in the basket. Wet clothes have to stay on the line. After six balconies, trade the sea for Lake Bled in the Julian Alps.</span>
-                <span class="l-pl">Na Korfu pasiasty ręcznik zasłania żaglówkę. Odepnij jedną klamerkę i zobacz, jak wiatr porusza tkaniną. Suche rzeczy mogą wpaść do kosza, a mokre trzeba przepiąć tak, żeby zostały na sznurze. Po sześciu balkonach znad morza przeniesiesz się nad jezioro Bled w Alpach Julijskich.</span>
-              </p>
-            </div>
-            <figure class="prototype-media">
-              <video controls playsinline preload="none" width="720" height="1560"
-                     aria-labelledby="pranie-film" poster="./prototypes/pranie/poster.webp"
-                     src="./prototypes/pranie/play.mp4"></video>
-              <figcaption id="pranie-film">Pranie &middot; <span class="l-en">Gameplay</span><span class="l-pl">Rozgrywka</span> &middot; 0:29</figcaption>
-            </figure>
-            <div class="prototype-gallery">
-              <a class="prototype-shot" href="./prototypes/pranie/shot1.jpg" aria-haspopup="dialog">
-                <img src="./prototypes/pranie/shot1.webp" width="384" height="832" loading="lazy" decoding="async" alt="">
-                <span class="l-en">A breeze on Corfu</span><span class="l-pl">Wiatr na Korfu</span>
-              </a>
-              <a class="prototype-shot" href="./prototypes/pranie/shot2.jpg" aria-haspopup="dialog">
-                <img src="./prototypes/pranie/shot2.webp" width="384" height="832" loading="lazy" decoding="async" alt="">
-                <span class="l-en">Lake Bled</span><span class="l-pl">Jezioro Bled</span>
-              </a>
-              <a class="prototype-shot" href="./prototypes/pranie/shot3.jpg" aria-haspopup="dialog">
-                <img src="./prototypes/pranie/shot3.webp" width="384" height="832" loading="lazy" decoding="async" alt="">
-                <span class="l-en">Evening in the Alps</span><span class="l-pl">Wieczór w Alpach</span>
-              </a>
-            </div>
-          </div>
-        </details>
-
-        <details class="game-accordion prototype" id="paczka">
-          <summary class="game-summary">
-            <div class="game-summary-left">
-              <img class="summary-icon" src="./prototypes/paczka/icon.webp" width="192" height="192" alt="">
-              <div>
-                <div class="summary-title">Paczka</div>
-                <div class="summary-sub"><span class="l-en">Follow the weave and unwrap a paper surprise.</span><span class="l-pl">Rozplącz taśmy i odkryj papierowy prezent.</span></div>
-              </div>
-            </div>
-            <img class="prototype-cover" src="./prototypes/paczka/cover.webp" width="600" height="203" alt="" loading="lazy">
-            <span class="game-summary-right">
-              <span class="label-show"><span class="l-en">Show details</span><span class="l-pl">Rozwiń</span></span>
-              <span class="label-hide"><span class="l-en">Hide details</span><span class="l-pl">Zwiń</span></span>
-              <svg class="summary-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6"/>
-              </svg>
-            </span>
-          </summary>
-          <div class="game-body">
-            <div class="prototype-story">
-              <h3><span class="l-en">Prototype</span><span class="l-pl">Prototyp</span> &middot; Android &middot; <span class="l-en">15 parcels</span><span class="l-pl">15 przesyłek</span></h3>
-              <p class="lead">
-                <span class="l-en">A parcel from Kyoto arrives wrapped in patterned tape. Trace a strip with your finger until it catches under another. Try the opposite end, pull two linked strips at once or turn a crossing. How few moves will it take to uncover the paper crane?</span>
-                <span class="l-pl">Z Kioto przychodzi przesyłka oklejona wzorzystymi taśmami. Prowadź palec wzdłuż paska, aż zatrzyma się pod kolejnym. Spróbuj od drugiego końca, pociągnij za dwie połączone taśmy albo obróć splot. W ilu ruchach uda Ci się odsłonić papierowego żurawia?</span>
-              </p>
-            </div>
-            <figure class="prototype-media">
-              <video controls playsinline preload="none" width="720" height="1560"
-                     aria-labelledby="paczka-film" poster="./prototypes/paczka/poster.webp"
-                     src="./prototypes/paczka/play.mp4"></video>
-              <figcaption id="paczka-film">Paczka &middot; <span class="l-en">Gameplay</span><span class="l-pl">Rozgrywka</span> &middot; 0:26</figcaption>
-            </figure>
-            <div class="prototype-gallery">
-              <a class="prototype-shot" href="./prototypes/paczka/shot1.jpg" aria-haspopup="dialog">
-                <img src="./prototypes/paczka/shot1.webp" width="384" height="832" loading="lazy" decoding="async" alt="">
-                <span class="l-en">A double pull</span><span class="l-pl">Dwie taśmy naraz</span>
-              </a>
-              <a class="prototype-shot" href="./prototypes/paczka/shot2.jpg" aria-haspopup="dialog">
-                <img src="./prototypes/paczka/shot2.webp" width="384" height="832" loading="lazy" decoding="async" alt="">
-                <span class="l-en">Turning a crossing</span><span class="l-pl">Obrót splotu</span>
-              </a>
-              <a class="prototype-shot" href="./prototypes/paczka/shot3.jpg" aria-haspopup="dialog">
-                <img src="./prototypes/paczka/shot3.webp" width="384" height="832" loading="lazy" decoding="async" alt="">
-                <span class="l-en">The paper crane</span><span class="l-pl">Papierowy żuraw</span>
-              </a>
-            </div>
-          </div>
-        </details>
+          <p role="alert" id="media-error" hidden>
+            <span class="l-en">Couldn’t load the media. Check your connection and try again.</span>
+            <span class="l-pl">Nie udało się wczytać materiałów. Sprawdź połączenie i spróbuj ponownie.</span>
+          </p>
+          <div id="private-games"></div>
+        </div>
       </section>
 
       <section id="contact" class="contact-card">
@@ -2106,279 +1833,6 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var currentShotLang = 'en';
-      var captions = {
-        en: { room: 'Kitchen', cafe: 'The café', pet: 'Your little companion', orbit: 'Space station', rooms: 'Choose a level', hallway: 'The hallway', classroom: 'The classroom', workshop: 'Toy factory', lagoon: 'Mermaid palace' },
-        pl: { room: 'Kuchnia', cafe: 'Kawiarnia', pet: 'Twój stworek', orbit: 'Stacja kosmiczna', rooms: 'Lista poziomów', hallway: 'Przedpokój', classroom: 'Klasa szkolna', workshop: 'Fabryka zabawek', lagoon: 'Pałac syren' }
-      };
-
-      function updatePrivacyLinks(lang) {
-        var href = './privacy.html#' + lang;
-        var navP = document.getElementById('nav-privacy');
-        var heroP = document.getElementById('hero-privacy');
-        if (navP) navP.href = href;
-        if (heroP) heroP.href = href;
-      }
-
-      function applyTheme(theme) {
-        root.dataset.theme = theme;
-        try { localStorage.setItem('tps_theme', theme); } catch (e) {}
-      }
-
-      function setShotLang(lang) {
-        currentShotLang = lang;
-        var ui = root.dataset.lang;
-        document.querySelectorAll('.shot-lang-btn').forEach(function (btn) {
-          btn.setAttribute('aria-pressed', btn.dataset.shotLang === lang ? 'true' : 'false');
-        });
-        document.querySelectorAll('img[data-shot]').forEach(function (img) {
-          var key = img.dataset.shot;
-          var url = './img/shot-' + key + '-' + lang + '.webp?v=9';
-          if (img.getAttribute('src') !== url) img.src = url;
-          img.alt = 'Tamagoroom — ' + captions[ui][key];
-          img.parentElement.setAttribute('aria-label', (ui === 'pl' ? 'Powiększ — ' : 'Zoom in — ') + captions[ui][key]);
-        });
-      }
-
-      // Soulwick follows the site language independently of Tamagoroom's screenshot selector.
-      var soulwick = document.getElementById('soulwick');
-      var soulwickVideo = soulwick.querySelector('video');
-      soulwick.addEventListener('toggle', function () {
-        if (!soulwick.open) soulwickVideo.pause();
-      });
-
-      function setSoulwickLang(lang) {
-        var path = './img/soulwick/';
-        var url = path + 'gameplay-' + lang + '.mp4';
-        if (soulwickVideo.getAttribute('src') !== url) {
-          soulwickVideo.poster = path + 'poster-' + lang + '.webp';
-          soulwickVideo.src = url;
-        }
-        soulwick.querySelectorAll('[data-soulwick-shot]').forEach(function (img) {
-          var shot = path + img.dataset.soulwickShot + '-' + lang + '.webp';
-          if (img.getAttribute('src') !== shot) img.src = shot;
-          img.alt = img.getAttribute('data-alt-' + lang);
-          img.parentElement.setAttribute('aria-label', (lang === 'pl' ? 'Powiększ — ' : 'Enlarge — ') + img.alt);
-        });
-      }
-
-      // Gameplay follows the page language, regardless of the selected screenshot set.
-      var tamagoroomVideo = document.querySelector('#tamagoroom video');
-      function setTamagoroomVideo(lang) {
-        var url = './img/tamagoroom/gameplay-' + lang + '.mp4?v=2';
-        if (tamagoroomVideo.getAttribute('src') === url) return;
-        tamagoroomVideo.pause();
-        tamagoroomVideo.poster = './img/tamagoroom/poster-' + lang + '.webp';
-        tamagoroomVideo.src = url;
-      }
-
-      function setUiLang(lang, syncShots) {
-        root.dataset.lang = lang;
-        root.lang = lang;
-        document.title = lang === 'pl'
-          ? 'TeamPlay Studio — Gry mobilne'
-          : 'TeamPlay Studio — Mobile Games';
-        document.querySelectorAll('[data-ui-lang]').forEach(function (btn) {
-          btn.setAttribute('aria-pressed', btn.dataset.uiLang === lang ? 'true' : 'false');
-        });
-        updatePrivacyLinks(lang);
-        lb.setAttribute('aria-label', lang === 'pl' ? 'Powiększony zrzut ekranu' : 'Screenshot preview');
-        lbClose.setAttribute('aria-label', lang === 'pl' ? 'Zamknij' : 'Close');
-        try { localStorage.setItem('tps_lang', lang); } catch (e) {}
-        if (syncShots) setShotLang(lang);
-        setTamagoroomVideo(lang);
-        setSoulwickLang(lang);
-      }
-
-      document.getElementById('theme-toggle').addEventListener('click', function () {
-        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-      });
-
-      document.querySelectorAll('[data-ui-lang]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setUiLang(btn.dataset.uiLang, true);
-        });
-      });
-
-      document.querySelectorAll('.shot-lang-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          setShotLang(btn.dataset.shotLang);
-        });
-      });
-
-      // Topbar Games dropdown + Accordion deep-linking
-      var gamesBtn = document.getElementById('games-menu-btn');
-      var gamesMenu = document.getElementById('games-dropdown');
-
-      function setDropdownOpen(open) {
-        if (!gamesBtn || !gamesMenu) return;
-        gamesMenu.hidden = !open;
-        gamesBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      }
-
-      if (gamesBtn && gamesMenu) {
-        gamesBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          setDropdownOpen(gamesMenu.hidden);
-        });
-
-        document.addEventListener('click', function (ev) {
-          if (!gamesMenu.hidden && !ev.target.closest('.nav-dropdown')) {
-            setDropdownOpen(false);
-          }
-        });
-      }
-
-      function openAncestorAccordion(targetEl) {
-        if (!targetEl) return;
-        var details = targetEl.matches('details') ? targetEl : targetEl.closest('details');
-        if (details) details.open = true;
-      }
-
-      document.querySelectorAll('[data-open-game]').forEach(function (link) {
-        link.addEventListener('click', function () {
-          setDropdownOpen(false);
-          var id = link.dataset.openGame;
-          var target = document.getElementById(id);
-          openAncestorAccordion(target);
-        });
-      });
-
-      function ensureHashTargetOpen() {
-        if (!location.hash || location.hash.length < 2) return;
-        var target = document.getElementById(location.hash.slice(1));
-        openAncestorAccordion(target);
-      }
-      window.addEventListener('hashchange', ensureHashTargetOpen);
-      ensureHashTargetOpen();
-
-      // Lightbox
-      var lb = document.getElementById('lightbox');
-      var lbImg = document.getElementById('lightbox-img');
-      var lbCap = document.getElementById('lightbox-cap');
-      var lbClose = document.getElementById('lightbox-close');
-
-      // Prototype media is independent of Tamagoroom's screenshot language picker.
-      var previousShot = null;
-      var demos = document.querySelectorAll('.prototype video, #tamagoroom video');
-      function pauseDemos(except) {
-        if (soulwickVideo !== except && !soulwickVideo.paused) soulwickVideo.pause();
-        demos.forEach(function (demo) {
-          if (demo !== except && !demo.paused) demo.pause();
-        });
-      }
-      soulwickVideo.addEventListener('play', function () { pauseDemos(soulwickVideo); });
-      demos.forEach(function (demo) {
-        var card = demo.closest('details');
-        var player = document.createElement('div');
-        player.className = 'prototype-player';
-        var play = document.createElement('button');
-        play.className = 'prototype-play';
-        play.type = 'button';
-        play.setAttribute('aria-labelledby', demo.getAttribute('aria-labelledby'));
-        demo.before(player);
-        player.append(demo, play);
-        demo.controls = false;
-        function showControls() {
-          play.remove();
-          demo.controls = true;
-        }
-        play.addEventListener('click', function () {
-          showControls();
-          demo.focus({preventScroll: true});
-          demo.play().catch(function () { /* Native controls allow a retry. */ });
-        });
-        demo.addEventListener('play', showControls, {once: true});
-        card.addEventListener('toggle', function () {
-          if (!card.open && !demo.paused) demo.pause();
-        });
-        demo.addEventListener('play', function () { pauseDemos(demo); });
-      });
-      document.querySelectorAll('.prototype-shot').forEach(function (link) {
-        link.addEventListener('click', function (ev) {
-          if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
-          ev.preventDefault();
-          pauseDemos();
-          var game = link.closest('details').querySelector('.summary-title').textContent;
-          var label = link.querySelector('.l-' + root.dataset.lang).textContent;
-          previousShot = link;
-          lbImg.alt = game + ' — ' + label;
-          lbCap.textContent = lbImg.alt;
-          lbImg.src = link.href;
-          lb.classList.add('open');
-          lbClose.focus({preventScroll: true});
-        });
-      });
-
-      function openLightbox(key) {
-        pauseDemos();
-        var ui = root.dataset.lang === 'pl' ? 'pl' : 'en';
-        lbImg.src = './img/shot-' + key + '-' + currentShotLang + '.jpg?v=9';
-        lbImg.alt = 'Tamagoroom — ' + captions[ui][key];
-        lbCap.textContent = (captions[ui] && captions[ui][key]) || '';
-        lb.classList.add('open');
-      }
-
-      var soulwickOpener;
-      soulwick.querySelectorAll('button.phone-frame').forEach(function (button) {
-        button.addEventListener('click', function () {
-          var img = button.querySelector('img');
-          pauseDemos();
-          soulwickOpener = button;
-          lbImg.src = img.src;
-          lbImg.alt = img.alt;
-          lbCap.textContent = button.parentElement.querySelector('.shot-cap .l-' + root.dataset.lang).textContent;
-          lb.classList.add('open');
-          lbClose.focus();
-        });
-      });
-
-      function closeLightbox() {
-        lb.classList.remove('open');
-        lbImg.removeAttribute('src');
-        if (previousShot) {
-          previousShot.focus({preventScroll: true});
-          previousShot = null;
-        }
-        if (soulwickOpener) {
-          soulwickOpener.focus();
-          soulwickOpener = null;
-        }
-      }
-
-      document.querySelectorAll('[data-zoom-key]').forEach(function (frame) {
-        frame.addEventListener('click', function () {
-          openLightbox(frame.dataset.zoomKey);
-        });
-        frame.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter' || ev.key === ' ') {
-            ev.preventDefault();
-            openLightbox(frame.dataset.zoomKey);
-          }
-        });
-      });
-
-      lbClose.addEventListener('click', closeLightbox);
-      lb.addEventListener('click', function (ev) {
-        if (ev.target === lb) closeLightbox();
-      });
-      document.addEventListener('keydown', function (ev) {
-        if (previousShot && ev.key === 'Tab') {
-          ev.preventDefault();
-          lbClose.focus();
-        }
-        if (ev.key === 'Escape') {
-          if (lb.classList.contains('open')) closeLightbox();
-          setDropdownOpen(false);
-        }
-      });
-
-      // Initial sync
-      setUiLang(root.dataset.lang === 'pl' ? 'pl' : 'en', true);
-    })();
-  </script>
+  <script src="./studio.js"></script>
 </body>
 </html>

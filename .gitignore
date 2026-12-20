@@ -1,0 +1,13 @@
+# Keep the private catalog, original media and Android builds out of Pages.
+Haslo.txt
+catalog.html
+/media/
+/prototypes/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.conf
+*.pem
+/vault/*
+!/vault/*.bin
