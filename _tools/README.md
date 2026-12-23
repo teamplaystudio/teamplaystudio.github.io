@@ -4,7 +4,7 @@ The site publishes an encrypted catalog and encrypted media. Always keep the
 originals and password in a private directory outside the site repository.
 Back them up securely. The website cannot recover a lost password.
 
-Use Node.js 22 or later. The private directory contains three items.
+Use Node.js 22 or later. The private directory contains the following items.
 
 - `catalog.html` holds the bilingual game cards. Copy an existing card to
   preserve the gallery and download controls. A game without a video
@@ -14,6 +14,11 @@ Use Node.js 22 or later. The private directory contains three items.
   `data-file-pl` and `data-poster-pl`.
 - `Haslo.txt` contains the passphrase (at least 20 characters). Share it
   only with intended viewers via a private channel.
+- For a playable browser prototype, store its separate 32-byte random key
+  under `play/<slug>.key` as unpadded base64url. Use `<a data-play="<slug>"`
+  in the private template after packaging the game in the site's `play/`
+  folder. Anyone with the resulting game link can play that game and share
+  it with someone else. The link gives no access to the rest of the catalog.
 
 For an Android download, start the link in the private template with
 `<a data-drive-id="FILE_ID"`, replacing the placeholder with the individual
@@ -28,6 +33,10 @@ From the website root run
 ```sh
 node _tools/package-prototypes.mjs /path/to/private-directory
 ```
+
+For additions with the same password, append `--reuse-media` to authenticate
+and compare existing files and keep identical assets. Omit the option for a
+fresh salt and complete repack, including after a passphrase change.
 
 Commit all changes under `vault/` together. Check the gate with both a wrong
 and a correct password, and test the gallery and videos in both languages.

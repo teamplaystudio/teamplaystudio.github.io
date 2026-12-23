@@ -9,5 +9,6 @@ catalog.html
 *.jks
 *.conf
 *.pem
+*.key
 /vault/*
 !/vault/*.bin
