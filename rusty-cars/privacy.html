@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy · TeamPlay Studio</title>
+  <link rel="canonical" href="https://teamplaystudio.com/privacy.html">
+  <script>
+    (function () {
+      var lang = location.hash.slice(1).toLowerCase();
+      if (lang !== 'en' && lang !== 'pl') {
+        try { lang = localStorage.getItem('tps_lang'); } catch (e) {}
+        if (lang !== 'en' && lang !== 'pl') lang = /^pl/i.test(navigator.language || '') ? 'pl' : 'en';
+      }
+      location.replace('../privacy.html#' + lang + '-rusty-cars');
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=../privacy.html"></noscript>
+</head>
+<body>
+  <p><a href="../privacy.html#en-rusty-cars">TeamPlay Studio privacy policy</a></p>
+  <p lang="pl"><a href="../privacy.html#pl-rusty-cars">Polityka prywatności TeamPlay Studio</a></p>
+</body>
+</html>

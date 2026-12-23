@@ -3,30 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy / Polityka Prywatności — Tamagoroom | TeamPlay Studio</title>
-  <meta name="description" content="Official Privacy Policy (English and Polish) for the mobile game Tamagoroom by TeamPlay Studio.">
+  <title>Privacy Policy / Polityka prywatności | TeamPlay Studio</title>
+  <meta name="description" content="TeamPlay Studio game privacy policy in English and Polish. Privacy choices, online play, advertising, analytics, data retention and contact.">
   <link rel="icon" type="image/svg+xml" href="./img/teamplay-studio.svg">
   <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="./img/teamplay-studio-white.svg">
   <link rel="apple-touch-icon" href="./img/teamplay-studio.png">
   <script>
     (function () {
       var root = document.documentElement;
-      root.classList.add('js-lang-ready');
+      var savedTheme, savedLang;
       try {
-        var savedTheme = localStorage.getItem('tps_theme');
-        if (savedTheme === 'dark' || savedTheme === 'light') {
-          root.dataset.theme = savedTheme;
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          root.dataset.theme = 'dark';
-        }
-        var hash = (location.hash || '').toLowerCase();
-        var lang = (hash === '#pl') ? 'pl' : (hash === '#en' ? 'en' : localStorage.getItem('tps_lang'));
-        if (lang !== 'pl' && lang !== 'en') {
-          lang = (navigator.language || '').toLowerCase().indexOf('pl') === 0 ? 'pl' : 'en';
-        }
-        root.dataset.lang = lang;
-        root.lang = lang;
+        savedTheme = localStorage.getItem('tps_theme');
+        savedLang = localStorage.getItem('tps_lang');
       } catch (e) {}
+      if (savedTheme === 'dark' || savedTheme === 'light') root.dataset.theme = savedTheme;
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark';
+      var match = /^#(pl|en)(?:-|$)/.exec(location.hash);
+      var lang = match ? match[1] : savedLang;
+      if (lang !== 'pl' && lang !== 'en') lang = /^pl/i.test(navigator.language || '') ? 'pl' : 'en';
+      root.dataset.lang = root.lang = lang;
+      root.classList.add('js-lang-ready');
     })();
   </script>
   <style>
@@ -300,6 +296,31 @@
       .topbar { border-radius: 22px; padding: 12px 14px; }
       .card { padding: 22px; border-radius: 20px; }
     }
+    html { scroll-padding-top: 16px; }
+    .card { overflow-wrap: anywhere; }
+    .card a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: .16em; }
+    .card a:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
+    .section-badge { color: var(--teal-dark); }
+    .updated, .platform { font-size: .9rem; color: var(--ink-soft); margin-top: -6px; }
+    .contents ul { list-style: none; margin: 0; padding: 0; }
+    .contents li { margin: 0; }
+    .games { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,275px),1fr)); gap: 8px; }
+    .games a { display: flex; align-items: center; min-height: 48px; height: 100%; gap: 6px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-warm); font-weight: 700; }
+    .card .games a { text-decoration: none; }
+    .games a::after { content: "↓"; margin-left: auto; }
+    .games a:hover { border-color: var(--teal); }
+    .contents .topics { display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 12px 0 18px; }
+    .topics a, .to-top { display: inline-block; padding: 5px 0; font-size: .92em; }
+    section:target h2 { border-color: var(--teal); color: var(--teal-dark); }
+    html:not(.js-lang-ready) .controls { display: none; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (max-width: 440px) {
+      .wrap { padding: 12px 10px 32px; }
+      .card { padding: 18px 16px; }
+      .topbar { justify-content: center; }
+      .controls { justify-content: center; }
+    }
   </style>
 </head>
 <body>
@@ -334,161 +355,217 @@
 
     <main>
       <article id="en" class="card" lang="en">
-        <span class="section-badge">English Version (EN)</span>
-        <h1>Privacy Policy for Tamagoroom</h1>
+        <span class="section-badge">TeamPlay Studio · EN</span>
+        <h1>Privacy policy for our games</h1>
+        <p class="updated">Last updated <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Choose a game to see what it saves, which services it uses and how to change your choices. The sections below the games explain how each service handles data.</p>
+        <nav class="contents" aria-label="Privacy policy contents">
+          <ul class="games">
+            <li><a href="#en-tamagoroom">Tamagoroom: Cozy Room Sort</a></li>
+            <li><a href="#en-cannon-clash">Cannon Clash: Color Puzzle</a></li>
+            <li><a href="#en-rusty-cars">Rusty Cars: 3D Screw Puzzle</a></li>
+            <li><a href="#en-laguna-air">Laguna Air: Airline Tycoon</a></li>
+            <li><a href="#en-web">Browser games and online play</a></li>
+          </ul>
+          <ul class="topics">
+            <li><a href="#en-mobile">Android games and your choices</a></li>
+            <li><a href="#en-services">Service providers and data</a></li>
+            <li><a href="#en-retention">How long we keep data</a></li>
+            <li><a href="#en-rights">Your rights and requests</a></li>
+          </ul>
+        </nav>
 
         <div class="meta-box">
-          <p><strong>Effective Date:</strong> December 13, 2026</p>
-          <p><strong>Developer / Data Controller:</strong> TeamPlay Studio (TEAMPLAY TOBIASZ SIEMIŃSKI)</p>
-          <p><strong>Contact Email:</strong> <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a> (Player support: <a href="mailto:support@teamplaystudio.com">support@teamplaystudio.com</a>)</p>
+          <p>The data controller is <strong>TEAMPLAY TOBIASZ SIEMIŃSKI</strong> trading as TeamPlay Studio.</p>
+          <p>Privacy requests · <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a></p>
+          <p>Player support · <a href="mailto:support@teamplaystudio.com">support@teamplaystudio.com</a></p>
         </div>
 
-        <p>
-          This Privacy Policy explains how information is handled when you play the mobile game <strong>Tamagoroom</strong> (the "Game").
-        </p>
+        <section id="en-tamagoroom" data-package="com.teamplay.tamagoroom">
+          <h2>Tamagoroom: Cozy Room Sort</h2>
+          <p class="platform">Android · <code>com.teamplay.tamagoroom</code></p>
+          <p><b>On your device.</b> The game saves your pet, the preset name you choose, rooms, coins, settings and age group. To clear progress, use the reset option in Settings. The game does not need your birth date.</p>
+          <p><b>Advertising.</b> You can watch an AdMob video for a reward such as an extra waiting slot or a room shuffle. An ad may also appear when you leave a level for the main menu. For players under 16 we restrict ad requests and disable personalized ads.</p>
+          <p>Where the GDPR applies, Tamagoroom relies on consent for personalized advertising (Article 6(1)(a)). For non-personalized ads and fraud prevention, our legitimate interests are funding the free game and protecting it from abuse (Article 6(1)(f)). We request consent where required.</p>
+          <p><b>Optional measurement.</b> From age 16 you can allow gameplay analytics (Unity Analytics and Google Analytics for Firebase) and crash reports (Firebase Crashlytics) separately. Both start off. Closing the initial choice without opting in keeps them off. Change your choices in Settings → Privacy.</p>
+          <a class="to-top" href="#en">Back to contents</a>
+        </section>
 
-        <h2>1. No Account &amp; Local Game Save</h2>
-        <ul>
-          <li>The Game <strong>does not require</strong> creating an account, logging in, or providing your name, email address, or phone number.</li>
-          <li>Your game progress (pet state, completed levels, coins, pet name chosen from the built-in preset list, and language/audio preferences) is stored <strong>locally on your device</strong> (<code>tamagoroom_save.json</code>). We do not upload your save file to our own servers.</li>
-          <li>Uninstalling the Game or using the progress reset option in Settings permanently deletes the local save from your device.</li>
-        </ul>
+        <section id="en-cannon-clash" data-package="com.teamplay.cannonclash">
+          <h2>Cannon Clash: Color Puzzle</h2>
+          <p class="platform">Android · <code>com.teamplay.cannonclash</code></p>
+          <p><b>On your device.</b> The game saves progress, the current battle, island buildings, lives, coins, timers and settings. If you enter an age, we keep only whether you are under 16. The game is intended for ages 13 and up. This version has no in-app purchases.</p>
+          <p><b>Play without sharing.</b> Select this option to play without ad requests, gameplay analytics or crash reporting. The game remembers this choice. You can change it in Settings → Privacy. Saving with only the two measurement switches off still allows the separate ad choices to apply.</p>
+          <p><b>Ads and measurement.</b> AdMob offers optional videos for a life, twice the first-win reward or twice the island income. Full-screen ads may appear between levels. For players under 16, ads are restricted and analytics and crash reports are off. From age 16, Google Analytics for Firebase and Crashlytics have separate switches, both off by default. Analytics covers the tutorial, cannon choices, progress, rewards and errors.</p>
+          <a class="to-top" href="#en">Back to contents</a>
+        </section>
 
-        <h2>2. Data Collected Automatically by Third-Party SDKs</h2>
-        <p>
-          To offer the Game for free, monitor technical stability, and improve gameplay, the Game uses trusted third-party service providers:
-        </p>
+        <section id="en-rusty-cars" data-package="com.teamplay.rustycars">
+          <h2>Rusty Cars: 3D Screw Puzzle</h2>
+          <p class="platform">Android · <code>com.teamplay.rustycars</code></p>
+          <p><b>On your device.</b> Rusty Cars saves repairs, vehicles, moves, coins, medals, settings and a previous save for recovery. To start over, use Game menu → Save &amp; exit → Start new game. Optional narration sends the mechanic’s tips to an offline Android voice on the device. It does not record your voice. The game has no in-app purchases.</p>
+          <p><b>Age and choices.</b> The game remembers whether you selected “18 or older”. Choosing “Under 18” or skipping keeps ads, gameplay analytics and crash reports off. You can revisit the age group in Settings → Privacy. If you select “18 or older”, you can opt in to each feature separately under Settings → Privacy → Game data. Save your changes. Restarting may be needed to re-enable crash reporting.</p>
+          <p><b>Optional features.</b> All three start off. Only you can start a rewarded AdMob video, for example for a hint or an extra tray slot. Google Analytics for Firebase measures tutorial steps, repairs, moves, difficulty and rewards. Crashlytics helps identify failures. A report may wait on the device for the next launch.</p>
+          <a class="to-top" href="#en">Back to contents</a>
+        </section>
 
-        <h3>A. Advertising (Optional Rewarded Video Ads)</h3>
-        <p>
-          You may optionally watch rewarded video ads inside the Game (for example, to unlock an extra waiting slot, a third order box, or shuffle a room).
-        </p>
-        <ul>
-          <li>
-            <strong>Google AdMob (Google LLC):</strong><br>
-            AdMob may process your device advertising identifier (such as the Android Advertising ID), approximate location (derived from IP address), device type, operating system version, ad interactions, and diagnostic metrics to serve ads, prevent fraud, and measure ad performance.<br>
-            Google Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">https://policies.google.com/privacy</a><br>
-            How Google uses data from partner apps: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites</a>
-          </li>
-        </ul>
+        <section id="en-laguna-air" data-package="com.teamplay.lagunaair">
+          <h2>Laguna Air: Airline Tycoon</h2>
+          <p class="platform">Android · <code>com.teamplay.lagunaair</code></p>
+          <p><b>On your device.</b> The game saves your career, settings, premium access and privacy choices, including whether the age question was answered and optional services are available. It does not store your exact age or date of birth. Starting a new game keeps settings and premium access. A practice flight does not replace your career.</p>
+          <p><b>Optional services.</b> The game is intended for ages 13 and up. Rewarded ads, gameplay analytics and crash reporting are off for players under 16. From age 16 you can enable each separately in Settings → Privacy. The game requests non-personalized AdMob videos. Google Analytics for Firebase measures flights, goals, manager hires, rewards and errors. Crashlytics helps diagnose failures.</p>
+          <p><b>Purchases.</b> Where one-time purchases are available, Google Play handles payment and keeps the order record. To verify and restore a purchase, the game uses a product ID and purchase token checked against Google Play through a verification service. Analytics, if enabled, may include purchase events. We do not request your card number. Clearing the save does not delete Google Play orders.</p>
+          <a class="to-top" href="#en">Back to contents</a>
+        </section>
 
-        <h3>B. Analytics &amp; Crash Reporting</h3>
-        <ul>
-          <li>
-            <strong>Google Analytics for Firebase &amp; Firebase Crashlytics (Google LLC):</strong><br>
-            Collects anonymous or pseudonymous gameplay events (such as level start/completion, feature usage, selected language, app version, device model) and automated crash logs so we can fix bugs and improve level balance.<br>
-            Firebase Privacy Information: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">https://firebase.google.com/support/privacy</a>
-          </li>
-          <li>
-            <strong>Unity Analytics (Unity Technologies):</strong><br>
-            Collects gameplay events and basic device telemetry (OS version, device model, country derived from IP) to help improve gameplay and app stability.<br>
-            Unity Privacy Policy: <a href="https://unity.com/legal/privacy-policy" rel="noopener noreferrer">https://unity.com/legal/privacy-policy</a>
-          </li>
-        </ul>
+        <section id="en-web">
+          <h2>Browser games and online play</h2>
+          <p><b>Browser storage.</b> The website remembers your language and theme. Browser games may store settings, local progress and room information in your browser. You can remove these by clearing site data. To deliver pages and games, hosting providers such as GitHub Pages receive network requests including your IP address and browser information.</p>
+          <p><b>Invitations.</b> When you join a private room, the game exchanges moves and room state with the other player. In games using the public EMQX and Mosquitto relays, their operators can see connection data such as IP addresses and the encrypted messages they relay. A person with your invitation link can join. Share it only with your intended opponent.</p>
+          <p><b>Bluff League.</b> The league stores a guest ID in your browser. If you register, we store your nickname, country, optional city, rating, results, activity and match state using Cloudflare infrastructure. These let us match players, resume duels and run rankings. Other players can see your nickname, country, rating and results. Choosing a city can reveal your connection to it through local rankings. Use a nickname and leave out personal details.</p>
+          <p>League records stay on the server for matchmaking, scoring and rankings. Clearing browser data may disconnect you from your profile without deleting the records. To request deletion, email us with your league nickname. Do not send your browser key or an invitation link.</p>
+          <a class="to-top" href="#en">Back to contents</a>
+        </section>
 
-        <h2>3. Consent Management (GDPR / EEA, UK, and Switzerland)</h2>
-        <p>If you are located in the European Economic Area (EEA), the United Kingdom, or Switzerland:</p>
-        <ul>
-          <li>On first launch, we display a consent dialog powered by <strong>Google User Messaging Platform (UMP)</strong> allowing you to choose whether to consent to personalized ads and related data processing.</li>
-          <li>Where required by law, personalized advertising relies on your explicit consent (Art. 6(1)(a) GDPR), while non-personalized ads, fraud prevention, and essential crash diagnostics rely on legitimate interest (Art. 6(1)(f) GDPR).</li>
-          <li><strong>Changing or Withdrawing Consent:</strong> You can update or withdraw your consent at any time inside the Game under <strong>Settings &rarr; Privacy / Manage Consent</strong>, as well as via your Android device settings (<em>Settings &rarr; Google &rarr; Ads</em>).</li>
-        </ul>
+        <section id="en-mobile">
+          <h2>Android games and your choices</h2>
+          <p>The Android games listed here do not require a player account. They keep your game save on the device. Clearing app storage or uninstalling removes the local copy. Device backups may be managed separately. An Android game save is separate from measurement data sent to service providers.</p>
+          <p>You can play without enabling gameplay analytics or crash reports. These are separate choices. You can withdraw either in Settings → Privacy. This stops further use of that option and does not automatically erase data already sent. In an older build, available controls may differ. The age thresholds above describe how each game works.</p>
+          <p>Where an ad choice is required, including in the EEA, UK and Switzerland, Google’s User Messaging Platform (UMP) checks which form applies. It may process connection and device information and your choices. Review purposes and partners in the form. Reopen advertising options under Settings → Privacy where available. Declining personalization may still allow restricted ads. Android also lets you reset or delete your advertising ID.</p>
+          <a class="to-top" href="#en">Back to contents</a>
+        </section>
 
-        <h2>4. Children's Privacy</h2>
-        <p>
-          Tamagoroom can be enjoyed by players of different ages and presents a neutral age gate on first launch. For users under the applicable digital consent age (e.g., under 13/16), the Game disables personalized/behavioral advertising (serving only non-personalized, contextual ads) and restricts the transmission of advertising identifiers in compliance with COPPA, GDPR, and Google Play Families Policy.
-        </p>
+        <section id="en-services">
+          <h2>Service providers and data</h2>
+          <p><b>Google AdMob and advertising partners.</b> When ads are used, Google’s mobile ads software may collect and share an IP address (which can indicate approximate location), advertising and device identifiers, app interactions such as launches, taps and video views, crash logs and performance diagnostics. These support ad delivery, measurement, analytics, security and fraud prevention. Personalization depends on the game, age settings, region and your choices. See <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses data from partner apps</a>.</p>
+          <p><b>Google Analytics for Firebase and Unity Analytics.</b> Where listed for a game, analytics helps us improve difficulty, tutorials and stability. Providers may process app or installation identifiers, session and gameplay events, language, app and operating system versions, device model and approximate area inferred from IP. Unity Analytics is used in Tamagoroom. See <a href="https://unity.com/legal/privacy-policy">Unity’s privacy policy</a>.</p>
+          <p><b>Google Firebase Crashlytics.</b> To identify and fix failures, reports can include error types, stack traces, crash dumps, technical app state, device and software versions, and installation and session identifiers. A diagnostic report may be queued locally before transmission. See <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a>.</p>
+          <p>We use encrypted connections to transmit data to online services. Google, Unity and hosting providers may process information outside your country. You can ask us about the applicable transfer safeguards. See <a href="https://policies.google.com/privacy?hl=en">Google’s privacy policy</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
+          <a class="to-top" href="#en">Back to contents</a>
+        </section>
 
-        <h2>5. Data Retention &amp; Your Rights</h2>
-        <ul>
-          <li>Because we do not operate user accounts, we do not store directly identifiable player profiles on our own servers.</li>
-          <li>Technical and analytics data processed by third-party providers is retained according to their retention schedules (typically up to 14 months for analytics and shorter periods for crash diagnostics).</li>
-          <li>Depending on your jurisdiction (including EEA/UK/Switzerland), you may have rights to access, restrict, or request deletion of data, withdraw consent via the in-game Settings menu, or lodge a complaint with your local data protection authority (in Poland: President of the Personal Data Protection Office — UODO). For any privacy questions, contact <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a>.</li>
-        </ul>
+        <section id="en-retention">
+          <h2>How long we keep data</h2>
+          <p>Local saves and settings remain until replaced or cleared. If you contact support, we use your email address and the details you provide to answer your request. We keep correspondence as needed to resolve it and meet applicable obligations.</p>
+          <p>In Tamagoroom, Cannon Clash, Rusty Cars and Laguna Air, Google Analytics is set to keep event data for two months and user data for fourteen months. New activity resets the user retention period. These limits do not apply to most aggregated reports.</p>
+          <p>Firebase says it begins removing crash stack traces, extracted minidump data and related identifiers after 90 days. This is the start of removal for those records. Other data follows the applicable service policies, including <a href="https://policies.google.com/technologies/retention?hl=en">Google’s retention policy</a>.</p>
+          <a class="to-top" href="#en">Back to contents</a>
+        </section>
 
-        <h2>6. Changes to This Policy</h2>
-        <p>
-          We may update this Privacy Policy from time to time to reflect changes in the Game or legal requirements. The latest version and its effective date will always be posted on this page.
-        </p>
+        <section id="en-rights">
+          <h2>Your rights and requests</h2>
+          <p>Depending on where you live, you may request access, a copy, correction, erasure, restriction or portability of your data, object to processing, withdraw consent or complain to your local data protection authority. In Poland this is the President of the Personal Data Protection Office (UODO).</p>
+          <p>Email <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a> with the game’s name, platform and what you want us to do. Please leave out passwords, tokens and payment details. We may ask for more information to locate the relevant records, especially for games without a player account.</p>
+          <p>We update this policy when games or data practices change. The latest version and its revision date appear on this page.</p>
+          <a class="to-top" href="#en">Back to contents</a>
+        </section>
       </article>
 
       <article id="pl" class="card" lang="pl">
-        <span class="section-badge">Wersja polska (PL)</span>
-        <h1>Polityka Prywatności gry Tamagoroom</h1>
+        <span class="section-badge">TeamPlay Studio · PL</span>
+        <h1>Polityka prywatności naszych gier</h1>
+        <p class="updated">Ostatnia aktualizacja <time datetime="2026-12-23">23 grudnia 2026</time></p>
+        <p>Wybierz grę, aby sprawdzić, co zapisuje, z jakich usług korzysta i jak zmienić swoje wybory. Pod opisami gier znajdziesz informacje o przetwarzaniu danych przez poszczególne usługi.</p>
+        <nav class="contents" aria-label="Spis treści polityki">
+          <ul class="games">
+            <li><a href="#pl-tamagoroom">Tamagoroom: Cozy Room Sort</a></li>
+            <li><a href="#pl-cannon-clash">Cannon Clash: Color Puzzle</a></li>
+            <li><a href="#pl-rusty-cars">Rusty Cars: 3D Screw Puzzle</a></li>
+            <li><a href="#pl-laguna-air">Laguna Air: Airline Tycoon</a></li>
+            <li><a href="#pl-web">Gry w przeglądarce i online</a></li>
+          </ul>
+          <ul class="topics">
+            <li><a href="#pl-mobile">Gry na Androida i Twoje wybory</a></li>
+            <li><a href="#pl-services">Dostawcy i zakres danych</a></li>
+            <li><a href="#pl-retention">Jak długo przechowujemy dane</a></li>
+            <li><a href="#pl-rights">Twoje prawa i wnioski</a></li>
+          </ul>
+        </nav>
 
         <div class="meta-box">
-          <p><strong>Data wejścia w życie:</strong> 13.12.2026</p>
-          <p><strong>Administrator / Deweloper:</strong> TeamPlay Studio (TEAMPLAY TOBIASZ SIEMIŃSKI)</p>
-          <p><strong>Kontakt e-mail:</strong> <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a> (Pomoc dla graczy: <a href="mailto:support@teamplaystudio.com">support@teamplaystudio.com</a>)</p>
+          <p>Administratorem danych jest <strong>TEAMPLAY TOBIASZ SIEMIŃSKI</strong> działający jako TeamPlay Studio.</p>
+          <p>Sprawy prywatności · <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a></p>
+          <p>Pomoc dla graczy · <a href="mailto:support@teamplaystudio.com">support@teamplaystudio.com</a></p>
         </div>
 
-        <p>
-          Niniejsza Polityka Prywatności wyjaśnia, jakie dane są przetwarzane podczas korzystania z gry mobilnej <strong>Tamagoroom</strong> („Gra”).
-        </p>
+        <section id="pl-tamagoroom" data-package="com.teamplay.tamagoroom">
+          <h2>Tamagoroom: Cozy Room Sort</h2>
+          <p class="platform">Android · <code>com.teamplay.tamagoroom</code></p>
+          <p><b>Na urządzeniu.</b> Gra zapisuje stan stworka, imię wybrane z listy, pokoje, monety, ustawienia i grupę wieku. Postęp możesz wyzerować w ustawieniach gry. Nie musisz podawać daty urodzenia.</p>
+          <p><b>Reklamy.</b> Za obejrzenie filmu AdMob możesz otrzymać dodatkowe miejsce w poczekalni lub przetasować przedmioty w pokoju. Reklama może się też pojawić przy wyjściu z poziomu do menu głównego. Dla graczy poniżej 16 lat ograniczamy żądania reklam i wyłączamy personalizację.</p>
+          <p>Gdy zastosowanie ma RODO, podstawą personalizacji reklam w Tamagoroom jest zgoda (art. 6 ust. 1 lit. a). Przy reklamach niespersonalizowanych i zapobieganiu nadużyciom naszym prawnie uzasadnionym interesem jest finansowanie bezpłatnej gry i jej ochrona przed nadużyciami (art. 6 ust. 1 lit. f). Tam, gdzie jest to wymagane, prosimy o zgodę.</p>
+          <p><b>Dobrowolne pomiary.</b> Od 16 lat możesz osobno włączyć analizę rozgrywki (Unity Analytics i Google Analytics dla Firebase) i raporty awarii (Firebase Crashlytics). Obie opcje są domyślnie wyłączone. Zamknięcie pierwszego okna bez wyrażenia zgody pozostawia je wyłączone. Wybory zmienisz w menu Ustawienia → Prywatność.</p>
+          <a class="to-top" href="#pl">Wróć do spisu treści</a>
+        </section>
 
-        <h2>1. Brak konta i lokalny zapis postępów</h2>
-        <ul>
-          <li>Gra <strong>nie wymaga</strong> rejestracji konta, logowania ani podawania imienia, nazwiska, adresu e-mail czy numeru telefonu.</li>
-          <li>Twój postęp w grze (stan stworka, ukończone poziomy, monety, wybrane imię stworka z wbudowanej listy oraz ustawienia dźwięku i języka) jest zapisywany <strong>wyłącznie lokalnie</strong> na Twoim urządzeniu w pliku zapisu gry (<code>tamagoroom_save.json</code>). Nie przesyłamy tego zapisu na własne serwery.</li>
-          <li>Odinstalowanie Gry lub skorzystanie z opcji resetu postępów w Ustawieniach trwale usuwa lokalny zapis z urządzenia.</li>
-        </ul>
+        <section id="pl-cannon-clash" data-package="com.teamplay.cannonclash">
+          <h2>Cannon Clash: Color Puzzle</h2>
+          <p class="platform">Android · <code>com.teamplay.cannonclash</code></p>
+          <p><b>Na urządzeniu.</b> Gra zapisuje postęp, stan bitwy, budynki na wyspie, życia, monety, zegary i ustawienia. Jeśli podasz wiek, zapamiętamy tylko, czy masz mniej niż 16 lat. Gra jest przeznaczona dla osób od 13 lat. W tej wersji nie ma zakupów w aplikacji.</p>
+          <p><b>Graj bez zgód.</b> Wybierz tę opcję, aby grać bez żądań reklam, analizy rozgrywki i raportów awarii. Gra zapamięta wybór. Zmienisz go w menu Ustawienia → Prywatność. Jeśli wyłączysz tylko dwa przełączniki pomiaru i naciśniesz „Zapisz”, nadal obowiązują osobne ustawienia reklam.</p>
+          <p><b>Reklamy i pomiary.</b> Za dobrowolny film AdMob możesz dostać życie, podwoić nagrodę za pierwszą wygraną lub dochód z wyspy. Między poziomami mogą pojawiać się reklamy pełnoekranowe. Poniżej 16 lat obowiązują ograniczenia reklam, a analiza i raporty awarii są wyłączone. Od 16 lat Google Analytics dla Firebase i Crashlytics mają oddzielne, domyślnie wyłączone przełączniki. Analiza obejmuje samouczek, wybór armat, postęp, nagrody i błędy.</p>
+          <a class="to-top" href="#pl">Wróć do spisu treści</a>
+        </section>
 
-        <h2>2. Dane zbierane automatycznie przez narzędzia zewnętrzne (SDK)</h2>
-        <p>
-          Aby utrzymywać Grę za darmo, analizować jej stabilność i ulepszać rozgrywkę, w Grze mogą działać zaufani zewnętrzni dostawcy usług technicznych i reklamowych:
-        </p>
+        <section id="pl-rusty-cars" data-package="com.teamplay.rustycars">
+          <h2>Rusty Cars: 3D Screw Puzzle</h2>
+          <p class="platform">Android · <code>com.teamplay.rustycars</code></p>
+          <p><b>Na urządzeniu.</b> Rusty Cars zapisuje naprawy, samochody, ruchy, monety, medale, ustawienia i poprzedni zapis do odzyskiwania postępów. Aby zacząć od nowa, w menu gry wybierz zapis i wyjście, a następnie nową grę. Opcjonalny lektor przekazuje tekst wskazówek mechanika do głosu systemu Android działającego na urządzeniu bez internetu. Nie nagrywa Twojego głosu. Gra nie ma zakupów w aplikacji.</p>
+          <p><b>Wiek i wybory.</b> Gra zapamiętuje, czy wybrano grupę „18 lat lub więcej”. Wybór młodszej grupy lub pominięcie pytania pozostawia reklamy, analizę i raporty awarii wyłączone. Grupę wieku zmienisz w menu Ustawienia → Prywatność. Po wybraniu grupy 18+ możesz osobno włączyć każdą funkcję w ustawieniach prywatności, w sekcji danych gry. Zapisz wybory. Ponowne włączenie raportów awarii może wymagać restartu gry.</p>
+          <p><b>Opcjonalne funkcje.</b> Wszystkie trzy są domyślnie wyłączone. Tylko Ty uruchamiasz film AdMob, na przykład za podpowiedź lub dodatkowe miejsce na tacce. Google Analytics dla Firebase mierzy przebieg samouczka, naprawy, ruchy, trudność i nagrody. Crashlytics pomaga wykrywać awarie. Raport może czekać na urządzeniu do następnego uruchomienia.</p>
+          <a class="to-top" href="#pl">Wróć do spisu treści</a>
+        </section>
 
-        <h3>A. Reklamy (opcjonalne reklamy z nagrodą)</h3>
-        <p>
-          W Grze możesz dobrowolnie obejrzeć reklamę wideo z nagrodą (np. aby odblokować dodatkowe miejsce na półce, trzecie pudełko lub przetasować pokój).
-        </p>
-        <ul>
-          <li>
-            <strong>Google AdMob (Google LLC):</strong><br>
-            Dostawca może przetwarzać identyfikator reklamowy urządzenia (np. Android Advertising ID), przybliżoną lokalizację (na podstawie adresu IP), typ urządzenia, wersję systemu, interakcje z reklamami oraz dane diagnostyczne w celu wyświetlania reklam, zapobiegania oszustwom i rozliczania wyświetleń.<br>
-            Polityka prywatności Google: <a href="https://policies.google.com/privacy" rel="noopener noreferrer">https://policies.google.com/privacy</a><br>
-            Jak Google wykorzystuje dane z aplikacji partnerskich: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer">https://policies.google.com/technologies/partner-sites</a>
-          </li>
-        </ul>
+        <section id="pl-laguna-air" data-package="com.teamplay.lagunaair">
+          <h2>Laguna Air: Airline Tycoon</h2>
+          <p class="platform">Android · <code>com.teamplay.lagunaair</code></p>
+          <p><b>Na urządzeniu.</b> Gra zapisuje karierę, ustawienia, dostęp do funkcji premium i wybory dotyczące prywatności. Pamięta, czy odpowiedziano na pytanie o wiek i czy dostępne są usługi opcjonalne. Nie zapisuje dokładnego wieku ani daty urodzenia. Nowa gra zachowuje ustawienia i dostęp premium. Lot próbny nie nadpisuje kariery.</p>
+          <p><b>Opcjonalne usługi.</b> Gra jest przeznaczona dla osób od 13 lat. Poniżej 16 lat reklamy z nagrodą, analiza rozgrywki i raporty awarii są wyłączone. Od 16 lat możesz je włączyć osobno w menu Ustawienia → Prywatność. Gra prosi AdMob o filmy niespersonalizowane. Google Analytics dla Firebase mierzy loty, realizację celów, zatrudnianie menedżerów, nagrody i błędy. Crashlytics pomaga diagnozować awarie.</p>
+          <p><b>Zakupy.</b> W wersjach z zakupami jednorazowymi Google Play obsługuje płatność i przechowuje zamówienie. Do sprawdzenia i przywrócenia zakupu służą identyfikator produktu i token zakupu, które usługa weryfikacyjna sprawdza w Google Play. Włączona analityka może obejmować zdarzenia zakupu. Nie prosimy o numer karty. Wyczyszczenie zapisu nie usuwa zamówień w Google Play.</p>
+          <a class="to-top" href="#pl">Wróć do spisu treści</a>
+        </section>
 
-        <h3>B. Analityka rozgrywki i raportowanie błędów</h3>
-        <ul>
-          <li>
-            <strong>Google Analytics for Firebase oraz Firebase Crashlytics (Google LLC):</strong><br>
-            Zbiera anonimowe lub pseudonimizowane informacje o korzystaniu z Gry (np. rozpoczęcie i ukończenie poziomu, użycie funkcji gry, wybrany język, wersja aplikacji, typ urządzenia) oraz automatyczne raporty awarii (<em>crash logs</em>), abyśmy mogli naprawiać błędy i poprawiać balans poziomów.<br>
-            Więcej informacji: <a href="https://firebase.google.com/support/privacy" rel="noopener noreferrer">https://firebase.google.com/support/privacy</a>
-          </li>
-          <li>
-            <strong>Unity Analytics (Unity Technologies):</strong><br>
-            Zbiera zdarzenia rozgrywki i podstawowe dane techniczne urządzenia (wersja OS, model urządzenia, kraj na podstawie IP) w celu analizy postępów graczy i stabilności Gry.<br>
-            Polityka prywatności Unity: <a href="https://unity.com/legal/privacy-policy" rel="noopener noreferrer">https://unity.com/legal/privacy-policy</a>
-          </li>
-        </ul>
+        <section id="pl-web">
+          <h2>Gry w przeglądarce i online</h2>
+          <p><b>Pamięć przeglądarki.</b> Witryna zapamiętuje język i motyw. Gry przeglądarkowe mogą zachowywać ustawienia, postępy i informacje o pokoju w przeglądarce. Usuniesz je, czyszcząc dane witryny. Przy pobieraniu stron i gier dostawcy hostingu, w tym GitHub Pages, otrzymują żądania sieciowe zawierające adres IP i informacje o przeglądarce.</p>
+          <p><b>Zaproszenia.</b> Po dołączeniu do prywatnego pokoju gra wymienia ruchy i stan rozgrywki z drugim graczem. W grach korzystających z publicznych serwerów pośredniczących EMQX i Mosquitto ich operatorzy widzą dane połączenia, takie jak adres IP, i przekazywane zaszyfrowane wiadomości. Osoba z linkiem do zaproszenia może dołączyć. Wyślij go tylko wybranemu przeciwnikowi.</p>
+          <p><b>Liga blefu.</b> Liga zapisuje identyfikator gościa w przeglądarce. Po rejestracji przechowujemy pseudonim, kraj, opcjonalne miasto, ranking, wyniki, aktywność i stan pojedynków w infrastrukturze Cloudflare. Pozwala to dobierać przeciwników, wznawiać mecze i prowadzić rankingi. Inni gracze widzą pseudonim, kraj, ranking i wyniki. Wybór miasta może ujawnić Twój związek z nim w lokalnej tabeli. Użyj pseudonimu i pomiń dane osobiste.</p>
+          <p>Dane ligi pozostają na serwerze na potrzeby dobierania graczy, rozliczania meczów i rankingów. Wyczyszczenie przeglądarki może odłączyć Cię od profilu bez usunięcia tych danych. Aby poprosić o usunięcie, napisz do nas i podaj pseudonim z ligi. Nie przesyłaj klucza z przeglądarki ani linku do zaproszenia.</p>
+          <a class="to-top" href="#pl">Wróć do spisu treści</a>
+        </section>
 
-        <h2>3. Zgody (RODO / EOG, Wielka Brytania i Szwajcaria)</h2>
-        <p>Jeśli znajdujesz się w Europejskim Obszarze Gospodarczym (EOG), Wielkiej Brytanii lub Szwajcarii:</p>
-        <ul>
-          <li>Przy pierwszym uruchomieniu wyświetlamy formularz zarządzania zgodą (Google User Messaging Platform — UMP), w którym możesz zdecydować, czy wyrażasz zgodę na personalizowane reklamy i powiązane przetwarzanie danych.</li>
-          <li>Podstawą prawną przetwarzania danych w zakresie personalizacji reklam jest Twoja zgoda (art. 6 ust. 1 lit. a RODO), a w przypadku reklam niespersonalizowanych, zapobiegania nadużyciom oraz podstawowej diagnostyki awarii — nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).</li>
-          <li><strong>Zmiana lub wycofanie zgody:</strong> swoją decyzję możesz zmienić w dowolnym momencie z poziomu Gry w menu <strong>Ustawienia &rarr; Prywatność / Zarządzaj zgodami</strong> (lub poprzez ustawienia reklam na swoim urządzeniu z systemem Android: <em>Ustawienia &rarr; Google &rarr; Reklamy</em>).</li>
-        </ul>
+        <section id="pl-mobile">
+          <h2>Gry na Androida i Twoje wybory</h2>
+          <p>Opisane tu gry na Androida nie wymagają konta gracza. Zapis rozgrywki pozostaje na urządzeniu. Wyczyszczenie danych aplikacji lub odinstalowanie gry usuwa lokalną kopię. Kopiami zapasowymi urządzenia możesz zarządzać osobno. Dane pomiarowe przesyłane dostawcom usług są odrębne od zapisu rozgrywki.</p>
+          <p>Możesz grać bez włączania analizy rozgrywki i raportów awarii. To oddzielne wybory. Każdą zgodę możesz wycofać w menu Ustawienia → Prywatność. Wyłączenie funkcji zatrzymuje jej dalsze użycie i nie usuwa automatycznie wcześniej wysłanych danych. Starsze wersje mogą mieć inne ustawienia. Progi wieku powyżej opisują działanie poszczególnych gier.</p>
+          <p>Gdy wymagany jest wybór dotyczący reklam, w tym w EOG, Wielkiej Brytanii i Szwajcarii, platforma Google UMP sprawdza, jaki formularz wyświetlić. Może przetwarzać dane połączenia, urządzenia i Twoje wybory. Formularz przedstawia cele i partnerów. Jeśli opcje reklam są dostępne, otworzysz je ponownie w menu Ustawienia → Prywatność. Odmowa personalizacji może nadal pozwalać na ograniczone reklamy. W systemie Android możesz też zresetować lub usunąć identyfikator reklamowy.</p>
+          <a class="to-top" href="#pl">Wróć do spisu treści</a>
+        </section>
 
-        <h2>4. Prywatność dzieci</h2>
-        <p>
-          Gra Tamagoroom może być używana przez graczy w różnym wieku, dlatego przy pierwszym uruchomieniu stosujemy neutralną weryfikację wieku. Dla użytkowników poniżej wymaganego progu wieku (np. poniżej 13/16 lat) Gra automatycznie wyłącza reklamy spersonalizowane (wyświetlane są wyłącznie reklamy kontekstowe, nieoparte na profilowaniu) oraz ogranicza przekazywanie identyfikatorów reklamowych zgodnie z wymogami COPPA, RODO oraz Google Play Families Policy.
-        </p>
+        <section id="pl-services">
+          <h2>Dostawcy i zakres danych</h2>
+          <p><b>Google AdMob i partnerzy reklamowi.</b> Podczas korzystania z reklam oprogramowanie Google może zbierać i udostępniać adres IP (pozwalający oszacować przybliżoną lokalizację), identyfikatory reklamowe i urządzenia, informacje o uruchomieniach, dotknięciach i obejrzanych filmach, dzienniki awarii i dane o wydajności. Służą one emisji i pomiarowi reklam, analizie, bezpieczeństwu i zapobieganiu oszustwom. Personalizacja zależy od gry, ustawień wieku, regionu i Twoich wyborów. Zobacz, <a href="https://policies.google.com/technologies/partner-sites?hl=pl">jak Google korzysta z danych z aplikacji partnerów</a>.</p>
+          <p><b>Google Analytics dla Firebase i Unity Analytics.</b> W grach, które z nich korzystają, narzędzia te pomagają dopracować poziom trudności, samouczki i stabilność. Dostawcy mogą przetwarzać identyfikatory aplikacji lub instalacji, dane sesji i zdarzenia w grze, język, wersje aplikacji i systemu, model urządzenia oraz przybliżony region ustalony z IP. Unity Analytics działa w Tamagoroom. Zobacz <a href="https://unity.com/legal/privacy-policy">politykę prywatności Unity</a>.</p>
+          <p><b>Google Firebase Crashlytics.</b> Raporty pomagają znaleźć i naprawić błędy. Mogą zawierać rodzaj błędu, stos wywołań, dane ze zrzutu awarii, techniczny stan gry, wersje urządzenia i oprogramowania oraz identyfikatory instalacji i sesji. Raport może czekać na urządzeniu na wysłanie. Więcej informacji podaje <a href="https://firebase.google.com/support/privacy">Firebase</a>.</p>
+          <p>Do przesyłania danych do usług internetowych używamy szyfrowanych połączeń. Google, Unity i dostawcy hostingu mogą przetwarzać informacje poza Twoim krajem. Możesz do nas napisać w sprawie stosowanych zabezpieczeń transferu. Zobacz polityki prywatności <a href="https://policies.google.com/privacy?hl=pl">Google</a> i <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
+          <a class="to-top" href="#pl">Wróć do spisu treści</a>
+        </section>
 
-        <h2>5. Okres przechowywania i Twoje prawa</h2>
-        <ul>
-          <li>Nie prowadzimy własnej bazy kont graczy, więc nie przechowujemy na własnych serwerach danych pozwalających Cię bezpośrednio zidentyfikować.</li>
-          <li>Dane techniczne i analityczne u partnerów zewnętrznych są przechowywane przez okres określony w ich politykach retencji (zwykle od kilku do 14 miesięcy, a logi awarii krócej).</li>
-          <li>Przysługuje Ci prawo żądania informacji o przetwarzanych danych, cofnięcia zgody w menu Gry, ograniczenia przetwarzania oraz wniesienia skargi do właściwego organu nadzorczego (w Polsce: Prezes Urzędu Ochrony Danych Osobowych — UODO). W sprawach prywatności napisz na <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a>.</li>
-        </ul>
+        <section id="pl-retention">
+          <h2>Jak długo przechowujemy dane</h2>
+          <p>Lokalne zapisy i ustawienia pozostają do czasu nadpisania lub usunięcia. Gdy do nas napiszesz, użyjemy adresu e-mail i podanych informacji, aby odpowiedzieć. Zachowujemy korespondencję przez czas potrzebny do obsługi zgłoszenia i wykonania obowiązków wynikających z przepisów.</p>
+          <p>W grach Tamagoroom, Cannon Clash, Rusty Cars i Laguna Air Google Analytics przechowuje dane zdarzeń przez dwa miesiące, a dane użytkownika przez czternaście miesięcy. Nowa aktywność użytkownika rozpoczyna ten drugi okres od nowa. Limity te nie dotyczą większości raportów zbiorczych.</p>
+          <p>Według Firebase po 90 dniach rozpoczyna się usuwanie stosów wywołań awarii, informacji ze zrzutów awarii i powiązanych identyfikatorów. Termin ten określa początek usuwania tych danych. Inne dane podlegają zasadom odpowiednich usług, w tym <a href="https://policies.google.com/technologies/retention?hl=pl">zasadom przechowywania danych Google</a>.</p>
+          <a class="to-top" href="#pl">Wróć do spisu treści</a>
+        </section>
 
-        <h2>6. Zmiany Polityki Prywatności</h2>
-        <p>
-          Możemy aktualizować niniejszą Politykę Prywatności w przypadku zmian w Grze lub w przepisach prawa. Aktualna wersja wraz z datą wejścia w życie jest zawsze dostępna pod tym adresem.
-        </p>
+        <section id="pl-rights">
+          <h2>Twoje prawa i wnioski</h2>
+          <p>Zależnie od miejsca zamieszkania możesz żądać dostępu do danych, kopii, sprostowania, usunięcia, ograniczenia przetwarzania lub przeniesienia danych. Możesz też wnieść sprzeciw, wycofać zgodę lub złożyć skargę do organu ochrony danych. W Polsce jest nim Prezes Urzędu Ochrony Danych Osobowych (UODO).</p>
+          <p>Napisz na <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a>. Podaj nazwę gry, platformę i treść wniosku. Pomiń hasła, tokeny i dane płatnicze. Aby odnaleźć właściwe dane, możemy poprosić o dodatkowe informacje, szczególnie w grach bez konta gracza.</p>
+          <p>Aktualizujemy politykę wraz ze zmianami w grach lub w sposobie przetwarzania danych. Najnowsza wersja i data aktualizacji znajdują się na tej stronie.</p>
+          <a class="to-top" href="#pl">Wróć do spisu treści</a>
+        </section>
       </article>
     </main>
 
@@ -501,44 +578,47 @@
   <script>
     (function () {
       var root = document.documentElement;
-      root.classList.add('js-lang-ready');
-
-      function applyTheme(theme) {
-        root.dataset.theme = theme;
-        try { localStorage.setItem('tps_theme', theme); } catch (e) {}
-      }
-
+      var buttons = document.querySelectorAll('[data-lang-btn]');
       function applyLang(lang, persist) {
         root.dataset.lang = lang;
-        if (lang === 'en' || lang === 'pl') {
+        if (lang !== 'both') {
           root.lang = lang;
           if (persist) {
             try { localStorage.setItem('tps_lang', lang); } catch (e) {}
           }
         }
-        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+        buttons.forEach(function (btn) {
           btn.setAttribute('aria-pressed', btn.dataset.langBtn === lang ? 'true' : 'false');
         });
+        document.getElementById('theme-toggle').setAttribute('aria-label',
+          root.lang === 'pl' ? 'Zmień motyw' : 'Change theme');
       }
 
       document.getElementById('theme-toggle').addEventListener('click', function () {
-        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+        var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        try { localStorage.setItem('tps_theme', theme); } catch (e) {}
       });
-
-      document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+      buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var target = btn.dataset.langBtn;
-          applyLang(target, target === 'en' || target === 'pl');
+          var lang = btn.dataset.langBtn;
+          applyLang(lang, true);
+          if (lang === 'both') return;
+          var suffix = location.hash.replace(/^#(en|pl)/, '');
+          var target = document.getElementById(lang + suffix) || document.getElementById(lang);
+          try { history.replaceState(null, '', '#' + target.id); }
+          catch (e) { location.hash = target.id; }
+          if (suffix && target.tagName === 'SECTION') target.scrollIntoView();
         });
       });
-
       window.addEventListener('hashchange', function () {
-        var h = (location.hash || '').toLowerCase();
-        if (h === '#pl') applyLang('pl', true);
-        else if (h === '#en') applyLang('en', true);
+        var match = /^#(pl|en)(?:-|$)/.exec(location.hash);
+        if (!match || root.dataset.lang === 'both') return;
+        applyLang(match[1], true);
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
       });
-
-      applyLang(root.dataset.lang === 'pl' ? 'pl' : 'en', false);
+      applyLang(root.dataset.lang, false);
     })();
   </script>
 </body>

@@ -12,7 +12,7 @@
     var navP = document.getElementById('nav-privacy');
     var heroP = document.getElementById('hero-privacy');
     if (navP) navP.href = href;
-    if (heroP) heroP.href = href;
+    if (heroP) heroP.href = href + '-tamagoroom';
   }
 
   function applyTheme(theme) {
@@ -411,7 +411,7 @@
     if (switched) refreshLanguage();
     if (isPrivate && session) revealTarget();
     else if (isPrivate || (switched && id === 'games')) window.scrollTo({top:0,behavior:'instant'});
-    else if (id === 'tamagoroom') target.open = true;
+    else if (target?.matches('#games details.game-accordion')) target.open = true;
   }
   window.addEventListener('hashchange',navigate);
   document.querySelectorAll('[data-open-game]').forEach(link => {
