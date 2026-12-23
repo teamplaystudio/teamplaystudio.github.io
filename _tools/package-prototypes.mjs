@@ -19,6 +19,11 @@ let html = template.replace(/<a data-drive-id="([\w-]{10,100})"(?=[\s>])/g, (_, 
   `<a href="https://drive.google.com/uc?export=download&amp;id=${id}" target="_blank" rel="noopener noreferrer"`
 );
 if (/\bdata-drive-id\b/i.test(html)) throw Error('Invalid Google Drive download marker');
+// The public quiz opens directly in the catalog language. Keep destinations
+// fixed here so a catalog template cannot supply arbitrary external URLs.
+html = html.replace(/<a data-play="liga-(pl|en)"(?=[\s>])/g, (_, lang) =>
+  `<a href="https://teamplay-liga.tobiasz-sieminski.chatgpt.site/?lang=${lang}" target="_blank" rel="noopener noreferrer"`
+);
 // Link only independently packaged games. A shared invite never contains the
 // catalog passphrase. Keep even the game capability inside the sealed catalog.
 for (const [marker, slug] of html.matchAll(/<a data-play="([a-z0-9-]+)"(?=[\s>])/g)) {
