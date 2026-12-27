@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Terms / Regulamin gier | TeamPlay Studio</title>
+  <meta name="description" content="Terms of Use for adult editions of five TeamPlay Studio Android games. Regulamin wersji dla dorosłych.">
+  <link rel="icon" type="image/svg+xml" href="./img/teamplay-studio.svg">
+  <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="./img/teamplay-studio-white.svg">
+  <link rel="apple-touch-icon" href="./img/teamplay-studio.png">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var savedTheme, savedLang;
+      try {
+        savedTheme = localStorage.getItem('tps_theme');
+        savedLang = localStorage.getItem('tps_lang');
+      } catch (e) {}
+      if (savedTheme === 'dark' || savedTheme === 'light') root.dataset.theme = savedTheme;
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark';
+      var match = /^#(pl|en)(?:-|$)/.exec(location.hash);
+      var lang = match ? match[1] : savedLang;
+      if (lang !== 'pl' && lang !== 'en') lang = /^pl/i.test(navigator.language || '') ? 'pl' : 'en';
+      root.dataset.lang = root.lang = lang;
+      root.classList.add('js-lang-ready');
+    })();
+  </script>
+  <style>
+    :root,
+    html[data-theme="light"] {
+      --bg: #FBF1E2;
+      --bg-deep: #F1DFC4;
+      --surface: #FFF9EF;
+      --surface-warm: #FDF4E6;
+      --surface-glass: rgba(255, 249, 239, 0.92);
+      --border: #EED8BA;
+      --ink: #5A3A22;
+      --ink-soft: #8A6342;
+      --teal: #2F7D83;
+      --teal-dark: #236166;
+      --leaf-deep: #4F8A52;
+      --badge-bg: #DCEFE5;
+      --peach: #F6C49A;
+      --shadow: rgba(95, 63, 33, 0.12);
+      --glow-1: rgba(246, 196, 154, 0.38);
+      --glow-2: rgba(168, 214, 189, 0.30);
+      --glow-3: rgba(239, 185, 80, 0.15);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #1B1613;
+      --bg-deep: #2C231D;
+      --surface: #251E19;
+      --surface-warm: #2F2620;
+      --surface-glass: rgba(37, 30, 25, 0.92);
+      --border: #42352C;
+      --ink: #F7EBDC;
+      --ink-soft: #CEB89F;
+      --teal: #63C2C9;
+      --teal-dark: #88D7DD;
+      --leaf-deep: #9FE0B4;
+      --badge-bg: rgba(136, 207, 160, 0.16);
+      --peach: #D99B6C;
+      --shadow: rgba(0, 0, 0, 0.36);
+      --glow-1: rgba(239, 185, 80, 0.12);
+      --glow-2: rgba(99, 194, 201, 0.12);
+      --glow-3: rgba(195, 181, 222, 0.10);
+    }
+
+    html.js-lang-ready[data-lang="en"] #pl { display: none; }
+    html.js-lang-ready[data-lang="pl"] #en { display: none; }
+    html.js-lang-ready[data-lang="both"] #en,
+    html.js-lang-ready[data-lang="both"] #pl { display: block; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 900px 540px at 10% -4%, var(--glow-1), transparent 68%),
+        radial-gradient(ellipse 760px 520px at 95% 8%, var(--glow-2), transparent 66%),
+        radial-gradient(ellipse 820px 600px at 50% 100%, var(--glow-3), transparent 72%);
+      background-attachment: fixed;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.91em;
+      background-color: var(--bg-deep);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 10px 16px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 8px 22px var(--shadow);
+    }
+
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .nav-back:hover {
+      text-decoration: none;
+      color: var(--teal);
+    }
+
+    .brand-mark {
+      display: grid;
+      flex-shrink: 0;
+      grid-template: 44px / 44px;
+      place-items: center;
+    }
+    .brand-mark > source { display: none; }
+    html[data-theme="dark"] .brand-mark { filter: brightness(0) invert(1); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background-color: var(--bg-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg button[aria-pressed="true"] {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+
+    .both-btn {
+      border: 1px solid var(--border);
+      background-color: var(--bg-deep);
+      color: var(--ink-soft);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .both-btn[aria-pressed="true"] {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 6px var(--shadow);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-deep);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      background-color: var(--surface-warm);
+    }
+    html[data-theme="light"] .icon-sun { display: none; }
+    html[data-theme="dark"] .icon-moon { display: none; }
+
+    .card {
+      background-color: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 34px;
+      box-shadow: 0 14px 34px var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background-color: var(--badge-bg);
+      color: var(--leaf-deep);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.55rem, 3.5vw, 2.08rem);
+      line-height: 1.24;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.22rem;
+      color: var(--ink);
+      border-bottom: 1px solid var(--bg-deep);
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 1.04rem;
+      color: var(--teal-dark);
+    }
+
+    p { margin: 0 0 12px; }
+    ul { margin: 8px 0 14px; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+
+    .meta-box {
+      background-color: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+    }
+
+    .meta-box p { margin: 0 0 5px; }
+    .meta-box p:last-child { margin-bottom: 0; }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .topbar { border-radius: 22px; padding: 12px 14px; }
+      .card { padding: 22px; border-radius: 20px; }
+    }
+    html { scroll-padding-top: 16px; }
+    .card { overflow-wrap: anywhere; }
+    .card a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: .16em; }
+    .card a:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
+    .section-badge { color: var(--teal-dark); }
+    .updated, .platform { font-size: .9rem; color: var(--ink-soft); margin-top: -6px; }
+    .contents ul { list-style: none; margin: 0; padding: 0; }
+    .contents li { margin: 0; }
+    .games { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,275px),1fr)); gap: 8px; }
+    .games a { display: flex; align-items: center; min-height: 48px; height: 100%; gap: 6px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-warm); font-weight: 700; }
+    .card .games a { text-decoration: none; }
+    .games a::after { content: "↓"; margin-left: auto; }
+    .games a:hover { border-color: var(--teal); }
+    .contents .topics { display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 12px 0 18px; }
+    .topics a, .to-top { display: inline-block; padding: 5px 0; font-size: .92em; }
+    section:target h2 { border-color: var(--teal); color: var(--teal-dark); }
+    html:not(.js-lang-ready) .controls { display: none; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (max-width: 440px) {
+      .wrap { padding: 12px 10px 32px; }
+      .card { padding: 18px 16px; }
+      .topbar { justify-content: center; }
+      .controls { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="nav-back" href="./">
+        <span aria-hidden="true">&larr;</span>
+        <picture class="brand-mark">
+          <source media="(prefers-reduced-motion: no-preference)" type="image/webp"
+                  srcset="./img/teamplay-studio-03.webp" width="48" height="48">
+          <img src="./img/teamplay-studio.svg" width="44" height="44" alt="">
+        </picture>
+        <span>TeamPlay Studio</span>
+      </a>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="pl" aria-pressed="false">PL</button>
+        </div>
+        <button id="both-btn" class="both-btn" type="button" data-lang-btn="both" aria-pressed="false">Show both / Oba</button>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <article id="en" class="card" lang="en">
+        <span class="section-badge">TeamPlay Studio · EN</span>
+        <h1>Game Terms of Use</h1>
+        <p class="updated">Version 1 · 27 December 2026</p>
+        <p>These terms apply to Android versions that ask you to confirm you are at least 18 at launch. They cover the following games.</p>
+        <ul><li>Rusty Cars</li><li>Cannon Clash</li><li>Tamagoroom</li><li>Laguna Air</li><li>Frosty: Theme Park Tycoon</li></ul>
+        <p><b>You must be at least 18 to play. If you are under 18, please close the game.</b></p>
+        <p>TEAMPLAY TOBIASZ SIEMIŃSKI provides this game as TeamPlay Studio. You may play for personal use in accordance with applicable law and the age requirements shown on the welcome screen. By selecting “Confirm”, you accept these terms.</p>
+        <p>Your progress is stored locally. Uninstalling the game, clearing app data or changing devices may cause you to lose progress. If you have a problem, contact us before clearing your data.</p>
+        <p>The game may show ads. You can skip offers to watch ads for rewards. Availability depends on factors such as network access and region. If you meet the offer conditions but do not receive a reward, please send us the game name, version and a description of what happened.</p>
+        <p>Our <a href="./privacy.html#en">Privacy Policy</a> explains how we process data and how to change your choices. Accepting these terms does not grant consent to personalised ads or optional measurement.</p>
+        <p>For questions and complaints, email <a href="mailto:support@teamplaystudio.com">support@teamplaystudio.com</a>. For privacy requests, email <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a>. These terms do not limit your mandatory legal rights.</p>
+      </article>
+
+      <article id="pl" class="card" lang="pl">
+        <span class="section-badge">TeamPlay Studio · PL</span>
+        <h1>Warunki korzystania z gry</h1>
+        <p class="updated">Wersja 1 · 27 grudnia 2026</p>
+        <p>Regulamin dotyczy wersji gier na Androida, które przy uruchomieniu wymagają potwierdzenia ukończenia 18 lat. Obejmuje następujące gry.</p>
+        <ul><li>Rusty Cars</li><li>Cannon Clash</li><li>Tamagoroom</li><li>Laguna Air</li><li>Frosty: Theme Park Tycoon</li></ul>
+        <p><b>Musisz mieć ukończone 18 lat, aby grać. Jeśli nie spełniasz tego warunku, zamknij grę.</b></p>
+        <p>Grę udostępnia TEAMPLAY TOBIASZ SIEMIŃSKI pod marką TeamPlay Studio. Możesz korzystać z niej na własny użytek, zgodnie z prawem i warunkami wieku wskazanymi na ekranie startowym. Wybierając „Potwierdź”, akceptujesz te warunki.</p>
+        <p>Postępy przechowujemy lokalnie. Odinstalowanie gry, wyczyszczenie jej danych lub zmiana urządzenia mogą spowodować utratę postępów. Przed usunięciem danych w razie problemu skontaktuj się z nami.</p>
+        <p>Gra może zawierać reklamy. Możesz pominąć oferty oglądania reklam za nagrody. Dostępność reklam zależy między innymi od sieci i regionu. Jeśli po spełnieniu warunków oferty nie otrzymasz nagrody, napisz do nas i podaj nazwę gry, wersję i opis zdarzenia.</p>
+        <p>Informacje o przetwarzaniu danych i zmianie ustawień znajdziesz w <a href="./privacy.html#pl">polityce prywatności</a>. Akceptacja warunków nie udziela zgody na personalizację reklam ani opcjonalne pomiary.</p>
+        <p>Pytania i reklamacje kieruj na <a href="mailto:support@teamplaystudio.com">support@teamplaystudio.com</a>. W sprawach danych osobowych napisz na <a href="mailto:contact@teamplaystudio.com">contact@teamplaystudio.com</a>. Warunki nie ograniczają praw, które przysługują Ci na mocy bezwzględnie obowiązujących przepisów.</p>
+      </article>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 TeamPlay Studio</span>
+      <span><a href="./">teamplaystudio.com</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll('[data-lang-btn]');
+      function applyLang(lang, persist) {
+        root.dataset.lang = lang;
+        if (lang !== 'both') {
+          root.lang = lang;
+          if (persist) {
+            try { localStorage.setItem('tps_lang', lang); } catch (e) {}
+          }
+        }
+        buttons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.dataset.langBtn === lang ? 'true' : 'false');
+        });
+        document.getElementById('theme-toggle').setAttribute('aria-label',
+          root.lang === 'pl' ? 'Zmień motyw' : 'Change theme');
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = theme;
+        try { localStorage.setItem('tps_theme', theme); } catch (e) {}
+      });
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var lang = btn.dataset.langBtn;
+          applyLang(lang, true);
+          if (lang === 'both') return;
+          var suffix = location.hash.replace(/^#(en|pl)/, '');
+          var target = document.getElementById(lang + suffix) || document.getElementById(lang);
+          try { history.replaceState(null, '', '#' + target.id); }
+          catch (e) { location.hash = target.id; }
+          if (suffix && target.tagName === 'SECTION') target.scrollIntoView();
+        });
+      });
+      window.addEventListener('hashchange', function () {
+        var match = /^#(pl|en)(?:-|$)/.exec(location.hash);
+        if (!match || root.dataset.lang === 'both') return;
+        applyLang(match[1], true);
+        var target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
+      });
+      applyLang(root.dataset.lang, false);
+    })();
+  </script>
+</body>
+</html>
