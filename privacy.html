@@ -357,7 +357,7 @@
       <article id="en" class="card" lang="en">
         <span class="section-badge">TeamPlay Studio · EN</span>
         <h1>Privacy policy for our games</h1>
-        <p class="updated">Last updated <time datetime="2026-12-28">28 December 2026</time></p>
+        <p class="updated">Last updated <time datetime="2026-12-29">29 December 2026</time></p>
         <p>Choose a game to see what it saves, which services it uses and how to change your choices. The sections below the games explain how each service handles data.</p>
         <nav class="contents" aria-label="Privacy policy contents">
           <ul class="games">
@@ -385,6 +385,7 @@
         <section id="en-tamagoroom" data-package="com.teamplay.tamagoroom">
           <h2>Tamagoroom: Cozy Room Sort</h2>
           <p class="platform">Android · <code>com.teamplay.tamagoroom</code> · <a href="#en-games-profile">Play Games sign-in</a></p>
+          <p><a href="#en-reminders">Reminders</a> · Settings → Notifications. The game uses the pet’s name and its hunger, mood or energy to schedule a care reminder. The name may appear on the lock screen.</p>
           <h3>Optional purchases in version 1.3.0 and later</h3>
           <p><a href="#en-purchases">How we process payments and purchase data</a>.</p>
 
@@ -416,6 +417,7 @@
         <section id="en-cannon-clash" data-package="com.teamplay.cannonclash">
           <h2>Cannon Clash: Color Puzzle</h2>
           <p class="platform">Android · <code>com.teamplay.cannonclash</code> · <a href="#en-games-profile">Play Games sign-in</a></p>
+          <p><a href="#en-reminders">Reminders</a> · Settings → Full lives alert. The game uses the time left until all five lives refill.</p>
           <h3>Optional purchases from version 1.10.0</h3>
           <p>The game stores Cannon Pass progress and expiry, unlimited lives time and forced ad removal locally. Reward videos remain optional. <a href="#en-purchases">How we process payments and purchase data</a>.</p>
           <h3>Versions with an 18+ declaration at launch</h3>
@@ -441,6 +443,7 @@
         <section id="en-rusty-cars" data-package="com.teamplay.rustycars">
           <h2>Rusty Cars: 3D Screw Puzzle</h2>
           <p class="platform">Android · <code>com.teamplay.rustycars</code> · <a href="#en-games-profile">Play Games sign-in</a></p>
+          <p><a href="#en-reminders">Reminders</a> · Settings → Weekly rally alert. After your first repair, the game can remind you when the next weekly rally starts.</p>
           <h3>Optional purchases from version 1.3.0</h3>
           <p>The game stores your coins and access to Riviera paints locally. <a href="#en-purchases">How we process payments and purchase data</a>.</p>
           <h3>Versions with an 18+ declaration at launch</h3>
@@ -467,6 +470,7 @@
         <section id="en-laguna-air" data-package="com.teamplay.lagunaair">
           <h2>Laguna Air: Airline Tycoon</h2>
           <p class="platform">Android · <code>com.teamplay.lagunaair</code> · <a href="#en-games-profile">Play Games sign-in</a></p>
+          <p><a href="#en-reminders">Reminders</a> · Settings → 30-minute offline alert. With flights on repeat, the game can remind you when the 30-minute offline period ends.</p>
           <h3>Optional purchases from version 1.3.0</h3>
           <p>The game stores your fleet livery entitlement and the active airport’s in-game funds locally. <a href="#en-purchases">How we process payments and purchase data</a>.</p>
           <h3>Versions with an 18+ declaration at launch</h3>
@@ -493,6 +497,7 @@
         <section id="en-lunapark" data-package="com.teamplay.frostypark">
           <h2>Theme Park Tycoon: Winterland (formerly Frosty: Theme Park Tycoon)</h2>
           <p class="platform">Android · <code>com.teamplay.frostypark</code> · Previous test version (Lunapark) <code>com.teamplay.lunapark</code> · <a href="#en-games-profile">Play Games sign-in</a></p>
+          <p><a href="#en-reminders">Reminders</a> · Settings → Park income alert. If the park can earn income while you are away, the game can remind you when the eight-hour limit is reached.</p>
           <h3>Optional purchases from version 1.4.0</h3>
           <p>The game stores your active park’s funds and your ticket income upgrade across parks locally. <a href="#en-purchases">How we process payments and purchase data</a>.</p>
           <p><b>Crash reports from version 1.4.0.</b> Adults can enable or withdraw consent in Settings → Crash reports. Reporting is off by default. Firebase Crashlytics uses the technical details and installation identifiers listed under <a href="#en-services">providers and data</a> to diagnose failures.</p>
@@ -534,6 +539,8 @@
           <p>New measurement is off by default. An absent form, an unknown region or eligibility to load ads does not grant consent. You can decline and still play. Google analytics consent does not activate Unity Analytics or crash reporting. Withdrawal stops future measurement and does not automatically erase data already sent.</p>
           <p>With consent, Google may store an installation identifier and process session events, progress, language, device model, game and operating system versions and approximate region. Google Analytics may also use Google Play installation referral information, such as a campaign source and click and install times, to measure how people find the game. See <a href="#en-services">service providers</a> and <a href="https://firebase.google.com/support/privacy">Google’s Firebase privacy information</a>.</p>
           <a class="to-top" href="#en">Back to contents</a>
+          <h3 id="en-reminders">Local reminders on Android</h3>
+          <p>In versions that offer reminders, you can turn them on or off in the game settings. Android may ask for permission. You can also revoke it in your phone settings under Apps → the game → Notifications. The game stores your choice on the device until you change it or clear app data. It schedules a single notification with Android and cancels it when you return to the game or switch reminders off. The game does not send data to a server to schedule reminders.</p>
           <h3 id="en-purchases">Purchases in Android games</h3>
           <p><b>Payment and delivery.</b> You can play without buying anything. Google Play processes payments and keeps your <a href="https://support.google.com/googleplay/answer/2850369?hl=en">order history</a>. The game does not receive your card details. After you confirm you are 18 or older, the game can automatically check prices and previous purchases with Google Play through Unity IAP. It uses product IDs, order status and signed receipts to verify purchases on your device, deliver items and restore permanent purchases.</p>
           <p><b>What Unity receives.</b> During a purchase, Unity IAP sends Unity the product, price, currency, transaction ID, purchase status and receipt data. It also sends app, installation and session identifiers, device and system details, language and technical diagnostics. Unity may infer your country from your IP address. This processing also takes place when gameplay analytics is off. Unity uses these data to run the store, prevent duplicate transactions and report revenue. It retains transaction data for as long as needed for those purposes and service logs for 30 days. See <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">Unity IAP privacy information</a>.</p>
@@ -574,7 +581,7 @@
       <article id="pl" class="card" lang="pl">
         <span class="section-badge">TeamPlay Studio · PL</span>
         <h1>Polityka prywatności naszych gier</h1>
-        <p class="updated">Ostatnia aktualizacja <time datetime="2026-12-28">28 grudnia 2026</time></p>
+        <p class="updated">Ostatnia aktualizacja <time datetime="2026-12-29">29 grudnia 2026</time></p>
         <p>Wybierz grę, aby sprawdzić, co zapisuje, z jakich usług korzysta i jak zmienić swoje wybory. Pod opisami gier znajdziesz informacje o przetwarzaniu danych przez poszczególne usługi.</p>
         <nav class="contents" aria-label="Spis treści polityki">
           <ul class="games">
@@ -602,6 +609,7 @@
         <section id="pl-tamagoroom" data-package="com.teamplay.tamagoroom">
           <h2>Tamagoroom: Cozy Room Sort</h2>
           <p class="platform">Android · <code>com.teamplay.tamagoroom</code> · <a href="#pl-games-profile">Logowanie w Grach Google Play</a></p>
+          <p><a href="#pl-reminders">Przypomnienia</a> · Ustawienia → Powiadomienia. Gra uwzględnia imię pupila, głód, nastrój i energię, żeby zaplanować przypomnienie o opiece. Imię może pojawić się na ekranie blokady.</p>
           <h3>Dobrowolne zakupy od wersji 1.3.0</h3>
           <p><a href="#pl-purchases">Jak obsługujemy płatności i dane zakupów</a>.</p>
 
@@ -633,6 +641,7 @@
         <section id="pl-cannon-clash" data-package="com.teamplay.cannonclash">
           <h2>Cannon Clash: Color Puzzle</h2>
           <p class="platform">Android · <code>com.teamplay.cannonclash</code> · <a href="#pl-games-profile">Logowanie w Grach Google Play</a></p>
+          <p><a href="#pl-reminders">Przypomnienia</a> · Ustawienia → Powiadom o pełnych życiach. Gra sprawdza, kiedy odnowi się komplet pięciu żyć.</p>
           <h3>Dobrowolne zakupy od wersji 1.10.0</h3>
           <p>Gra zapisuje lokalnie postęp i datę wygaśnięcia Cannon Pass, czas nielimitowanych żyć i wyłączenie reklam przerywających grę. Filmy za nagrody pozostają dobrowolne. <a href="#pl-purchases">Jak obsługujemy płatności i dane zakupów</a>.</p>
           <h3>Wersje z deklaracją 18+ na starcie</h3>
@@ -658,6 +667,7 @@
         <section id="pl-rusty-cars" data-package="com.teamplay.rustycars">
           <h2>Rusty Cars: 3D Screw Puzzle</h2>
           <p class="platform">Android · <code>com.teamplay.rustycars</code> · <a href="#pl-games-profile">Logowanie w Grach Google Play</a></p>
+          <p><a href="#pl-reminders">Przypomnienia</a> · Ustawienia → Powiadom o rajdzie. Po pierwszej naprawie gra może przypomnieć o rozpoczęciu kolejnego rajdu tygodnia.</p>
           <h3>Dobrowolne zakupy od wersji 1.3.0</h3>
           <p>Gra zapisuje lokalnie saldo monet i dostęp do lakierów Riviera. <a href="#pl-purchases">Jak obsługujemy płatności i dane zakupów</a>.</p>
           <h3>Wersje z deklaracją 18+ na starcie</h3>
@@ -684,6 +694,7 @@
         <section id="pl-laguna-air" data-package="com.teamplay.lagunaair">
           <h2>Laguna Air: Airline Tycoon</h2>
           <p class="platform">Android · <code>com.teamplay.lagunaair</code> · <a href="#pl-games-profile">Logowanie w Grach Google Play</a></p>
+          <p><a href="#pl-reminders">Przypomnienia</a> · Ustawienia → Powiadom po 30 min offline. Przy włączonym powtarzaniu lotów gra może przypomnieć o upływie 30 minut pracy lotniska w tle.</p>
           <h3>Dobrowolne zakupy od wersji 1.3.0</h3>
           <p>Gra zapisuje na urządzeniu dostęp do malowania floty i środki w grze przypisane do aktywnego lotniska. <a href="#pl-purchases">Jak obsługujemy płatności i dane zakupów</a>.</p>
           <h3>Wersje z deklaracją 18+ na starcie</h3>
@@ -710,6 +721,7 @@
         <section id="pl-lunapark" data-package="com.teamplay.frostypark">
           <h2>Theme Park Tycoon: Winterland (wcześniej Frosty: Theme Park Tycoon)</h2>
           <p class="platform">Android · <code>com.teamplay.frostypark</code> · Poprzednia wersja testowa (Lunapark) <code>com.teamplay.lunapark</code> · <a href="#pl-games-profile">Logowanie w Grach Google Play</a></p>
+          <p><a href="#pl-reminders">Przypomnienia</a> · Ustawienia → Przypomnienie o dochodzie. Jeśli park zarabia w czasie Twojej nieobecności, gra może przypomnieć o upływie ośmiogodzinnego limitu.</p>
           <h3>Dobrowolne zakupy od wersji 1.4.0</h3>
           <p>Gra zapisuje lokalnie środki aktywnego parku i dostęp do premii od biletów we wszystkich parkach. <a href="#pl-purchases">Jak obsługujemy płatności i dane zakupów</a>.</p>
           <p><b>Raporty awarii od wersji 1.4.0.</b> Dorosły gracz może osobno włączyć lub wyłączyć wysyłanie raportów w menu Ustawienia → Raporty awarii. Domyślnie jest ono wyłączone. Firebase Crashlytics pomaga diagnozować awarie za pomocą danych technicznych i identyfikatorów instalacji opisanych w sekcji <a href="#pl-services">dostawcy i dane</a>.</p>
@@ -751,6 +763,8 @@
           <p>Nowe pomiary są domyślnie wyłączone. Brak formularza, nieznany region lub sama możliwość pobrania reklamy nie stanowią zgody. Możesz odmówić i nadal grać. Zgoda na pomiary Google nie uruchamia Unity Analytics ani raportów awarii. Wycofanie zatrzymuje dalsze pomiary i nie usuwa automatycznie danych przesłanych wcześniej.</p>
           <p>Po uzyskaniu zgody Google może zapisać identyfikator instalacji oraz przetwarzać zdarzenia sesji, postępy, język, model urządzenia, wersję gry i systemu oraz przybliżony region. Google Analytics może też wykorzystać dane o źródle instalacji z Google Play, w tym oznaczenie kampanii oraz czas kliknięcia i instalacji, aby mierzyć, jak gracze trafiają do gry. Szczegóły znajdziesz w sekcji <a href="#pl-services">dostawcy usług</a> oraz w <a href="https://firebase.google.com/support/privacy?hl=pl">informacjach Google o prywatności Firebase</a>.</p>
           <a class="to-top" href="#pl">Wróć do spisu treści</a>
+          <h3 id="pl-reminders">Lokalne przypomnienia na Androidzie</h3>
+          <p>Jeśli w Twojej wersji gry jest opcja przypomnień, włączysz ją lub wyłączysz w ustawieniach gry. Android może poprosić o zgodę. Możesz ją też cofnąć w ustawieniach telefonu w sekcji Aplikacje → nazwa gry → Powiadomienia. Gra zapisuje wybór na urządzeniu do czasu zmiany lub usunięcia danych aplikacji. Planuje pojedyncze powiadomienie w systemie Android i anuluje je po powrocie do gry lub wyłączeniu opcji. Do planowania przypomnień gra nie wysyła danych na serwer.</p>
           <h3 id="pl-purchases">Zakupy w grach na Androida</h3>
           <p><b>Płatność i dostawa.</b> Możesz grać bez zakupów. Google Play obsługuje płatności i prowadzi <a href="https://support.google.com/googleplay/answer/2850369?hl=pl">historię zamówień</a>. Gra nie otrzymuje danych Twojej karty. Po potwierdzeniu pełnoletności gra może automatycznie sprawdzić ceny i wcześniejsze zakupy w Google Play przez Unity IAP. Korzysta z identyfikatorów produktów, stanu zamówień i podpisanych potwierdzeń, aby sprawdzić zakup na urządzeniu, dostarczyć przedmioty i przywrócić trwałe zakupy.</p>
           <p><b>Co otrzymuje Unity.</b> Podczas zakupu Unity IAP przesyła do Unity informacje o produkcie, cenie i walucie, identyfikator i status transakcji oraz dane z potwierdzenia zakupu. Przesyła także identyfikatory aplikacji, instalacji i sesji, informacje o urządzeniu i systemie, język oraz dane diagnostyczne. Unity może określić kraj na podstawie adresu IP. Dzieje się to również przy wyłączonej analityce gry. Unity używa tych danych do obsługi sklepu, zapobiegania podwójnemu rozliczeniu transakcji i raportowania przychodów. Dane transakcji przechowuje tak długo, jak jest to potrzebne do tych celów, a dzienniki usługi przez 30 dni. Więcej informacji znajdziesz w <a href="https://docs.unity.com/en-us/iap/privacy-and-consent/overview">opisie prywatności Unity IAP</a>.</p>
