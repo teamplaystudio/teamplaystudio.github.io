@@ -1269,6 +1269,19 @@
       .shot-item .phone-frame { max-width: 310px; }
       .features-grid { grid-template-columns: 1fr; }
     }
+    #winterland .park-shots {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    #winterland .park-shots img { width: 100%; height: auto; border-radius: 14px; }
+    @media (max-width: 1010px) {
+      #winterland .park-shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      #winterland .park-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -1392,15 +1405,19 @@
               </div>
               <img src="./winterland/feature.png" alt="Theme Park Tycoon: Winterland" loading="lazy" style="width:100%;border-radius:20px">
             </div>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,43%),1fr));gap:12px;margin:20px 0">
-              <img class="l-en" style="width:100%;height:auto;border-radius:14px" src="./winterland/en-US-01.png?v=ec39b2f0efd4" width="1080" height="1920" loading="lazy" alt="Snowy theme park at dusk">
-              <img class="l-pl" style="width:100%;height:auto;border-radius:14px" src="./winterland/pl-PL-01.png?v=6fbab39b1fe0" width="1080" height="1920" loading="lazy" alt="Zimowy lunapark o zmierzchu">
-              <img class="l-en" style="width:100%;height:auto;border-radius:14px" src="./winterland/en-US-02.png?v=fccb49d5fde4" width="1080" height="1920" loading="lazy" alt="Rovaniemi park under the aurora borealis">
-              <img class="l-pl" style="width:100%;height:auto;border-radius:14px" src="./winterland/pl-PL-02.png?v=3da75a94afd0" width="1080" height="1920" loading="lazy" alt="Park w Rovaniemi pod zorzą polarną">
-              <img class="l-en" style="width:100%;height:auto;border-radius:14px" src="./winterland/en-US-03.png?v=53bbccb6322d" width="1080" height="1920" loading="lazy" alt="Designing a custom roller coaster">
-              <img class="l-pl" style="width:100%;height:auto;border-radius:14px" src="./winterland/pl-PL-03.png?v=843ec1b13579" width="1080" height="1920" loading="lazy" alt="Projektowanie własnej kolejki górskiej">
-              <img class="l-en" style="width:100%;height:auto;border-radius:14px" src="./winterland/en-US-04.png?v=d53bb9a441f2" width="1080" height="1920" loading="lazy" alt="Sapporo park in snowfall">
-              <img class="l-pl" style="width:100%;height:auto;border-radius:14px" src="./winterland/pl-PL-04.png?v=b840f3839d8e" width="1080" height="1920" loading="lazy" alt="Park w Sapporo podczas opadów śniegu">
+            <div class="park-shots">
+              <img class="l-en" src="./winterland/en-US-01.png?v=ec39b2f0efd4" width="1080" height="1920" loading="lazy" alt="Snowy theme park at dusk">
+              <img class="l-pl" src="./winterland/pl-PL-01.png?v=5fa135b38f4a" width="1080" height="1920" loading="lazy" alt="Zimowy lunapark o zmierzchu">
+              <img class="l-en" src="./winterland/en-US-02.png?v=fccb49d5fde4" width="1080" height="1920" loading="lazy" alt="Rovaniemi park under the aurora borealis">
+              <img class="l-pl" src="./winterland/pl-PL-02.png?v=3df8f532c934" width="1080" height="1920" loading="lazy" alt="Park w Rovaniemi pod zorzą polarną">
+              <img class="l-en" src="./winterland/en-US-03.png?v=53bbccb6322d" width="1080" height="1920" loading="lazy" alt="Designing a custom roller coaster">
+              <img class="l-pl" src="./winterland/pl-PL-03.png?v=78b8e2d1ad5e" width="1080" height="1920" loading="lazy" alt="Projektowanie własnej kolejki górskiej">
+              <img class="l-en" src="./winterland/en-US-04.png?v=d53bb9a441f2" width="1080" height="1920" loading="lazy" alt="Sapporo park in snowfall">
+              <img class="l-pl" src="./winterland/pl-PL-04.png?v=a20da0b03f44" width="1080" height="1920" loading="lazy" alt="Park w Sapporo podczas opadów śniegu">
+              <img class="l-en" src="./winterland/en-US-06.png?v=2c03b0b11799" width="1080" height="1920" loading="lazy" alt="Rovaniemi and its medals on the world map">
+              <img class="l-pl" src="./winterland/pl-PL-06.png?v=312afc5c7ba7" width="1080" height="1920" loading="lazy" alt="Rovaniemi i medale na mapie świata">
+              <img class="l-en" src="./winterland/en-US-07.png?v=489648892b1f" width="1080" height="1920" loading="lazy" alt="Travel to New York at dusk">
+              <img class="l-pl" src="./winterland/pl-PL-07.png?v=0799fb0cc4a0" width="1080" height="1920" loading="lazy" alt="Podróż do Wiednia o zachodzie słońca">
             </div>
           </div>
         </details>
